@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { clientIp, verifyRecaptcha } from "@/lib/recaptcha";
 
 export const runtime = "nodejs";
 
@@ -62,6 +63,13 @@ export async function POST(req: Request) {
   const { name, email, message, errors } = validate(body);
   if (Object.keys(errors).length) {
     return NextResponse.json({ message: "Please fix the highlighted fields.", errors }, { status: 422 });
+  }
+
+  if (!(await verifyRecaptcha(body.recaptchaToken, clientIp(req)))) {
+    return NextResponse.json(
+      { message: "Please complete the \"I'm not a robot\" check and try again.", captcha: true },
+      { status: 400 }
+    );
   }
 
   const resend = new Resend(RESEND_API_KEY);

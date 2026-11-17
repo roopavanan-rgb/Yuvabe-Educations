@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import ReCaptcha, { type ReCaptchaHandle } from "@/components/ReCaptcha";
 
 // Defined once at module level so it isn't re-created (and the animation
 // restarted) on every keystroke.
@@ -55,6 +56,9 @@ export default function ConnectWithUsPage() {
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
   const [status, setStatus] = useState<Status>("idle");
   const [serverMessage, setServerMessage] = useState("");
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaError, setCaptchaError] = useState(false);
+  const captchaRef = useRef<ReCaptchaHandle>(null);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -84,13 +88,18 @@ export default function ConnectWithUsPage() {
       return;
     }
 
+    if (!captchaToken) {
+      setCaptchaError(true);
+      return;
+    }
+
     setStatus("sending");
     setServerMessage("");
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, recaptchaToken: captchaToken }),
       });
       const result = await response.json().catch(() => ({}));
 
@@ -108,6 +117,9 @@ export default function ConnectWithUsPage() {
       console.error("Submission error:", error);
       setServerMessage("Something went wrong. Please check your connection and try again.");
       setStatus("error");
+    } finally {
+      // A token can only be verified once, so every attempt needs a fresh tick
+      captchaRef.current?.reset();
     }
   };
 
@@ -306,6 +318,21 @@ export default function ConnectWithUsPage() {
                     whileFocus={{ scale: 1.02 }}
                   ></motion.textarea>
                   <FieldError id="contact-message-error" message={showError("message")} />
+                </div>
+
+                <div>
+                  <ReCaptcha
+                    ref={captchaRef}
+                    onChange={(t) => {
+                      setCaptchaToken(t);
+                      if (t) setCaptchaError(false);
+                    }}
+                  />
+                  {captchaError && (
+                    <p role="alert" className="mt-1 text-sm text-red-600">
+                      Please tick &quot;I&apos;m not a robot&quot; before sending.
+                    </p>
+                  )}
                 </div>
 
                 {status === "error" && serverMessage && (

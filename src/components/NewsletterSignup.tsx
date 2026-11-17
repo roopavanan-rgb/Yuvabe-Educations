@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import ReCaptcha, { type ReCaptchaHandle } from "@/components/ReCaptcha";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 type Status = "idle" | "sending" | "done" | "error";
@@ -11,6 +12,13 @@ export default function NewsletterSignup() {
   const [gotcha, setGotcha] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
+  // When the form appeared; sent with the sign-up so the server can drop
+  // instant (scripted) submissions.
+  const [shownAt] = useState(() => Date.now());
+  const [captchaToken, setCaptchaToken] = useState("");
+  // The checkbox appears once someone starts typing, keeping the banner clean
+  const [showCaptcha, setShowCaptcha] = useState(false);
+  const captchaRef = useRef<ReCaptchaHandle>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -21,6 +29,12 @@ export default function NewsletterSignup() {
       setMessage("Please enter a valid email address.");
       return;
     }
+    if (!captchaToken) {
+      setShowCaptcha(true);
+      setStatus("error");
+      setMessage("Please tick \"I'm not a robot\" before subscribing.");
+      return;
+    }
 
     setStatus("sending");
     setMessage("");
@@ -28,7 +42,12 @@ export default function NewsletterSignup() {
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, _gotcha: gotcha }),
+        body: JSON.stringify({
+          email,
+          _gotcha: gotcha,
+          elapsedMs: Date.now() - shownAt,
+          recaptchaToken: captchaToken,
+        }),
       });
       const result = await res.json().catch(() => ({}));
       if (res.ok) {
@@ -46,6 +65,9 @@ export default function NewsletterSignup() {
     } catch {
       setStatus("error");
       setMessage("Something went wrong. Please check your connection and try again.");
+    } finally {
+      // A token can only be verified once, so every attempt needs a fresh tick
+      captchaRef.current?.reset();
     }
   };
 
@@ -83,6 +105,7 @@ export default function NewsletterSignup() {
           value={email}
           onChange={(e) => {
             setEmail(e.target.value);
+            if (e.target.value) setShowCaptcha(true);
             if (status === "error" || status === "done") setStatus("idle");
           }}
           aria-invalid={status === "error"}
@@ -107,6 +130,14 @@ export default function NewsletterSignup() {
           )}
         </button>
       </form>
+
+      {showCaptcha && (
+        <ReCaptcha
+          ref={captchaRef}
+          onChange={setCaptchaToken}
+          className="mt-4 flex justify-center"
+        />
+      )}
 
       <div id="newsletter-status" aria-live="polite" className="mt-3 min-h-6">
         <AnimatePresence mode="wait">
