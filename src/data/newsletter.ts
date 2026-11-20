@@ -10,7 +10,19 @@ export interface NewsletterItem {
 }
 
 export const newslettersData: NewsletterItem[] = [
-    {
+  {
+    id: 24,
+    title: "YUVABEAT",
+    subtitle: "Thankful for What Grows",
+    month: "November",
+    year: "2026",
+    description:
+      "As Thanksgiving approaches, we asked the people at Yuvabe a simple question: what are you thankful for this year?",
+    imageUrl: "/images/newsletters/news-202611.webp",
+    linkUrl:
+      "https://mailchi.mp/4157a4a1b1e4/six-months-of-growth-learning-and-possibility-6756123",
+  },
+  {
     id: 23,
     title: "YUVABEAT",
     subtitle: "From Learning to New Possibilities",
