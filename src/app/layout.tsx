@@ -4,6 +4,7 @@ import { Poppins, Nunito_Sans, Albert_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import HideOnAdmin from "@/components/HideOnAdmin";
 import Analytics from "./analytics";
 
 const poppins = Poppins({
@@ -140,9 +141,13 @@ export default function RootLayout({
           />
         </noscript>
 
-        <Header />
+        <HideOnAdmin>
+          <Header />
+        </HideOnAdmin>
         <main className="flex-grow">{children}</main>
-        <Footer />
+        <HideOnAdmin>
+          <Footer />
+        </HideOnAdmin>
         <Analytics />
       </body>
     </html>

@@ -1,25 +1,11 @@
-import fs from "fs";
-import path from "path";
-import matter from "gray-matter";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import FeaturedPosts from "@/components/FeaturedPosts";
 import BlogCategoryFilter from "@/components/BlogCategoryFilter";
-
-// Define types for blog post metadata
-interface BlogPost {
-  title: string;
-  slug: string;
-  datePublished: string;
-  excerpt: string;
-  featuredImage?: string;
-  category?: string[];
-  imagePosition?: string;
-}
+import { getPublishedPosts } from "@/lib/blogs";
 
 const POSTS_PER_PAGE = 9;
-const BLOG_DIR = path.join(process.cwd(), "content/blogs");
 
 const predefinedCategories = [
   "our-youth",
@@ -37,25 +23,8 @@ export default async function BlogsPage(props: {
   const page = parseInt(searchParams.page || "1", 10);
   const category = searchParams.category;
 
-  const files = fs.readdirSync(BLOG_DIR);
-  const allPosts: BlogPost[] = files
-    .filter((file) => file.endsWith(".md"))
-    .map((file) => {
-      const slug = file.replace(/\.md$/, "");
-      const filePath = path.join(BLOG_DIR, file);
-      const fileContent = fs.readFileSync(filePath, "utf-8");
-      const { data } = matter(fileContent);
-
-      return {
-        slug,
-        title: data.title || "Untitled",
-        datePublished: data.datePublished || "Unknown date",
-        excerpt: data.excerpt || "",
-        featuredImage: data.featuredImage,
-        imagePosition: data.imagePosition || "center", // Default if not provided
-        category: data.category || [],
-      };
-    });
+  // Newest first
+  const allPosts = await getPublishedPosts();
 
   const filteredPosts =
     category && category !== "all-posts"
@@ -65,11 +34,7 @@ export default async function BlogsPage(props: {
         )
       : allPosts;
 
-  const sortedPosts = filteredPosts.sort((a, b) => {
-    const dateA = new Date(a.datePublished).getTime();
-    const dateB = new Date(b.datePublished).getTime();
-    return dateB - dateA;
-  });
+  const sortedPosts = filteredPosts;
 
   const totalPages = Math.ceil(sortedPosts.length / POSTS_PER_PAGE);
   if (page > totalPages && totalPages !== 0) notFound();

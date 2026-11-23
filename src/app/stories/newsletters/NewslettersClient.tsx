@@ -161,7 +161,7 @@ export default function NewslettersClient({ newsletters }: { newsletters: Newsle
         {/* Newsletter List */}
         <motion.div layout className="flex flex-col gap-32 mt-16">
           {visibleNewsletters.map((newsletter) => (
-            <NewsletterBlock key={newsletter.slug} newsletter={newsletter} />
+            <NewsletterBlock key={newsletter.id} newsletter={newsletter} />
           ))}
         </motion.div>
 

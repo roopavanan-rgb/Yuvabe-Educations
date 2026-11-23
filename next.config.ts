@@ -1,20 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  output: "export",
   images: {
-    unoptimized: true, // Needed if using <Image>
+    // Images uploaded from /admin are served from Neon Object Storage
+    remotePatterns: [{ protocol: "https", hostname: "**.storage.**.aws.neon.tech" }],
+  },
+  experimental: {
+    // Admin image uploads go through a server action (default limit is 1 MB)
+    serverActions: { bodySizeLimit: "10mb" },
   },
 };
-// next.config.js
-const withMDX = require("@next/mdx")({
-  extension: /\.mdx?$/, // Ensure `.mdx` files are treated as MDX
-});
-
-module.exports = withMDX({
-  // Other Next.js config options go here
-  pageExtensions: ["js", "jsx", "ts", "tsx", "mdx"], // Make sure `.mdx` is included
-});
 
 export default nextConfig;
