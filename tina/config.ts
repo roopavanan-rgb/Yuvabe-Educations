@@ -1,19 +1,119 @@
 import { defineConfig } from "tinacms";
 
+const MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+// Tina Cloud saves edits as commits to this branch. `tinacms dev` ignores
+// these and edits local files instead.
+const branch =
+  process.env.NEXT_PUBLIC_TINA_BRANCH ||
+  process.env.VERCEL_GIT_COMMIT_REF ||
+  "main";
+
 export default defineConfig({
+  branch,
+  clientId: process.env.NEXT_PUBLIC_TINA_CLIENT_ID,
+  token: process.env.TINA_TOKEN,
   build: {
     outputFolder: "admin",
     publicFolder: "public",
   },
   media: {
     tina: {
-      mediaRoot: "images/blogs",
+      // Root of the media library; blog images live in images/blogs,
+      // newsletter covers in images/newsletters
+      mediaRoot: "images",
       publicFolder: "public",
     },
   },
-  contentApiUrlOverride: "http://localhost:4001/graphql", // Local backend
   schema: {
     collections: [
+      {
+        name: "newsletter",
+        label: "Newsletters",
+        path: "content/newsletters",
+        format: "json",
+        ui: {
+          filename: {
+            // e.g. 2026-11-thankful-for-what-grows
+            slugify: (values) =>
+              `${values?.year || "year"}-${String(
+                MONTHS.indexOf(values?.month) + 1
+              ).padStart(2, "0")}-${String(values?.subtitle || "newsletter")
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-|-$/g, "")
+                .slice(0, 50)}`,
+          },
+        },
+        defaultItem: () => ({
+          title: "YUVABEAT",
+          month: MONTHS[new Date().getMonth()],
+          year: String(new Date().getFullYear()),
+        }),
+        fields: [
+          {
+            type: "string",
+            name: "subtitle",
+            label: "Headline",
+            description: "The newsletter's headline, e.g. \"Thankful for What Grows\"",
+            isTitle: true,
+            required: true,
+          },
+          {
+            type: "string",
+            name: "title",
+            label: "Series name",
+            description: "Shown above the headline on the card. Usually YUVABEAT.",
+            required: true,
+          },
+          {
+            type: "string",
+            name: "month",
+            label: "Month",
+            options: MONTHS,
+            required: true,
+          },
+          {
+            type: "string",
+            name: "year",
+            label: "Year",
+            required: true,
+            ui: {
+              validate: (value) =>
+                value && !/^\d{4}$/.test(value) ? "Enter a 4-digit year, e.g. 2026" : undefined,
+            },
+          },
+          {
+            type: "string",
+            name: "description",
+            label: "Short description",
+            description: "One or two sentences shown next to the card",
+            required: true,
+            ui: { component: "textarea" },
+          },
+          {
+            type: "image",
+            name: "image",
+            label: "Cover image",
+            description: "Upload to the newsletters folder. Landscape photos work best.",
+            required: true,
+          },
+          {
+            type: "string",
+            name: "link",
+            label: "Mailchimp link",
+            description: "The public link to the newsletter (mailchi.mp/...)",
+            required: true,
+            ui: {
+              validate: (value) =>
+                value && !/^https?:\/\//.test(value) ? "Must start with https://" : undefined,
+            },
+          },
+        ],
+      },
       {
         name: "blog",
         label: "Blogs",
