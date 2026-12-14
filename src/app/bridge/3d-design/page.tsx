@@ -1,1161 +1,9231 @@
-"use client";
-import Link from "next/link";
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { Target } from "lucide-react";
+/* eslint-disable @next/next/no-img-element */
+// 3D Product Design Programme page.
+// Generated from the design in public/3d/index.html; images come from public/3d/.
+import type { Metadata } from "next";
+import { Nunito_Sans, Poppins } from "next/font/google";
+import "./3d-design.css";
+import Motion3D from "./Motion3D";
 
-export default function design() {
+// The design uses heavier weights (800/900) than the site-wide fonts load,
+// so this page loads its own copies and overrides the font variables locally.
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-primary",
+});
+const nunitoSans = Nunito_Sans({
+  subsets: ["latin"],
+  weight: ["400", "600", "700", "800"],
+  variable: "--font-secondary",
+});
+
+export const metadata: Metadata = {
+  title: "3D Product Design Programme | Yuvabe Education",
+  description:
+    "Free 2-month 3D Product Design programme by Yuvabe Education × 3DPD. Online + weekend practicals at Saracon Campus, Auroville. Paid internship with 3DPD, Bengaluru, for selected students.",
+};
+
+export default function ThreeDDesignPage() {
   return (
-    <>
-      {/* Hero */}
-      {/* Wrapper */}
-      <section className="bg-gradient-to-b from-[#3416D8] to-[#6081D0] pb-16 xl:pb-32 md:pb-24 xl:pt-40 pt-16 md:pt-40 relative overflow-hidden">
-        <motion.div
-          className="max-w-[1240px] flex flex-col m-auto px-5 md:px-8 xl:px-0 gap-y-6 md:gap-y-12 lg:gap-y-12 z-10"
-          initial={{ opacity: 0, x: -25 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          {/* Text */}
-          <div className="flex flex-col gap-y-6">
-            <h1 className="font-open-sans text-white font-extrabold xl:text-5xl md:text-4xl text-3xl  mb-2 md:mb-3 lg:mb-4 max-w-200 z-10 text-center lg:text-left">
-              Turn Ideas Into Real Products - 3D Product Design Programme
-            </h1>
-            <p className="font-open-sans text-white font-bold   md:text-xl text-[16px] z-10 text-center lg:text-left">
-              A 12-Week Online Industry-Oriented Learning Journey |<br />{" "}
-              Hands-On Learning | Starts March 2026
-            </p>
-            <p className="font-open-sans text-white font-normal md:text-[18px] text-[14px] max-w-[950px] z-10 text-center lg:text-left">
-              An innovative 3D product design program by Yuvabe Education Bridge
-              Programme, led by an award-winning Industrial Design expert.{" "}
-              <br /> <br />
-              Master modern product design through immersive, hands-on training
-              in our Makers Space. From design thinking and CAD modeling in
-              Fusion 360 to mechanisms, prototyping, and 3D printing — you'll
-              work with real tools and materials, not just theory.
-              <br /> <br />
-              Collaborate with mentors, learn alongside peers, and build actual
-              products. Every week, you move closer to turning your ideas into a
-              finished prototype — in a structured, industry-focused environment
-              built for results.
-            </p>
-          </div>
-
-          {/* Buttons */}
-          <div className="flex flex-row justify-start gap-8 flex-wrap md:flex-nowrap z-10">
-            {/* Apply Now */}
-            <Link href={"https://forms.gle/kPdDvDWuoC2BYDJAA"} target="_blank">
-              <div className="bg-white px-9 py-3 md:py-[18.5px] rounded-4xl w-2xs">
-                <p className="font-open-sans font-bold md:text-xl text-[14px] md:text-[16px] text-[#3518D8] text-center">
-                  Apply Now
-                </p>
-              </div>
-            </Link>
-
-            {/* /~ Download Brochure ~/
-            <Link href={"../docs/3D Printing Brochure New.pdf"} target="_blank">
-              <div className="bg-transparent px-9 py-3 md:py-[18.5px] rounded-4xl border-white border-2 w-2xs">
-                <p className="font-open-sans font-bold  md:text-xl text-[14px] md:text-[16px] text-white text-center">
-                  Download Brochure
-                </p>
-              </div>
-            </Link>*/}
-          </div>
-        </motion.div>
-        {/* Image Wrapper */}
-        <motion.div
-          className="absolute top-[70%] md:top-[-10%] right-[-5%] z-1"
-          initial={{ opacity: 0, x: 25 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <Image
-            src="/images/3d-design/Group 47.png"
-            alt="Bridge Image"
-            width={474.14}
-            height={456.82}
-            className="h-100 md:h-125 lg:h-[550px] object-cover"
-          />
-        </motion.div>
-        {/* Blur Effects */}
-        <div className="absolute w-122 h-122 left-0 top-0 bg-[rgba(152,0,203,0.5)] filter blur-[105.805px] scale-50 md:scale-75 lg:scale-100"></div>
-        <div className="absolute w-[511.51px] h-[511.51px] right-0 bottom-0 bg-[rgba(152,0,203,0.5)] filter blur-[164.805px] scale-50 md:scale-75 lg:scale-100"></div>
-      </section>
-
-      {/* Why This Course */}
-      <section className="bg-white pb-16 xl:pb-32 md:pb-24 xl:pt-32 pt-16 md:pt-24 relative overflow-hidden">
-        <div className="max-w-[1240px] flex flex-col m-auto px-5 md:px-8 xl:px-0 gap-y-6 md:gap-y-12 lg:gap-y-12 z-10">
-          {/* Translucent Box */}
-          <motion.div
-            className="flex flex-col gap-y-6 py-8 md:py-12 lg:py-16 lg:px-[90px] md:px-16 px-4 custom-glass custom-glass-border border-[1.5px] z-10"
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            viewport={{ once: true }}
-          >
-            <motion.h2
-              className="font-bold font-open-sans leading-[150%] xl:text-5xl md:text-4xl text-3xl  bg-gradient-to-b from-[#3416D8] via-[#3416D8] via-[21.54%] to-[#A887F6] to-[88.46%] bg-clip-text text-transparent text-center"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-              viewport={{ once: true }}
-            >
-              Why this Course?
-            </motion.h2>
-            <div className="lg:text-center">
-              <ul className="list-disc list-inside lg:text-left md:inline-block">
-                <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-black">
-                  <span className="font-bold">
-                    Hands-On, In-Person Learning{" "}
-                  </span>{" "}
-                  – Classroom-based training in a fully equipped lab. No passive
-                  lectures — just real work.
-                </li>
-                <br />
-                <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-black">
-                  <span className="font-bold">Industry Expert Mentorship</span>{" "}
-                  – Learn directly from seasoned designers and engineers who've
-                  built real products.
-                </li>{" "}
-                <br />
-                <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-black">
-                  <span className="font-bold">Idea to Printed Product</span> –
-                  Experience the complete journey: concept → 3D model →
-                  prototype → final printed product.
-                </li>{" "}
-                <br />
-                <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-black">
-                  <span className="font-bold">Real-World Projects</span> –
-                  Tackle practical design challenges with hands-on expert
-                  feedback at every stage.
-                </li>{" "}
-                <br />
-                <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-black">
-                  <span className="font-bold">Fusion 360 Training</span> –
-                  Master the industry-standard CAD tool used across
-                  manufacturing and product development.
-                </li>{" "}
-                <br />
-                <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-black">
-                  <span className="font-bold">Portfolio & Certification</span> –
-                  Graduate with real products in your portfolio and an
-                  industry-recognised certificate.
-                </li>
-              </ul>
-            </div>
-          </motion.div>
-        </div>
-        {/* Image */}
-        <Image
-          src="/images/3d-design/Group 427320990.png"
-          alt="Bridge Image"
-          width={1009}
-          height={546.64}
-          className="absolute bottom-0 left-0 h-auto md:h-auto lg:h-auto object-cover z-1"
+    <div
+      className={`p3d ${poppins.variable} ${nunitoSans.variable}`}
+      style={{
+        width: "100%",
+        background: "#0A1030",
+        color: "#E6EBF4",
+        fontFamily: "var(--font-secondary), var(--font-primary), sans-serif",
+      }}
+    >
+      <Motion3D />
+      <section data-grid=""
+        style={{
+          position: "relative",
+          overflow: "hidden",
+          backgroundColor: "#0A1030",
+          backgroundImage:
+            "linear-gradient(rgba(143,188,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(143,188,255,0.07) 1px, transparent 1px)",
+          backgroundSize: "40px 40px",
+        }}
+      >
+        <div data-orb="1"
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            right: "-200px",
+            top: "-160px",
+            width: "760px",
+            height: "760px",
+            borderRadius: "50%",
+            background:
+              "radial-gradient(circle, rgba(107,44,224,0.42) 0%, rgba(107,44,224,0) 65%)",
+          }}
         />
-      </section>
-
-      {/* Who Should Apply */}
-      {/* Wrapper */}
-      <section className="bg-gradient-to-b from-[#3416D8] to-[#6081D0] pb-16 xl:pb-32 md:pb-24 xl:pt-32 pt-16 md:pt-40 relative overflow-hidden">
-        <div className="max-w-[1240px] flex flex-col m-auto px-5 md:px-8 xl:px-0 gap-y-6 md:gap-y-12 lg:gap-y-12 z-10">
-          {/* Text */}
-          <motion.div
-            className="flex flex-col gap-y-6"
-            initial={{ opacity: 0, x: -100 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
+        <div data-orb="2"
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            left: "-260px",
+            bottom: "-300px",
+            width: "760px",
+            height: "760px",
+            borderRadius: "50%",
+            background:
+              "radial-gradient(circle, rgba(61,139,255,0.22) 0%, rgba(61,139,255,0) 65%)",
+          }}
+        />
+        <div
+          style={{
+            width: "100%",
+            maxWidth: "1200px",
+            margin: "0 auto",
+            padding: "0 24px",
+            boxSizing: "border-box",
+            position: "relative",
+            paddingTop: "20px",
+            paddingBottom: "104px",
+          }}
+        >
+          <nav
+            aria-label="Breadcrumb"
+            style={{
+              fontFamily: "var(--font-primary), system-ui, sans-serif",
+              fontSize: "13px",
+              letterSpacing: "0.08em",
+              color: "#C0CCE4",
+              padding: "8px 0 44px",
+            }}
           >
-            <h2 className="font-open-sans text-white font-bold xl:text-5xl md:text-4xl text-3xl  mb-2 md:mb-3 lg:mb-4 z-10 text-center lg:text-left">
-              Who Should Apply?
-            </h2>
-            <p className="font-open-sans text-white font-normal md:text-[18px] text-[14px] max-w-[1065px] z-10 text-center lg:text-left">
-              This course is built for curious minds and problem-solvers:
-            </p>
-            <ul className="list-disc list-inside lg:text-left md:inline-block z-10">
-              <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-white">
-                <span className="font-bold">Students & Graduates</span> –
-                Engineering, design, architecture, or any educational background
-              </li>
-              <br />
-              <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-white">
-                <span className="font-bold">Makers & DIYers</span> – Hobbyists
-                ready to take their skills to a structured, professional level
-              </li>
-              <br />
-              <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-white">
-                <span className="font-bold">Entrepreneurs & Innovators</span> –
-                Validate and prototype your product idea before going to market
-              </li>
-              <br />
-              <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-white">
-                <span className="font-bold">
-                  Professionals & Career Switchers
+            <a href="/" style={{ color: "#C0CCE4", textDecoration: "none" }}>
+              {"HOME"}
+            </a>{" "}
+            <span style={{ color: "#8FBCFF" }}>{"/"}</span>{" "}
+            <a
+              href="/bridge"
+              style={{ color: "#C0CCE4", textDecoration: "none" }}
+            >
+              {"PROGRAMS"}
+            </a>{" "}
+            <span style={{ color: "#8FBCFF" }}>{"/"}</span>{" "}
+            <span style={{ color: "#F7C028", fontWeight: "700" }}>
+              {"3D PRODUCT DESIGN"}
+            </span>
+          </nav>
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              gap: "56px",
+            }}
+          >
+            <div
+              style={{
+                flex: "1 1 460px",
+                minWidth: "0",
+                display: "flex",
+                flexDirection: "column",
+                gap: "24px",
+              }}
+            >
+              <div data-hero="1"
+                className="tag"
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "12px",
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "700",
+                  fontSize: "13px",
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                  color: "#8FBCFF",
+                }}
+              >
+                <span style={{ color: "#F7C028" }}>{"JAN 2027"}</span>
+                <span
+                  style={{
+                    width: "36px",
+                    height: "1.5px",
+                    background: "#8FBCFF",
+                  }}
+                />
+                {"3D Product Design Programme"}
+              </div>
+              <h1 data-hero="2"
+                style={{
+                  margin: "0",
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "900",
+                  fontSize: "clamp(42px, 6vw, 76px)",
+                  lineHeight: "0.98",
+                  letterSpacing: "-0.03em",
+                  color: "#FFFFFF",
+                }}
+              >
+                {"YOUR 3D DESIGN "}
+                <span style={{ color: "#A785FF" }}>
+                  {"CAREER STARTS HERE."}
                 </span>
-                – Step confidently into the fast-growing design industry
-              </li>
-            </ul>
-            <p className="font-open-sans text-white font-normal md:text-[18px] text-[14px] max-w-[1065px] z-10">
-              If you have a maker's mindset and the drive to learn — this
-              programme is for you.
-            </p>
-          </motion.div>
-        </div>
-        {/* Image Wrapper */}
-        <motion.div
-          className="absolute bottom-[-5%] md:bottom-[-5%] right-[-50%] md:right-[-5%] z-1"
-          initial={{ opacity: 0, x: 100 }} // Start 50px to the right of its normal position
-          whileInView={{ opacity: 1, x: 0 }} // Animate to its original position
-          transition={{ duration: 0.8 }} // Duration of the animation
-          viewport={{ once: true }} // Trigger only once when the image is in view
-        >
-          <Image
-            src="/images/3d-design/Firefly_High-resolution.png"
-            alt="Bridge Image"
-            width={478}
-            height={526}
-            unoptimized
-            className="max-w-[30%] md:max-w-[50%] lg:max-w-full object-cover"
-          />
-        </motion.div>
-        {/* Blur Effects */}
-        <div className="absolute w-122 h-122 left-0 top-0 bg-[rgba(152,0,203,0.5)] filter blur-[105.805px] scale-50 md:scale-75 lg:scale-100"></div>
-        <div className="absolute w-[511.51px] h-[511.51px] right-0 bottom-0 bg-[rgba(152,0,203,0.5)] filter blur-[164.805px] scale-50 md:scale-75 lg:scale-100"></div>
-      </section>
-
-      {/* What You'll Learn */}
-      <section className="bg-white pb-16 xl:pb-32 md:pb-24 xl:pt-32 pt-16 md:pt-24 relative overflow-hidden">
-        <div className="max-w-[1240px] flex flex-col m-auto px-5 md:px-8 xl:px-0 gap-y-6 md:gap-y-12 lg:gap-y-12 z-10">
-          {/* Translucent Box */}
-          <motion.div
-            className="flex flex-col gap-y-6 py-8 md:py-12 lg:py-16 lg:px-[90px] md:px-16 px-4 custom-glass custom-glass-border border-[1.5px] z-10"
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            viewport={{ once: true }} // Ensure the animation only runs once when in view
-          >
-            <motion.h2
-              className="font-bold leading-[150%] xl:text-5xl md:text-4xl text-3xl  bg-gradient-to-b from-[#3416D8] via-[#3416D8] via-[21.54%] to-[#A887F6] to-[88.46%] bg-clip-text text-transparent text-center"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-              viewport={{ once: true }}
-            >
-              What You'll Learn
-            </motion.h2>
-            <p className="font-open-sans  md:text-[18px] text-[14px] text-black text-center lg:text-left">
-              In 12 weeks, you'll go from idea to finished prototype:
-            </p>
-            <div>
-              <ul className="list-disc list-inside lg:text-left md:inline-block">
-                <li className="font-open-sans font-bold  md:text-[18px] text-[14px] text-black">
-                  Grasp core product design principles — mechanisms, components,
-                  and manufacturability
-                </li>
-                <br />
-                <li className="font-open-sans font-bold  md:text-[18px] text-[14px] text-black">
-                  Spot real-world problems and develop practical, user-centered
-                  solutions
-                </li>
-                <br />
-                <li className="font-open-sans font-bold  md:text-[18px] text-[14px] text-black">
-                  Gain hands-on skills using tools, standard components, and
-                  workshop practices
-                </li>
-                <br />
-                <li className="font-open-sans font-bold  md:text-[18px] text-[14px] text-black">
-                  Build 3D models and assemblies using Autodesk Fusion 360
-                </li>
-                <br />
-                <li className="font-open-sans font-bold  md:text-[18px] text-[14px] text-black">
-                  Optimise designs for manufacturing and 3D printing
-                </li>
-                <br />
-                <li className="font-open-sans font-bold  md:text-[18px] text-[14px] text-black">
-                  Complete a full product development cycle — from concept to
-                  prototype
-                </li>
-              </ul>
-            </div>
-          </motion.div>
-        </div>
-        {/* Image */}
-        <Image
-          src="/images/3d-design/Group 427321013.png"
-          alt="Bridge Image"
-          width={1070}
-          height={711}
-          className="absolute bottom-0 xl:bottom-[-25%] right-0 xl:right[-8%] h-full md:h-full lg:h-full object-cover z-1"
-        />
-      </section>
-
-      {/* Course Schedule, Format, and Fees */}
-      {/* Wrapper */}
-      <section className="bg-gradient-to-b from-[#3416D8] to-[#6081D0] pb-16 xl:pb-32 md:pb-24 xl:pt-32 pt-16 md:pt-40 relative overflow-hidden">
-        <div className="max-w-[1240px] flex flex-col m-auto px-5 md:px-8 xl:px-0 gap-y-6 md:gap-y-12 lg:gap-y-12 z-10">
-          {/* Text */}
-          <motion.div
-            className="flex flex-col gap-y-6"
-            initial={{ opacity: 0, x: -25 }} // Start with opacity 0 and slide in from the left
-            whileInView={{ opacity: 1, x: 0 }} // Animation trigger when in view
-            transition={{ duration: 0.8 }} // Duration of animation
-            viewport={{ once: true }} // Ensure the animation only runs once when in view
-          >
-            <h2 className="font-open-sans text-white font-bold xl:text-5xl md:text-4xl text-3xl  mb-2 md:mb-3 lg:mb-4 lg:text-left text-center z-10">
-              Course Format, Schedule & Fees
-            </h2>
-            <ul className="list-disc list-inside lg:text-left md:inline-block z-10">
-              <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-white">
-                <span className="font-bold">Location:</span> Yuvabe Campus,
-                Auroville
-              </li>
-              <br />
-              <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-white">
-                <span className="font-bold">Hours:</span> 9 AM – 5 PM | Monday
-                to Friday
-              </li>
-              {/* <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-white">
-                <span className="font-bold">Format:</span> 100% Live Online
-              </li> */}
-              <br />
-              <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-white">
-                <span className="font-bold">Format: </span> In-person classroom
-                sessions
-              </li>
-              <br />
-              <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-white">
-                <span className="font-bold">Outcome: </span>
-                Industry-recognised certificate + job-ready portfolio +
-                internship support
-              </li>
-              <br />
-              <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-white">
-                <span className="font-bold">Fees: </span>
-                100% Free
-              </li>
-              <br />
-              <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-white">
-                <span className="font-bold">Language: </span>
-                Tamil & English
-              </li>
-
-              {/* <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-white">
-                <span className="font-bold">Location:</span>
-                Anywhere you are, just bring a laptop and Wi-Fi
-              </li> */}
-
-              {/* <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-white">
-                <span className="font-bold">Registration Fee:</span>
-                Rs. 500
-              </li> */}
-
-              {/* <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-white">
-                <span className="font-bold">Course Fee:</span>
-                Rs. 9000 (Rs 3000 per month)
-              </li> */}
-            </ul>
-          </motion.div>
-        </div>
-        {/* Image */}
-        {/* First Image (animate from left) */}
-        <motion.div
-          className="absolute top-[-5%] md:top-[-5%] left-[-25%] xl:left-[-15%] md:left-[-20%] max-w-[50%] md:max-w-[60%] xl:max-w-full object-cover z-1"
-          initial={{ opacity: 0, x: -50 }} // Start with opacity 0 and slide from the left
-          whileInView={{ opacity: 1, x: 0 }} // Trigger animation when in view
-          transition={{ duration: 0.8 }} // Duration of animation
-          viewport={{ once: true }} // Ensure the animation only runs once when in view
-        >
-          <Image
-            src="/images/3d-design/3d-07.png"
-            alt="First Image"
-            width={368}
-            height={373}
-            unoptimized
-            className="object-cover"
-          />
-        </motion.div>
-
-        {/* Second Image (animate from right) */}
-        <motion.div
-          className="absolute xl:top-[30%] top-[40%] xl:right-[15%] right-0 max-w-[50%] md:max-w-[60%] xl:max-w-full object-cover z-1"
-          initial={{ opacity: 0, x: 100 }} // Start with opacity 0 and slide from the left
-          whileInView={{ opacity: 1, x: 0 }} // Trigger animation when in view
-          transition={{ duration: 0.8 }} // Duration of animation
-          viewport={{ once: true }} // Ensure the animation only runs once when in view
-        >
-          <Image
-            src="/images/3d-design/3d-05.png"
-            alt="Second Image"
-            width={447.26}
-            height={484.25}
-            unoptimized
-            className="object-cover"
-          />
-        </motion.div>
-        {/* Blur Effects */}
-        <div className="absolute w-122 h-122 left-0 top-0 bg-[rgba(152,0,203,0.5)] filter blur-[105.805px] scale-50 md:scale-75 lg:scale-100"></div>
-        <div className="absolute w-[511.51px] h-[511.51px] right-0 bottom-0 bg-[rgba(152,0,203,0.5)] filter blur-[164.805px] scale-50 md:scale-75 lg:scale-100"></div>
-      </section>
-
-      {/* What Makes This Programme Different */}
-      <section className="bg-white pb-16 xl:pb-32 md:pb-24 xl:pt-32 pt-16 md:pt-24 relative overflow-hidden">
-        <div className="max-w-[1240px] flex flex-col m-auto px-5 md:px-8 xl:px-0 gap-y-6 md:gap-y-12 lg:gap-y-12 z-10">
-          {/* Translucent Box */}
-          <motion.div
-            className="flex flex-col gap-y-6 py-8 md:py-12 lg:py-16 lg:px-[90px] md:px-16 px-4 custom-glass custom-glass-border border-[1.5px] z-10"
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            viewport={{ once: true }} // Trigger the animation only once when the element comes into view
-          >
-            <motion.h2
-              className="font-bold leading-[150%] xl:text-5xl md:text-4xl text-3xl  bg-gradient-to-b from-[#3416D8] via-[#3416D8] via-[21.54%] to-[#A887F6] to-[88.46%] bg-clip-text text-transparent text-center"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-              viewport={{ once: true }}
-            >
-              What Makes This Programme Different
-            </motion.h2>
-
-            <div className="md:text-center">
-              <ul className="list-disc list-inside lg:text-left md:inline-block">
-                <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-black">
-                  <span className="font-bold">
-                    Award-Winning Facilitator — Mr. Krishna Thiruvengadam
-                  </span>
-                  <br />
-                  Learn directly from a nationally recognised 3D Product Design
-                  expert with deep industry experience and a hands-on mentoring
-                  style throughout the programme.
-                </li>
-                <br />
-                <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-black">
-                  <span className="font-bold">Inside Industry Demand</span>
-                  <br />
-                  Understand exactly why product and industrial design skills
-                  are in growing demand across sectors — and how to position
-                  yourself.
-                </li>
-                <br />
-                <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-black">
-                  <span className="font-bold">Job-Ready from Day One</span>
-                  <br />
-                  Build practical, employer-valued skills for roles like CAD
-                  Designer, Product Designer, or Additive Manufacturing
-                  Specialist.
-                </li>
-                <br />
-                <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-black">
-                  <span className="font-bold">Alumni Community Access</span>
-                  <br />
-                  Step into a thriving network of learners and professionals who
-                  continue to support each other beyond the course.
-                </li>
-                <br />
-                <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-black">
-                  <span className="font-bold">Professional Portfolio</span>
-                  <br />
-                  Complete a full design project and walk away with a portfolio
-                  that speaks louder than any CV.
-                </li>
-              </ul>
-            </div>
-          </motion.div>
-        </div>
-        {/* Image */}
-        <Image
-          src="/images/3d-design/3d-08.png"
-          alt="Bridge Image"
-          width={1070}
-          height={711}
-          className="absolute bottom-[-10%] xl:bottom-[-10%] left-0 xl:left-[-14%] h-full md:h-full lg:h-full object-cover z-1"
-        />
-      </section>
-
-      {/* Where This Can Take You */}
-      <section className="bg-gradient-to-b from-[#3416D8] to-[#6081D0] pb-16 xl:pb-32 md:pb-24 xl:pt-32 pt-16 md:pt-40 relative overflow-hidden">
-        <motion.div
-          className="max-w-[1240px] flex flex-col m-auto px-5 md:px-8 xl:px-0 gap-y-6 md:gap-y-12 lg:gap-y-12 z-10"
-          initial={{ opacity: 0, x: -25 }} // Start with opacity 0 and slide from the left
-          whileInView={{ opacity: 1, x: 0 }} // Trigger animation when in view
-          transition={{ duration: 0.8 }} // Duration of animation
-          viewport={{ once: true }} // Trigger only once when the element comes into view
-        >
-          {/* Text */}
-          <div className="flex flex-col gap-y-6 z-10">
-            <h2 className="font-open-sans text-white font-bold xl:text-5xl md:text-4xl text-3xl  mb-2 md:mb-3 lg:mb-4 text-center lg:text-left z-10">
-              Where This Can Take You
-            </h2>
-            <p className="font-open-sans font-bold  md:text-xl text-[16px] text-white text-center lg:text-left">
-              By the end of the course, you’ll be able to:
-            </p>
-            <ul className="list-disc list-inside lg:text-left md:inline-block z-10">
-              <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-white">
-                Work with design studios or engineering teams on product
-                development and 3D modelling
-              </li>
-              <br />
-              <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-white">
-                Join manufacturing industries to support design and production
-                workflows
-              </li>
-              <br />
-              <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-white">
-                Collaborate with startups or innovation labs on early-stage
-                product concepts
-              </li>
-              <br />
-              <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-white">
-                Offer freelance CAD and 3D design services to clients across
-                industries
-              </li>
-              <br />
-              <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-white">
-                Launch your own venture in product design, prototyping, or
-                digital design services
-              </li>
-            </ul>
-          </div>
-        </motion.div>
-        {/* Image */}
-        <motion.div
-          initial={{ opacity: 0, x: 100 }} // Start with opacity 0 and slide from the left
-          whileInView={{ opacity: 1, x: 0 }} // Trigger animation when in view
-          transition={{ duration: 0.8 }} // Duration of animation
-          viewport={{ once: true }} // Ensure the animation only runs once when in view
-          className="absolute xl:top-[30%] top-[40%] xl:right-[-4%] right-0 max-w-[50%] md:max-w-[60%] xl:max-w-full object-cover z-1"
-        >
-          <Image
-            src="/images/3d-design/3d-06.png"
-            alt="Bridge Image"
-            width={511.7}
-            height={419.2}
-            unoptimized
-            className="object-cover"
-          />
-        </motion.div>
-        {/* Blur Effects */}
-        <div className="absolute w-122 h-122 left-0 top-0 bg-[rgba(152,0,203,0.5)] filter blur-[105.805px] scale-50 md:scale-75 lg:scale-100"></div>
-        <div className="absolute w-[511.51px] h-[511.51px] right-0 bottom-0 bg-[rgba(152,0,203,0.5)] filter blur-[164.805px] scale-50 md:scale-75 lg:scale-100"></div>
-      </section>
-
-      {/* Enrolment Process */}
-      <section className="bg-white pb-16 xl:pb-32 md:pb-24 xl:pt-32 pt-16 md:pt-24 relative overflow-hidden">
-        <div className="max-w-[1240px] flex flex-col m-auto px-5 md:px-8 xl:px-0 gap-y-6 md:gap-y-12 lg:gap-y-32 z-10">
-          {/* Enrollment Process */}
-          {/* <div className="flex flex-col gap-y-6">
-            <motion.h2
-              className="font-bold leading-[150%] xl:text-5xl md:text-4xl text-3xl  bg-gradient-to-b from-[#3416D8] via-[#3416D8] via-[21.54%] to-[#A887F6] to-[88.46%] bg-clip-text text-transparent text-center"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-              viewport={{ once: true }}
-            >
-              Enrolment Process
-            </motion.h2>
-            /~ Text ~/
-            <div>
-              <ol className="list-inside lg:text-left list-none">
-                <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-black text-center">
-                  <span className="font-bold">Apply Online</span>
-                </li>
-                <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-black text-center">
-                  <span className="font-bold">Pay & Confirm Enrollment </span>
-                  Limited Seats — Only 30 Spots Per Batch!
-                </li>
-              </ol>
-            </div>
-            /~ Buttons ~/
-            <motion.div
-              className="flex flex-row justify-center gap-8 flex-wrap md:flex-nowrap z-10"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-              viewport={{ once: true }}
-            >
-              /~ Apply Now ~/
-              <Link
-                href={"https://forms.gle/kPdDvDWuoC2BYDJAA"}
-                target="_blank"
+              </h1>
+              <p data-hero="3"
+                style={{
+                  margin: "0",
+                  fontFamily: "var(--font-secondary), sans-serif",
+                  fontSize: "19px",
+                  lineHeight: "1.6",
+                  color: "#C0CCE4",
+                  maxWidth: "540px",
+                }}
               >
-                <div className="bg-[#3518D8] px-9 py-3 md:py-[18.5px] rounded-4xl w-2xs">
-                  <p className="font-open-sans font-bold md:text-xl text-[14px] md:text-[16px] text-white text-center">
-                    Apply Now
-                  </p>
-                </div>
-              </Link>
-
-              /~      /~ Download Brochure ~/
-              <Link
-                href={"../docs/3D Printing Brochure New.pdf"}
-                target="_blank"
+                {
+                  "A free, industry-led 3D Product Design programme with 3DPD — 3D Product Development. Train for two months, then get ready to "
+                }
+                <strong style={{ color: "#F7C028" }}>
+                  {"work in Bengaluru"}
+                </strong>
+                {" through a paid internship for selected students."}
+              </p>
+              <div data-hero="4"
+                style={{
+                  position: "relative",
+                  border: "1px solid rgba(143,188,255,0.28)",
+                  background: "rgba(18,42,107,0.35)",
+                  borderRadius: "6px",
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))",
+                }}
               >
-                <div className="bg-transparent px-9 py-3 md:py-[18.5px] rounded-4xl border-[#3518D8] border-2 w-2xs">
-                  <p className="font-open-sans font-bold  md:text-xl text-[14px] md:text-[16px] text-[#3518D8] text-center">
-                    Download Brochure
-                  </p>
-                </div>
-              </Link>~/
-            </motion.div>
-          </div>*/}
-          {/* /~ Translucent Box / FAQs ~/
-          <motion.div
-            className="flex flex-col gap-y-6 py-8 md:py-12 lg:py-16 lg:px-[90px] md:px-16 px-4 custom-glass custom-glass-border border-[1.5px] z-10 justify-center items-center "
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            viewport={{ once: true }}
-          >
-            <motion.h2
-              className="font-bold leading-[150%] xl:text-5xl md:text-4xl text-3xl  bg-gradient-to-b from-[#3416D8] via-[#3416D8] via-[21.54%] to-[#A887F6] to-[88.46%] bg-clip-text text-transparent text-center"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-              viewport={{ once: true }}
-            >
-              FAQs
-            </motion.h2>
-            <div>
-              <ul className="list-none list-inside text-center md:inline-block">
-                <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-black">
-                  <span className="font-bold">
-                    Is the course beginner-friendly?
-                  </span>
-                  <br />
-                  Yes! No prior experience in design or CAD is required.
-                </li>
-                <br />
-                <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-black">
-                  <span className="font-bold">Do I need special software?</span>
-                  <br />
-                  We’ll provide access to Fusion 360, which works on most
-                  laptops.
-                </li>
-                <br />
-                <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-black">
-                  <span className="font-bold">
-                    Can I join from outside India?
-                  </span>
-                  <br />
-                  Absolutely — this course is open globally.
-                </li>
-                <br />
-                <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-black">
-                  <span className="font-bold">
-                    What happens if I miss a class?
-                  </span>
-                  <br />
-                  Recordings and catch-up sessions will be available for missed
-                  content.
-                </li>
-                <br />
-                <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-black">
-                  <span className="font-bold">Will I get certified?</span>
-                  <br />
-                  Yes, upon successful completion of your project and
-                  assessments.
-                </li>
-                <br />
-                <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-black">
-                  <span className="font-bold">Is there a final project?</span>
-                  <br />
-                  Yes, your capstone project is a real-world challenge to test
-                  and showcase your skills.
-                </li>
-              </ul>
-            </div>
-          </motion.div>*/}
-
-          {/* Translucent Box / A Collaboration You Can Trust */}
-          <motion.div
-            className="flex flex-col gap-y-6 py-8 md:py-12 lg:py-16 lg:px-[90px] md:px-16 px-4 custom-glass custom-glass-border border-[1.5px] z-10"
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            viewport={{ once: true }}
-          >
-            <motion.h2
-              className="font-bold leading-[150%] xl:text-5xl md:text-4xl text-3xl  bg-gradient-to-b from-[#3416D8] via-[#3416D8] via-[21.54%] to-[#A887F6] to-[88.46%] bg-clip-text text-transparent text-center"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-              viewport={{ once: true }}
-            >
-              An Initiative You Can Trust
-            </motion.h2>
-            <div>
-              <p className="font-open-sans font-normal  md:text-[18px] text-[14px] text-black text-center ">
-                <span className="font-bold">Yuvabe Education </span>
-                is a purpose-driven learning platform rooted in Auroville.
-                Through its <span className="font-bold">Bridge Programme</span>,
-                Yuvabe empowers young adults with practical skills, hands-on
-                experience, and a supportive community. Their holistic approach
-                blends technical training with personal growth — preparing
-                learners to thrive in a dynamic, real-world environment.
-              </p>
-              {/* <p className="font-open-sans font-normal  md:text-[18px] text-[14px] text-black text-center ">
-                <span className="font-bold">3DPD </span>
-                is India's largest integrated 3D printing bureau, pioneering
-                rapid prototyping and additive manufacturing since 2000. With
-                over two decades of experience, they offer end-to-end solutions
-                across industries like aerospace, automotive, and healthcare.
-                Their expertise spans technologies such as SLA, SLS, CNC
-                machining, and metal casting, making them a trusted partner for
-                innovation and precision.
-              </p>
-              <br />
-              <br className="hidden md:block" />
-              <p className="font-open-sans font-normal  md:text-[18px] text-[14px] text-black text-center ">
-                <span className="font-bold">Yuvabe Education </span>
-                is a purpose-driven learning platform based in Auroville.
-                Through its Bridge Programme, Yuvabe empowers young adults with
-                practical skills, hands-on experience, and a supportive
-                community. Their holistic approach combines technical training
-                with personal growth, preparing learners to thrive in a dynamic
-                world.
-              </p>
-              <br />
-              <br className="hidden md:block" />
-              <p className="font-open-sans font-normal  md:text-[18px] text-[14px] text-black text-center ">
-                Together, Yuvabe Education and 3DPD bridge the gap between
-                education and industry, providing learners with the tools and
-                mentorship needed to excel in the fields of product design and
-                additive manufacturing.
-              </p> */}
-            </div>
-            <div className="flex flex-row gap-10 justify-center p-4 md:p-5 max-w-125 flex-wrap m-auto rounded-4xl">
-              {/* <Image
-                src="/images/3d-design/3d-11.png"
-                alt="Bridge Image"
-                width={138}
-                height={79}
-              /> */}
-              <Image
-                src="/images/3d-design/YB-edu-black-logo.svg"
-                alt="Bridge Image"
-                width={280}
-                height={79}
-              />
-            </div>
-          </motion.div>
-        </div>
-        {/* Image */}
-        <Image
-          src="/images/3d-design/3d-09.png"
-          alt="Bridge Image"
-          width={1137.39}
-          height={1079}
-          className="absolute top-[15%] md:top-[20%] right-0 lg:right-[-10%] h-[45%] md:h-[50%] lg:h-[65%] xl:h-full w-auto object-cover z-1"
-          unoptimized
-        />
-        <Image
-          src="/images/3d-design/3d-10.png"
-          alt="Bridge Image"
-          width={824.6}
-          height={851}
-          className="absolute bottom-[-25%] md:bottom-[-20%] lg:bottom-[-20%] left-0 h-[75%] md:h-[75%] object-cover z-1 lg:h-[120%]"
-          unoptimized
-        />
-      </section>
-
-      {/* Meet Your Instructors */}
-      <section className="bg-gradient-to-b from-[#3416D8] to-[#6081D0] pb-16 xl:pb-32 md:pb-24 xl:pt-32 pt-16 md:pt-40 relative overflow-hidden">
-        <motion.div
-          className="max-w-[1240px] flex flex-col m-auto px-5 md:px-8 xl:px-0 gap-y-6 md:gap-y-12 lg:gap-y-12 z-10"
-          initial={{ opacity: 0, x: -25 }} // Start with opacity 0 and slide from the left
-          whileInView={{ opacity: 1, x: 0 }} // Trigger animation when the element comes into view
-          transition={{ duration: 0.8 }} // Duration of animation
-          viewport={{ once: true }} // Trigger only once when the element comes into view
-        >
-          {/* Text */}
-          <div className="flex flex-col gap-y-6 z-10">
-            <h2 className="font-open-sans text-white font-bold xl:text-5xl md:text-4xl text-3xl text-center z-10">
-              Meet Your Instructor
-            </h2>
-            <p className="font-open-sans font-bold  lg:text-2xl text-[18px] md:text-[20px] text-white mb-4 md:mb-8 lg:mb-10 text-center md:max-w-10/12 m-auto">
-              Your mentors are experienced product designers, CAD experts, and
-              industry professionals passionate about teaching and innovation.
-            </p>
-            {/* Instructors */}
-            <div className="flex flex-col gap-8 md:gap-12 lg:gap-16">
-              {/* <div className="flex flex-row gap-x-12 gap-y-8 flex-wrap xl:flex-nowrap">
-                <Image
-                  src="/images/3d-design/3d-14.png"
-                  alt="Bridge Image"
-                  width={183.23}
-                  height={183.23}
-                  unoptimized
-                  className="object-cover m-auto"
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    top: "-1px",
+                    left: "-1px",
+                    width: "14px",
+                    height: "14px",
+                    borderTop: "2px solid #F7C028",
+                    borderLeft: "2px solid #F7C028",
+                  }}
                 />
-                <div>
-                  <h3 className="font-open-sans text-white font-bold lg:text-2xl text-[18px] md:text-[20px] mb-2 md:mb-3 lg:mb-4 text-center lg:text-left">
-                    Dinagaran
-                  </h3>
-                  <p className="font-open-sans text-white font-normal md:text-[18px] text-[14px] text-center lg:text-left">
-                    Dinagaran is the Head of the STEAM program at Yuvabe,
-                    Auroville. He holds an M.Tech in Electrical. Drives,
-                    controls, and brings over a decade of experience in hands-on
-                    education across robotics, electronics, coding, and 3D
-                    design and printing. He has trained students and teachers in
-                    Atal Tinkering Labs throughout Tamil Nadu and led numerous
-                    workshops that inspire innovation, critical thinking, and
-                    creativity. He is a passionate facilitator committed to
-                    nurturing future-ready learners.
-                  </p>
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    top: "-1px",
+                    right: "-1px",
+                    width: "14px",
+                    height: "14px",
+                    borderTop: "2px solid #F7C028",
+                    borderRight: "2px solid #F7C028",
+                  }}
+                />
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    bottom: "-1px",
+                    left: "-1px",
+                    width: "14px",
+                    height: "14px",
+                    borderBottom: "2px solid #F7C028",
+                    borderLeft: "2px solid #F7C028",
+                  }}
+                />
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    bottom: "-1px",
+                    right: "-1px",
+                    width: "14px",
+                    height: "14px",
+                    borderBottom: "2px solid #F7C028",
+                    borderRight: "2px solid #F7C028",
+                  }}
+                />
+                <div
+                  style={{
+                    padding: "14px 18px",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "4px",
+                  }}
+                >
+                  <div
+                    style={{
+                      fontFamily: "var(--font-primary), system-ui, sans-serif",
+                      fontWeight: "700",
+                      fontSize: "11px",
+                      letterSpacing: "0.18em",
+                      color: "#8FBCFF",
+                    }}
+                  >
+                    {"FEE"}
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: "var(--font-primary), system-ui, sans-serif",
+                      fontWeight: "700",
+                      fontSize: "16px",
+                      color: "#F7C028",
+                    }}
+                  >
+                    {"100% Free"}
+                  </div>
+                </div>
+                <div
+                  style={{
+                    padding: "14px 18px",
+                    borderLeft: "1px solid rgba(143,188,255,0.28)",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "4px",
+                  }}
+                >
+                  <div
+                    style={{
+                      fontFamily: "var(--font-primary), system-ui, sans-serif",
+                      fontWeight: "700",
+                      fontSize: "11px",
+                      letterSpacing: "0.18em",
+                      color: "#8FBCFF",
+                    }}
+                  >
+                    {"DURATION"}
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: "var(--font-primary), system-ui, sans-serif",
+                      fontWeight: "700",
+                      fontSize: "16px",
+                      color: "#FFFFFF",
+                    }}
+                  >
+                    {"2 Months"}
+                  </div>
+                </div>
+                <div
+                  style={{
+                    padding: "14px 18px",
+                    borderLeft: "1px solid rgba(143,188,255,0.28)",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "4px",
+                  }}
+                >
+                  <div
+                    style={{
+                      fontFamily: "var(--font-primary), system-ui, sans-serif",
+                      fontWeight: "700",
+                      fontSize: "11px",
+                      letterSpacing: "0.18em",
+                      color: "#8FBCFF",
+                    }}
+                  >
+                    {"FORMAT"}
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: "var(--font-primary), system-ui, sans-serif",
+                      fontWeight: "700",
+                      fontSize: "16px",
+                      color: "#FFFFFF",
+                    }}
+                  >
+                    {"Online + Weekend"}
+                  </div>
+                </div>
+                <div
+                  style={{
+                    padding: "14px 18px",
+                    borderLeft: "1px solid rgba(143,188,255,0.28)",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "4px",
+                  }}
+                >
+                  <div
+                    style={{
+                      fontFamily: "var(--font-primary), system-ui, sans-serif",
+                      fontWeight: "700",
+                      fontSize: "11px",
+                      letterSpacing: "0.18em",
+                      color: "#8FBCFF",
+                    }}
+                  >
+                    {"PATHWAY"}
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: "var(--font-primary), system-ui, sans-serif",
+                      fontWeight: "700",
+                      fontSize: "16px",
+                      color: "#FFFFFF",
+                    }}
+                  >
+                    {"Paid Internship*"}
+                  </div>
                 </div>
               </div>
-              <div className="flex flex-row gap-x-12 gap-y-8 flex-wrap xl:flex-nowrap">
-                <Image
-                  src="/images/3d-design/3d-13.png"
-                  alt="Bridge Image"
-                  width={183.23}
-                  height={183.23}
-                  unoptimized
-                  className="object-cover m-auto"
-                />
-                <div>
-                  <h3 className="font-open-sans text-white font-bold lg:text-2xl text-[18px] md:text-[20px] mb-2 md:mb-3 lg:mb-4 text-center lg:text-left">
-                    Siddharth Baskaran
-                  </h3>
-                  <p className="font-open-sans text-white font-normal md:text-[18px] text-[14px] text-center lg:text-left">
-                    Siddharth Baskaran is the Assistant Manager - Design at 3D
-                    Product Development Pvt. Ltd. (3DPD), a leading provider of
-                    rapid prototyping and low-volume manufacturing services in
-                    Bengaluru, India. He received his B.Tech in mechanical
-                    engineering from the Amrita School of Engineering,
-                    Bangalore, India, in 2020 and brings over five years of
-                    experience in product design and development. Passionate
-                    about innovation, quality, and leveraging technologies such
-                    as 3D printing, casting, and precision machining across
-                    industries, automotive, aerospace, and consumer electronics,
-                    for the development of functional prototypes and end-use
-                    parts.
-                  </p>
+              <div data-hero="5"
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: "14px",
+                  paddingTop: "4px",
+                }}
+              >
+                <a data-btn=""
+                  href="https://docs.google.com/forms/d/e/1FAIpQLScvuS73HQm3prhdjtvcguCEV1R7rN_PJFMXetKD0bM7gwounw/viewform"
+                  target="_blank"
+                  rel="noopener"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "10px",
+                    minHeight: "54px",
+                    padding: "0 28px",
+                    borderRadius: "9999px",
+                    background: "#F7C028",
+                    color: "#121212",
+                    border: "2px solid transparent",
+                    fontFamily: "var(--font-primary), system-ui, sans-serif",
+                    fontWeight: "700",
+                    fontSize: "16px",
+                    letterSpacing: "0.06em",
+                    textTransform: "uppercase",
+                    textDecoration: "none",
+                    boxSizing: "border-box",
+                  }}
+                >
+                  {"Apply Now"}
+                  <svg
+                    aria-hidden="true"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#121212"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ flexShrink: "0" }}
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <div data-hero="6" data-tilt=""
+              style={{ flex: "1 1 480px", minWidth: "0", position: "relative" }}
+            >
+              <div data-float=""
+                style={{
+                  position: "relative",
+                  borderRadius: "22px",
+                  padding: "3px",
+                  background:
+                    "linear-gradient(135deg, #8A5DFF 0%, #3D8BFF 100%)",
+                  boxShadow: "0 30px 70px rgba(61,139,255,0.25)",
+                }}
+              >
+                <div data-scan=""
+                  style={{
+                    borderRadius: "19px",
+                    overflow: "hidden",
+                    background: "#04071A",
+                  }}
+                >
+                  <svg
+                    role="img"
+                    aria-label="3D CAD software showing a drone model with dimensions"
+                    viewBox="252 112 768 478"
+                    style={{ display: "block", width: "100%", height: "auto" }}
+                  >
+                    <defs>
+                      <radialGradient id="gP" cx="0.5" cy="0.5" r="0.5">
+                        <stop
+                          offset="0"
+                          stopColor="#6B2CE0"
+                          stopOpacity="0.55"
+                        />
+                        <stop offset="1" stopColor="#6B2CE0" stopOpacity="0" />
+                      </radialGradient>
+                      <radialGradient id="gB" cx="0.5" cy="0.5" r="0.5">
+                        <stop
+                          offset="0"
+                          stopColor="#3D8BFF"
+                          stopOpacity="0.45"
+                        />
+                        <stop offset="1" stopColor="#3D8BFF" stopOpacity="0" />
+                      </radialGradient>
+                      <linearGradient id="gDesk" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stopColor="#0D1433" />
+                        <stop offset="1" stopColor="#060A1C" />
+                      </linearGradient>
+                      <linearGradient id="gScr" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stopColor="#0E1A44" />
+                        <stop offset="1" stopColor="#0A1232" />
+                      </linearGradient>
+                      <linearGradient id="gRim" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0" stopColor="#3D8BFF" stopOpacity="0" />
+                        <stop
+                          offset="1"
+                          stopColor="#8FBCFF"
+                          stopOpacity="0.9"
+                        />
+                      </linearGradient>
+                    </defs>
+                    <rect width="1080" height="820" fill="#0A1030" />
+                    <ellipse
+                      cx="860"
+                      cy="200"
+                      rx="520"
+                      ry="420"
+                      fill="url(#gP)"
+                    />
+                    <ellipse
+                      cx="640"
+                      cy="360"
+                      rx="520"
+                      ry="300"
+                      fill="url(#gB)"
+                    />
+                    <rect
+                      x="120"
+                      y="0"
+                      width="4"
+                      height="560"
+                      fill="#6B2CE0"
+                      opacity="0.5"
+                    />
+                    <rect
+                      x="1010"
+                      y="0"
+                      width="4"
+                      height="560"
+                      fill="#3D8BFF"
+                      opacity="0.55"
+                    />
+                    <rect
+                      x="960"
+                      y="0"
+                      width="4"
+                      height="560"
+                      fill="#8A5DFF"
+                      opacity="0.35"
+                    />
+                    <line
+                      x1="0"
+                      y1="60"
+                      x2="1080"
+                      y2="60"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="0"
+                      y1="120"
+                      x2="1080"
+                      y2="120"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="0"
+                      y1="180"
+                      x2="1080"
+                      y2="180"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="0"
+                      y1="240"
+                      x2="1080"
+                      y2="240"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="0"
+                      y1="300"
+                      x2="1080"
+                      y2="300"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="0"
+                      y1="360"
+                      x2="1080"
+                      y2="360"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="0"
+                      y1="420"
+                      x2="1080"
+                      y2="420"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="0"
+                      y1="480"
+                      x2="1080"
+                      y2="480"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="0"
+                      y1="540"
+                      x2="1080"
+                      y2="540"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="600"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="60"
+                      y1="0"
+                      x2="60"
+                      y2="600"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="120"
+                      y1="0"
+                      x2="120"
+                      y2="600"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="180"
+                      y1="0"
+                      x2="180"
+                      y2="600"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="240"
+                      y1="0"
+                      x2="240"
+                      y2="600"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="300"
+                      y1="0"
+                      x2="300"
+                      y2="600"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="360"
+                      y1="0"
+                      x2="360"
+                      y2="600"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="420"
+                      y1="0"
+                      x2="420"
+                      y2="600"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="480"
+                      y1="0"
+                      x2="480"
+                      y2="600"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="540"
+                      y1="0"
+                      x2="540"
+                      y2="600"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="600"
+                      y1="0"
+                      x2="600"
+                      y2="600"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="660"
+                      y1="0"
+                      x2="660"
+                      y2="600"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="720"
+                      y1="0"
+                      x2="720"
+                      y2="600"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="780"
+                      y1="0"
+                      x2="780"
+                      y2="600"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="840"
+                      y1="0"
+                      x2="840"
+                      y2="600"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="900"
+                      y1="0"
+                      x2="900"
+                      y2="600"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="960"
+                      y1="0"
+                      x2="960"
+                      y2="600"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="1020"
+                      y1="0"
+                      x2="1020"
+                      y2="600"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="1080"
+                      y1="0"
+                      x2="1080"
+                      y2="600"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.06"
+                      strokeWidth="1"
+                    />
+                    <rect
+                      x="0"
+                      y="640"
+                      width="1080"
+                      height="180"
+                      fill="url(#gDesk)"
+                    />
+                    <rect
+                      x="0"
+                      y="639"
+                      width="1080"
+                      height="2"
+                      fill="#3D8BFF"
+                      opacity="0.55"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="-1440"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="-1310"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="-1180"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="-1050"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="-920"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="-790"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="-660"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="-530"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="-400"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="-270"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="-140"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="-10"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="120"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="250"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="380"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="510"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="640"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="770"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="900"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="1030"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="1160"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="1290"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="1420"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="1550"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="1680"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="1810"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="1940"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="2070"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="2200"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="2330"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="2460"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="640"
+                      y1="640"
+                      x2="2590"
+                      y2="820"
+                      stroke="#3D8BFF"
+                      strokeOpacity="0.07"
+                    />
+                    <ellipse
+                      cx="640"
+                      cy="660"
+                      rx="380"
+                      ry="40"
+                      fill="#3D8BFF"
+                      opacity="0.14"
+                    />
+                    <rect
+                      x="250"
+                      y="118"
+                      width="760"
+                      height="466"
+                      rx="18"
+                      fill="#04071A"
+                      stroke="#2C3E86"
+                      strokeWidth="2"
+                    />
+                    <rect
+                      x="264"
+                      y="132"
+                      width="732"
+                      height="436"
+                      rx="8"
+                      fill="url(#gScr)"
+                    />
+                    <rect
+                      x="264"
+                      y="132"
+                      width="732"
+                      height="34"
+                      rx="8"
+                      fill="#13214F"
+                    />
+                    <rect
+                      x="280"
+                      y="142"
+                      width="16"
+                      height="14"
+                      rx="3"
+                      fill="#2B3C78"
+                    />
+                    <rect
+                      x="308"
+                      y="142"
+                      width="16"
+                      height="14"
+                      rx="3"
+                      fill="#2B3C78"
+                    />
+                    <rect
+                      x="336"
+                      y="142"
+                      width="16"
+                      height="14"
+                      rx="3"
+                      fill="#2B3C78"
+                    />
+                    <rect
+                      x="364"
+                      y="142"
+                      width="16"
+                      height="14"
+                      rx="3"
+                      fill="#2B3C78"
+                    />
+                    <rect
+                      x="392"
+                      y="142"
+                      width="16"
+                      height="14"
+                      rx="3"
+                      fill="#6B2CE0"
+                    />
+                    <rect
+                      x="420"
+                      y="142"
+                      width="16"
+                      height="14"
+                      rx="3"
+                      fill="#2B3C78"
+                    />
+                    <rect
+                      x="448"
+                      y="142"
+                      width="16"
+                      height="14"
+                      rx="3"
+                      fill="#2B3C78"
+                    />
+                    <rect
+                      x="476"
+                      y="142"
+                      width="16"
+                      height="14"
+                      rx="3"
+                      fill="#2B3C78"
+                    />
+                    <rect
+                      x="504"
+                      y="142"
+                      width="16"
+                      height="14"
+                      rx="3"
+                      fill="#2B3C78"
+                    />
+                    <rect
+                      x="532"
+                      y="142"
+                      width="16"
+                      height="14"
+                      rx="3"
+                      fill="#2B3C78"
+                    />
+                    <rect
+                      x="560"
+                      y="142"
+                      width="16"
+                      height="14"
+                      rx="3"
+                      fill="#2B3C78"
+                    />
+                    <rect
+                      x="588"
+                      y="142"
+                      width="16"
+                      height="14"
+                      rx="3"
+                      fill="#2B3C78"
+                    />
+                    <rect
+                      x="900"
+                      y="142"
+                      width="80"
+                      height="14"
+                      rx="7"
+                      fill="#2B3C78"
+                    />
+                    <rect
+                      x="264"
+                      y="166"
+                      width="148"
+                      height="402"
+                      fill="#0F1A42"
+                    />
+                    <rect
+                      x="278"
+                      y="184"
+                      width="8"
+                      height="8"
+                      rx="2"
+                      fill="#3D8BFF"
+                      opacity="0.55"
+                    />
+                    <rect
+                      x="292"
+                      y="184"
+                      width="100"
+                      height="8"
+                      rx="4"
+                      fill="#26386F"
+                    />
+                    <rect
+                      x="290"
+                      y="209"
+                      width="8"
+                      height="8"
+                      rx="2"
+                      fill="#3D8BFF"
+                      opacity="0.55"
+                    />
+                    <rect
+                      x="304"
+                      y="209"
+                      width="90"
+                      height="8"
+                      rx="4"
+                      fill="#26386F"
+                    />
+                    <rect
+                      x="290"
+                      y="234"
+                      width="8"
+                      height="8"
+                      rx="2"
+                      fill="#3D8BFF"
+                      opacity="0.55"
+                    />
+                    <rect
+                      x="304"
+                      y="234"
+                      width="76"
+                      height="8"
+                      rx="4"
+                      fill="#26386F"
+                    />
+                    <rect
+                      x="302"
+                      y="259"
+                      width="8"
+                      height="8"
+                      rx="2"
+                      fill="#3D8BFF"
+                      opacity="0.55"
+                    />
+                    <rect
+                      x="316"
+                      y="259"
+                      width="70"
+                      height="8"
+                      rx="4"
+                      fill="#6B2CE0"
+                    />
+                    <rect
+                      x="302"
+                      y="284"
+                      width="8"
+                      height="8"
+                      rx="2"
+                      fill="#3D8BFF"
+                      opacity="0.55"
+                    />
+                    <rect
+                      x="316"
+                      y="284"
+                      width="82"
+                      height="8"
+                      rx="4"
+                      fill="#26386F"
+                    />
+                    <rect
+                      x="290"
+                      y="309"
+                      width="8"
+                      height="8"
+                      rx="2"
+                      fill="#3D8BFF"
+                      opacity="0.55"
+                    />
+                    <rect
+                      x="304"
+                      y="309"
+                      width="88"
+                      height="8"
+                      rx="4"
+                      fill="#26386F"
+                    />
+                    <rect
+                      x="278"
+                      y="334"
+                      width="8"
+                      height="8"
+                      rx="2"
+                      fill="#3D8BFF"
+                      opacity="0.55"
+                    />
+                    <rect
+                      x="292"
+                      y="334"
+                      width="96"
+                      height="8"
+                      rx="4"
+                      fill="#26386F"
+                    />
+                    <rect
+                      x="290"
+                      y="359"
+                      width="8"
+                      height="8"
+                      rx="2"
+                      fill="#3D8BFF"
+                      opacity="0.55"
+                    />
+                    <rect
+                      x="304"
+                      y="359"
+                      width="72"
+                      height="8"
+                      rx="4"
+                      fill="#26386F"
+                    />
+                    <rect
+                      x="290"
+                      y="384"
+                      width="8"
+                      height="8"
+                      rx="2"
+                      fill="#3D8BFF"
+                      opacity="0.55"
+                    />
+                    <rect
+                      x="304"
+                      y="384"
+                      width="84"
+                      height="8"
+                      rx="4"
+                      fill="#26386F"
+                    />
+                    <rect
+                      x="302"
+                      y="409"
+                      width="8"
+                      height="8"
+                      rx="2"
+                      fill="#3D8BFF"
+                      opacity="0.55"
+                    />
+                    <rect
+                      x="316"
+                      y="409"
+                      width="64"
+                      height="8"
+                      rx="4"
+                      fill="#26386F"
+                    />
+                    <rect
+                      x="278"
+                      y="434"
+                      width="8"
+                      height="8"
+                      rx="2"
+                      fill="#3D8BFF"
+                      opacity="0.55"
+                    />
+                    <rect
+                      x="292"
+                      y="434"
+                      width="90"
+                      height="8"
+                      rx="4"
+                      fill="#26386F"
+                    />
+                    <rect
+                      x="290"
+                      y="459"
+                      width="8"
+                      height="8"
+                      rx="2"
+                      fill="#3D8BFF"
+                      opacity="0.55"
+                    />
+                    <rect
+                      x="304"
+                      y="459"
+                      width="78"
+                      height="8"
+                      rx="4"
+                      fill="#26386F"
+                    />
+                    <rect
+                      x="290"
+                      y="484"
+                      width="8"
+                      height="8"
+                      rx="2"
+                      fill="#3D8BFF"
+                      opacity="0.55"
+                    />
+                    <rect
+                      x="304"
+                      y="484"
+                      width="70"
+                      height="8"
+                      rx="4"
+                      fill="#26386F"
+                    />
+                    <rect
+                      x="278"
+                      y="509"
+                      width="8"
+                      height="8"
+                      rx="2"
+                      fill="#3D8BFF"
+                      opacity="0.55"
+                    />
+                    <rect
+                      x="292"
+                      y="509"
+                      width="86"
+                      height="8"
+                      rx="4"
+                      fill="#26386F"
+                    />
+                    <rect
+                      x="290"
+                      y="534"
+                      width="8"
+                      height="8"
+                      rx="2"
+                      fill="#3D8BFF"
+                      opacity="0.55"
+                    />
+                    <rect
+                      x="304"
+                      y="534"
+                      width="74"
+                      height="8"
+                      rx="4"
+                      fill="#26386F"
+                    />
+                    <rect
+                      x="876"
+                      y="166"
+                      width="120"
+                      height="402"
+                      fill="#0F1A42"
+                    />
+                    <rect
+                      x="890"
+                      y="186"
+                      width="48"
+                      height="7"
+                      rx="3.5"
+                      fill="#26386F"
+                    />
+                    <rect
+                      x="890"
+                      y="200"
+                      width="92"
+                      height="6"
+                      rx="3"
+                      fill="#1A2858"
+                    />
+                    <rect
+                      x="890"
+                      y="200"
+                      width="30"
+                      height="6"
+                      rx="3"
+                      fill="#8A5DFF"
+                    />
+                    <rect
+                      x="890"
+                      y="226"
+                      width="48"
+                      height="7"
+                      rx="3.5"
+                      fill="#26386F"
+                    />
+                    <rect
+                      x="890"
+                      y="240"
+                      width="92"
+                      height="6"
+                      rx="3"
+                      fill="#1A2858"
+                    />
+                    <rect
+                      x="890"
+                      y="240"
+                      width="53"
+                      height="6"
+                      rx="3"
+                      fill="#3D8BFF"
+                    />
+                    <rect
+                      x="890"
+                      y="266"
+                      width="48"
+                      height="7"
+                      rx="3.5"
+                      fill="#26386F"
+                    />
+                    <rect
+                      x="890"
+                      y="280"
+                      width="92"
+                      height="6"
+                      rx="3"
+                      fill="#1A2858"
+                    />
+                    <rect
+                      x="890"
+                      y="280"
+                      width="76"
+                      height="6"
+                      rx="3"
+                      fill="#3D8BFF"
+                    />
+                    <rect
+                      x="890"
+                      y="306"
+                      width="48"
+                      height="7"
+                      rx="3.5"
+                      fill="#26386F"
+                    />
+                    <rect
+                      x="890"
+                      y="320"
+                      width="92"
+                      height="6"
+                      rx="3"
+                      fill="#1A2858"
+                    />
+                    <rect
+                      x="890"
+                      y="320"
+                      width="44"
+                      height="6"
+                      rx="3"
+                      fill="#8A5DFF"
+                    />
+                    <rect
+                      x="890"
+                      y="346"
+                      width="48"
+                      height="7"
+                      rx="3.5"
+                      fill="#26386F"
+                    />
+                    <rect
+                      x="890"
+                      y="360"
+                      width="92"
+                      height="6"
+                      rx="3"
+                      fill="#1A2858"
+                    />
+                    <rect
+                      x="890"
+                      y="360"
+                      width="67"
+                      height="6"
+                      rx="3"
+                      fill="#3D8BFF"
+                    />
+                    <rect
+                      x="890"
+                      y="386"
+                      width="48"
+                      height="7"
+                      rx="3.5"
+                      fill="#26386F"
+                    />
+                    <rect
+                      x="890"
+                      y="400"
+                      width="92"
+                      height="6"
+                      rx="3"
+                      fill="#1A2858"
+                    />
+                    <rect
+                      x="890"
+                      y="400"
+                      width="35"
+                      height="6"
+                      rx="3"
+                      fill="#3D8BFF"
+                    />
+                    <rect
+                      x="890"
+                      y="426"
+                      width="48"
+                      height="7"
+                      rx="3.5"
+                      fill="#26386F"
+                    />
+                    <rect
+                      x="890"
+                      y="440"
+                      width="92"
+                      height="6"
+                      rx="3"
+                      fill="#1A2858"
+                    />
+                    <rect
+                      x="890"
+                      y="440"
+                      width="58"
+                      height="6"
+                      rx="3"
+                      fill="#8A5DFF"
+                    />
+                    <rect
+                      x="890"
+                      y="466"
+                      width="48"
+                      height="7"
+                      rx="3.5"
+                      fill="#26386F"
+                    />
+                    <rect
+                      x="890"
+                      y="480"
+                      width="92"
+                      height="6"
+                      rx="3"
+                      fill="#1A2858"
+                    />
+                    <rect
+                      x="890"
+                      y="480"
+                      width="81"
+                      height="6"
+                      rx="3"
+                      fill="#3D8BFF"
+                    />
+                    <rect
+                      x="890"
+                      y="506"
+                      width="48"
+                      height="7"
+                      rx="3.5"
+                      fill="#26386F"
+                    />
+                    <rect
+                      x="890"
+                      y="520"
+                      width="92"
+                      height="6"
+                      rx="3"
+                      fill="#1A2858"
+                    />
+                    <rect
+                      x="890"
+                      y="520"
+                      width="49"
+                      height="6"
+                      rx="3"
+                      fill="#3D8BFF"
+                    />
+                    <line
+                      x1="434"
+                      y1="166"
+                      x2="434"
+                      y2="568"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="466"
+                      y1="166"
+                      x2="466"
+                      y2="568"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="498"
+                      y1="166"
+                      x2="498"
+                      y2="568"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="530"
+                      y1="166"
+                      x2="530"
+                      y2="568"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="562"
+                      y1="166"
+                      x2="562"
+                      y2="568"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="594"
+                      y1="166"
+                      x2="594"
+                      y2="568"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="626"
+                      y1="166"
+                      x2="626"
+                      y2="568"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="658"
+                      y1="166"
+                      x2="658"
+                      y2="568"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="690"
+                      y1="166"
+                      x2="690"
+                      y2="568"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="722"
+                      y1="166"
+                      x2="722"
+                      y2="568"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="754"
+                      y1="166"
+                      x2="754"
+                      y2="568"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="786"
+                      y1="166"
+                      x2="786"
+                      y2="568"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="818"
+                      y1="166"
+                      x2="818"
+                      y2="568"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="850"
+                      y1="166"
+                      x2="850"
+                      y2="568"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="412"
+                      y1="182"
+                      x2="876"
+                      y2="182"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="412"
+                      y1="214"
+                      x2="876"
+                      y2="214"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="412"
+                      y1="246"
+                      x2="876"
+                      y2="246"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="412"
+                      y1="278"
+                      x2="876"
+                      y2="278"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="412"
+                      y1="310"
+                      x2="876"
+                      y2="310"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="412"
+                      y1="342"
+                      x2="876"
+                      y2="342"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="412"
+                      y1="374"
+                      x2="876"
+                      y2="374"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="412"
+                      y1="406"
+                      x2="876"
+                      y2="406"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="412"
+                      y1="438"
+                      x2="876"
+                      y2="438"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="412"
+                      y1="470"
+                      x2="876"
+                      y2="470"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="412"
+                      y1="502"
+                      x2="876"
+                      y2="502"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="412"
+                      y1="534"
+                      x2="876"
+                      y2="534"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <line
+                      x1="412"
+                      y1="566"
+                      x2="876"
+                      y2="566"
+                      stroke="#8FBCFF"
+                      strokeOpacity="0.07"
+                    />
+                    <path
+                      d="M838 186 L856 196 L856 216 L838 226 L820 216 L820 196 Z M838 186 L838 206 M838 206 L856 196 M838 206 L820 196"
+                      fill="rgba(61,139,255,0.12)"
+                      stroke="#8FBCFF"
+                      strokeWidth="1.2"
+                      strokeLinejoin="round"
+                    />
+                    <line
+                      x1="444"
+                      y1="540"
+                      x2="474"
+                      y2="548"
+                      stroke="#F15A29"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1="444"
+                      y1="540"
+                      x2="444"
+                      y2="510"
+                      stroke="#8BC34A"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1="444"
+                      y1="540"
+                      x2="426"
+                      y2="554"
+                      stroke="#3D8BFF"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1="645"
+                      y1="370"
+                      x2="560"
+                      y2="318"
+                      stroke="#16245A"
+                      strokeWidth="9.84"
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1="645"
+                      y1="370"
+                      x2="560"
+                      y2="318"
+                      stroke="#8FBCFF"
+                      strokeWidth="1.4"
+                      strokeOpacity="0.9"
+                    />
+                    <line
+                      x1="645"
+                      y1="364"
+                      x2="560"
+                      y2="313.9"
+                      stroke="#8FBCFF"
+                      strokeWidth="1"
+                      strokeOpacity="0.5"
+                    />
+                    <line
+                      x1="645"
+                      y1="376"
+                      x2="560"
+                      y2="322.1"
+                      stroke="#8FBCFF"
+                      strokeWidth="1"
+                      strokeOpacity="0.5"
+                    />
+                    <line
+                      x1="645"
+                      y1="370"
+                      x2="730"
+                      y2="318"
+                      stroke="#16245A"
+                      strokeWidth="9.84"
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1="645"
+                      y1="370"
+                      x2="730"
+                      y2="318"
+                      stroke="#8FBCFF"
+                      strokeWidth="1.4"
+                      strokeOpacity="0.9"
+                    />
+                    <line
+                      x1="645"
+                      y1="364"
+                      x2="730"
+                      y2="313.9"
+                      stroke="#8FBCFF"
+                      strokeWidth="1"
+                      strokeOpacity="0.5"
+                    />
+                    <line
+                      x1="645"
+                      y1="376"
+                      x2="730"
+                      y2="322.1"
+                      stroke="#8FBCFF"
+                      strokeWidth="1"
+                      strokeOpacity="0.5"
+                    />
+                    <line
+                      x1="645"
+                      y1="370"
+                      x2="538"
+                      y2="418"
+                      stroke="#16245A"
+                      strokeWidth="12"
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1="645"
+                      y1="370"
+                      x2="538"
+                      y2="418"
+                      stroke="#8FBCFF"
+                      strokeWidth="1.4"
+                      strokeOpacity="0.9"
+                    />
+                    <line
+                      x1="645"
+                      y1="364"
+                      x2="538"
+                      y2="413"
+                      stroke="#8FBCFF"
+                      strokeWidth="1"
+                      strokeOpacity="0.5"
+                    />
+                    <line
+                      x1="645"
+                      y1="376"
+                      x2="538"
+                      y2="423"
+                      stroke="#8FBCFF"
+                      strokeWidth="1"
+                      strokeOpacity="0.5"
+                    />
+                    <line
+                      x1="645"
+                      y1="370"
+                      x2="752"
+                      y2="418"
+                      stroke="#16245A"
+                      strokeWidth="12"
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1="645"
+                      y1="370"
+                      x2="752"
+                      y2="418"
+                      stroke="#8FBCFF"
+                      strokeWidth="1.4"
+                      strokeOpacity="0.9"
+                    />
+                    <line
+                      x1="645"
+                      y1="364"
+                      x2="752"
+                      y2="413"
+                      stroke="#8FBCFF"
+                      strokeWidth="1"
+                      strokeOpacity="0.5"
+                    />
+                    <line
+                      x1="645"
+                      y1="376"
+                      x2="752"
+                      y2="423"
+                      stroke="#8FBCFF"
+                      strokeWidth="1"
+                      strokeOpacity="0.5"
+                    />
+                    <ellipse
+                      cx="560"
+                      cy="318"
+                      rx="54.12"
+                      ry="17.22"
+                      fill="rgba(61,139,255,0.07)"
+                      stroke="#8FBCFF"
+                      strokeWidth="1.4"
+                    />
+                    <ellipse
+                      cx="560"
+                      cy="318"
+                      rx="38.9664"
+                      ry="12.398399999999999"
+                      fill="none"
+                      stroke="#8FBCFF"
+                      strokeWidth="0.8"
+                      strokeOpacity="0.45"
+                      strokeDasharray="4 4"
+                    />
+                    <rect
+                      x="552.62"
+                      y="318"
+                      width="14.76"
+                      height="13.12"
+                      fill="#16245A"
+                      stroke="#8FBCFF"
+                      strokeWidth="1.2"
+                    />
+                    <ellipse
+                      cx="560"
+                      cy="331.12"
+                      rx="7.38"
+                      ry="2.46"
+                      fill="#16245A"
+                      stroke="#8FBCFF"
+                      strokeWidth="1.2"
+                    />
+                    <ellipse
+                      cx="560"
+                      cy="318"
+                      rx="7.38"
+                      ry="2.46"
+                      fill="#1E2F6E"
+                      stroke="#8FBCFF"
+                      strokeWidth="1.2"
+                    />
+                    <path
+                      d="M560 318 Q584.1566782025434 315.8775537623323 608.3 323.6"
+                      fill="none"
+                      stroke="#C8ADFF"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M560 318 Q535.8433217974566 310.28244623766767 511.7 312.4"
+                      fill="none"
+                      stroke="#C8ADFF"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                    />
+                    <ellipse
+                      cx="730"
+                      cy="318"
+                      rx="54.12"
+                      ry="17.22"
+                      fill="rgba(61,139,255,0.07)"
+                      stroke="#8FBCFF"
+                      strokeWidth="1.4"
+                    />
+                    <ellipse
+                      cx="730"
+                      cy="318"
+                      rx="38.9664"
+                      ry="12.398399999999999"
+                      fill="none"
+                      stroke="#8FBCFF"
+                      strokeWidth="0.8"
+                      strokeOpacity="0.45"
+                      strokeDasharray="4 4"
+                    />
+                    <rect
+                      x="722.62"
+                      y="318"
+                      width="14.76"
+                      height="13.12"
+                      fill="#16245A"
+                      stroke="#8FBCFF"
+                      strokeWidth="1.2"
+                    />
+                    <ellipse
+                      cx="730"
+                      cy="331.12"
+                      rx="7.38"
+                      ry="2.46"
+                      fill="#16245A"
+                      stroke="#8FBCFF"
+                      strokeWidth="1.2"
+                    />
+                    <ellipse
+                      cx="730"
+                      cy="318"
+                      rx="7.38"
+                      ry="2.46"
+                      fill="#1E2F6E"
+                      stroke="#8FBCFF"
+                      strokeWidth="1.2"
+                    />
+                    <path
+                      d="M730 318 Q754.1566782025434 315.8775537623323 778.3 323.6"
+                      fill="none"
+                      stroke="#C8ADFF"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M730 318 Q705.8433217974566 310.28244623766767 681.7 312.4"
+                      fill="none"
+                      stroke="#C8ADFF"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                    />
+                    <ellipse
+                      cx="538"
+                      cy="418"
+                      rx="66"
+                      ry="21"
+                      fill="rgba(61,139,255,0.07)"
+                      stroke="#8FBCFF"
+                      strokeWidth="1.4"
+                    />
+                    <ellipse
+                      cx="538"
+                      cy="418"
+                      rx="47.519999999999996"
+                      ry="15.12"
+                      fill="none"
+                      stroke="#8FBCFF"
+                      strokeWidth="0.8"
+                      strokeOpacity="0.45"
+                      strokeDasharray="4 4"
+                    />
+                    <rect
+                      x="529"
+                      y="418"
+                      width="18"
+                      height="16"
+                      fill="#16245A"
+                      stroke="#8FBCFF"
+                      strokeWidth="1.2"
+                    />
+                    <ellipse
+                      cx="538"
+                      cy="434"
+                      rx="9"
+                      ry="3"
+                      fill="#16245A"
+                      stroke="#8FBCFF"
+                      strokeWidth="1.2"
+                    />
+                    <ellipse
+                      cx="538"
+                      cy="418"
+                      rx="9"
+                      ry="3"
+                      fill="#1E2F6E"
+                      stroke="#8FBCFF"
+                      strokeWidth="1.2"
+                    />
+                    <path
+                      d="M538 418 Q567.4593636616382 415.41165092967356 596.9 424.8"
+                      fill="none"
+                      stroke="#C8ADFF"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M538 418 Q508.54063633836176 408.58834907032644 479.1 411.2"
+                      fill="none"
+                      stroke="#C8ADFF"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                    />
+                    <ellipse
+                      cx="752"
+                      cy="418"
+                      rx="66"
+                      ry="21"
+                      fill="rgba(61,139,255,0.07)"
+                      stroke="#8FBCFF"
+                      strokeWidth="1.4"
+                    />
+                    <ellipse
+                      cx="752"
+                      cy="418"
+                      rx="47.519999999999996"
+                      ry="15.12"
+                      fill="none"
+                      stroke="#8FBCFF"
+                      strokeWidth="0.8"
+                      strokeOpacity="0.45"
+                      strokeDasharray="4 4"
+                    />
+                    <rect
+                      x="743"
+                      y="418"
+                      width="18"
+                      height="16"
+                      fill="#16245A"
+                      stroke="#8FBCFF"
+                      strokeWidth="1.2"
+                    />
+                    <ellipse
+                      cx="752"
+                      cy="434"
+                      rx="9"
+                      ry="3"
+                      fill="#16245A"
+                      stroke="#8FBCFF"
+                      strokeWidth="1.2"
+                    />
+                    <ellipse
+                      cx="752"
+                      cy="418"
+                      rx="9"
+                      ry="3"
+                      fill="#1E2F6E"
+                      stroke="#8FBCFF"
+                      strokeWidth="1.2"
+                    />
+                    <path
+                      d="M752 418 Q781.4593636616382 415.41165092967356 810.9 424.8"
+                      fill="none"
+                      stroke="#C8ADFF"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M752 418 Q722.5406363383618 408.58834907032644 693.1 411.2"
+                      fill="none"
+                      stroke="#C8ADFF"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M583 374 Q587 348 645 342 Q703 348 707 374 Q701 400 645 404 Q589 400 583 374 Z"
+                      fill="rgba(107,44,224,0.32)"
+                      stroke="#A785FF"
+                      strokeWidth="2"
+                    />
+                    <ellipse
+                      cx="645"
+                      cy="364"
+                      rx="40"
+                      ry="16"
+                      fill="rgba(107,44,224,0.35)"
+                      stroke="#A785FF"
+                      strokeWidth="1.4"
+                    />
+                    <path
+                      d="M605 364 Q645 380 685 364 M589 378 Q645 396 701 378 M645 342 L645 404"
+                      fill="none"
+                      stroke="#A785FF"
+                      strokeWidth="0.9"
+                      strokeOpacity="0.7"
+                    />
+                    <rect
+                      x="639"
+                      y="402"
+                      width="12"
+                      height="10"
+                      fill="#16245A"
+                      stroke="#8FBCFF"
+                      strokeWidth="1.2"
+                    />
+                    <circle
+                      cx="645"
+                      cy="422"
+                      r="12"
+                      fill="#16245A"
+                      stroke="#8FBCFF"
+                      strokeWidth="1.4"
+                    />
+                    <circle
+                      cx="645"
+                      cy="422"
+                      r="5.5"
+                      fill="#3D8BFF"
+                      stroke="#C8ADFF"
+                      strokeWidth="1"
+                    />
+                    <rect
+                      x="575"
+                      y="336"
+                      width="8"
+                      height="8"
+                      fill="#0A1030"
+                      stroke="#F7C028"
+                      strokeWidth="1.5"
+                    />
+                    <rect
+                      x="707"
+                      y="336"
+                      width="8"
+                      height="8"
+                      fill="#0A1030"
+                      stroke="#F7C028"
+                      strokeWidth="1.5"
+                    />
+                    <rect
+                      x="575"
+                      y="404"
+                      width="8"
+                      height="8"
+                      fill="#0A1030"
+                      stroke="#F7C028"
+                      strokeWidth="1.5"
+                    />
+                    <rect
+                      x="707"
+                      y="404"
+                      width="8"
+                      height="8"
+                      fill="#0A1030"
+                      stroke="#F7C028"
+                      strokeWidth="1.5"
+                    />
+                    <rect
+                      x="579"
+                      y="340"
+                      width="132"
+                      height="68"
+                      fill="none"
+                      stroke="#F7C028"
+                      strokeWidth="1"
+                      strokeDasharray="5 4"
+                      strokeOpacity="0.8"
+                    />
+                    <line
+                      x1="506"
+                      y1="262"
+                      x2="784"
+                      y2="262"
+                      stroke="#C0CCE4"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="506"
+                      y1="254"
+                      x2="506"
+                      y2="270"
+                      stroke="#C0CCE4"
+                    />
+                    <line
+                      x1="784"
+                      y1="254"
+                      x2="784"
+                      y2="270"
+                      stroke="#C0CCE4"
+                    />
+                    <line
+                      x1="506"
+                      y1="270"
+                      x2="506"
+                      y2="312"
+                      stroke="#C0CCE4"
+                      strokeOpacity="0.35"
+                      strokeDasharray="3 3"
+                    />
+                    <line
+                      x1="784"
+                      y1="270"
+                      x2="784"
+                      y2="312"
+                      stroke="#C0CCE4"
+                      strokeOpacity="0.35"
+                      strokeDasharray="3 3"
+                    />
+                    <rect
+                      x="610"
+                      y="251"
+                      width="70"
+                      height="22"
+                      rx="4"
+                      fill="#0A1232"
+                    />
+                    <text
+                      x="645"
+                      y="267"
+                      textAnchor="middle"
+                      fontSize="13"
+                      fontWeight="600"
+                      fill="#E6EBF4"
+                      style={{ fontFamily: "var(--font-primary), sans-serif" }}
+                    >
+                      {"350 mm"}
+                    </text>
+                    <line
+                      x1="752"
+                      y1="418"
+                      x2="812"
+                      y2="478"
+                      stroke="#C0CCE4"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="812"
+                      y1="478"
+                      x2="852"
+                      y2="478"
+                      stroke="#C0CCE4"
+                      strokeWidth="1"
+                    />
+                    <text
+                      x="818"
+                      y="472"
+                      fontSize="12"
+                      fontWeight="600"
+                      fill="#E6EBF4"
+                      style={{ fontFamily: "var(--font-primary), sans-serif" }}
+                    >
+                      {"Ø 132"}
+                    </text>
+                    <path
+                      d="M612 584 L668 584 L676 640 L604 640 Z"
+                      fill="#070B22"
+                      stroke="#2C3E86"
+                      strokeWidth="1.5"
+                    />
+                    <ellipse
+                      cx="640"
+                      cy="644"
+                      rx="130"
+                      ry="12"
+                      fill="#070B22"
+                      stroke="#2C3E86"
+                      strokeWidth="1.5"
+                    />
+                    <path
+                      d="M430 690 L790 690 L820 748 L400 748 Z"
+                      fill="#0C1434"
+                      stroke="#2C3E86"
+                      strokeWidth="1.5"
+                    />
+                    <rect
+                      x="437.0"
+                      y="698"
+                      width="12.8"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="452.8"
+                      y="698"
+                      width="12.8"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="468.6"
+                      y="698"
+                      width="12.8"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="484.5"
+                      y="698"
+                      width="12.8"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="500.3"
+                      y="698"
+                      width="12.8"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="516.1"
+                      y="698"
+                      width="12.8"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="531.9"
+                      y="698"
+                      width="12.8"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="547.7"
+                      y="698"
+                      width="12.8"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="563.5"
+                      y="698"
+                      width="12.8"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="579.4"
+                      y="698"
+                      width="12.8"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="595.2"
+                      y="698"
+                      width="12.8"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="611.0"
+                      y="698"
+                      width="12.8"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="626.8"
+                      y="698"
+                      width="12.8"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="642.6"
+                      y="698"
+                      width="12.8"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="658.5"
+                      y="698"
+                      width="12.8"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="674.3"
+                      y="698"
+                      width="12.8"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="690.1"
+                      y="698"
+                      width="12.8"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="705.9"
+                      y="698"
+                      width="12.8"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="721.7"
+                      y="698"
+                      width="12.8"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="737.5"
+                      y="698"
+                      width="12.8"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="753.4"
+                      y="698"
+                      width="12.8"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="769.2"
+                      y="698"
+                      width="12.8"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="430.0"
+                      y="710"
+                      width="13.5"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="446.5"
+                      y="710"
+                      width="13.5"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="462.9"
+                      y="710"
+                      width="13.5"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="479.4"
+                      y="710"
+                      width="13.5"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="495.8"
+                      y="710"
+                      width="13.5"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="512.3"
+                      y="710"
+                      width="13.5"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="528.7"
+                      y="710"
+                      width="13.5"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="545.2"
+                      y="710"
+                      width="13.5"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="561.6"
+                      y="710"
+                      width="13.5"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="578.1"
+                      y="710"
+                      width="13.5"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="594.5"
+                      y="710"
+                      width="13.5"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="611.0"
+                      y="710"
+                      width="13.5"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="627.5"
+                      y="710"
+                      width="13.5"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="643.9"
+                      y="710"
+                      width="13.5"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="660.4"
+                      y="710"
+                      width="13.5"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="676.8"
+                      y="710"
+                      width="13.5"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="693.3"
+                      y="710"
+                      width="13.5"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="709.7"
+                      y="710"
+                      width="13.5"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="726.2"
+                      y="710"
+                      width="13.5"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="742.6"
+                      y="710"
+                      width="13.5"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="759.1"
+                      y="710"
+                      width="13.5"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="775.5"
+                      y="710"
+                      width="13.5"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="423.0"
+                      y="722"
+                      width="14.1"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="440.1"
+                      y="722"
+                      width="14.1"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="457.2"
+                      y="722"
+                      width="14.1"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="474.3"
+                      y="722"
+                      width="14.1"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="491.4"
+                      y="722"
+                      width="14.1"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="508.5"
+                      y="722"
+                      width="14.1"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="525.5"
+                      y="722"
+                      width="14.1"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="542.6"
+                      y="722"
+                      width="14.1"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="559.7"
+                      y="722"
+                      width="14.1"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="576.8"
+                      y="722"
+                      width="14.1"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="593.9"
+                      y="722"
+                      width="14.1"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="611.0"
+                      y="722"
+                      width="14.1"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="628.1"
+                      y="722"
+                      width="14.1"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="645.2"
+                      y="722"
+                      width="14.1"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="662.3"
+                      y="722"
+                      width="14.1"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="679.4"
+                      y="722"
+                      width="14.1"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="696.5"
+                      y="722"
+                      width="14.1"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="713.5"
+                      y="722"
+                      width="14.1"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="730.6"
+                      y="722"
+                      width="14.1"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="747.7"
+                      y="722"
+                      width="14.1"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="764.8"
+                      y="722"
+                      width="14.1"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="781.9"
+                      y="722"
+                      width="14.1"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="416.0"
+                      y="734"
+                      width="14.7"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="433.7"
+                      y="734"
+                      width="14.7"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="451.5"
+                      y="734"
+                      width="14.7"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="469.2"
+                      y="734"
+                      width="14.7"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="486.9"
+                      y="734"
+                      width="14.7"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="504.6"
+                      y="734"
+                      width="14.7"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="522.4"
+                      y="734"
+                      width="14.7"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="540.1"
+                      y="734"
+                      width="14.7"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="557.8"
+                      y="734"
+                      width="14.7"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="575.5"
+                      y="734"
+                      width="14.7"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="593.3"
+                      y="734"
+                      width="14.7"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="611.0"
+                      y="734"
+                      width="14.7"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="628.7"
+                      y="734"
+                      width="14.7"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="646.5"
+                      y="734"
+                      width="14.7"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="664.2"
+                      y="734"
+                      width="14.7"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="681.9"
+                      y="734"
+                      width="14.7"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="699.6"
+                      y="734"
+                      width="14.7"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="717.4"
+                      y="734"
+                      width="14.7"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="735.1"
+                      y="734"
+                      width="14.7"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="752.8"
+                      y="734"
+                      width="14.7"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="770.5"
+                      y="734"
+                      width="14.7"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <rect
+                      x="788.3"
+                      y="734"
+                      width="14.7"
+                      height="8"
+                      rx="1.5"
+                      fill="#16224D"
+                    />
+                    <ellipse
+                      cx="868"
+                      cy="718"
+                      rx="24"
+                      ry="15"
+                      fill="#0C1434"
+                      stroke="#2C3E86"
+                      strokeWidth="1.5"
+                    />
+                    <line
+                      x1="868"
+                      y1="704"
+                      x2="868"
+                      y2="714"
+                      stroke="#3D8BFF"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M-20 820 L-10 742 Q2 690 70 676 L116 668 Q128 650 128 628 Q96 610 92 560 Q88 488 160 476 Q230 470 240 540 Q246 604 214 632 Q214 652 226 668 L276 678 Q338 694 352 752 L368 820 Z"
+                      fill="#03050E"
+                    />
+                    <path
+                      d="M160 476 Q230 470 240 540 Q246 604 214 632 Q214 652 226 668 L276 678 Q338 694 352 752 L368 820"
+                      fill="none"
+                      stroke="url(#gRim)"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M96 540 Q100 486 158 478 Q214 474 232 520 Q200 498 160 500 Q120 504 96 540 Z"
+                      fill="#0A0F24"
+                    />
+                  </svg>
                 </div>
-              </div> */}
-              <div className="flex flex-col gap-x-12 gap-y-8 flex-wrap xl:flex-nowrap">
-                <Image
-                  src="/images/3d-design/Krishna.png"
-                  alt="Bridge Image"
-                  width={183.23}
-                  height={183.23}
-                  unoptimized
-                  className="object-cover m-auto"
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        style={{
+          background: "#070B20",
+          borderTop: "1px solid rgba(143,188,255,0.15)",
+          borderBottom: "1px solid rgba(143,188,255,0.15)",
+          padding: "56px 0",
+        }}
+      >
+        <div
+          style={{
+            width: "100%",
+            maxWidth: "1200px",
+            margin: "0 auto",
+            padding: "0 24px",
+            boxSizing: "border-box",
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+            gap: "20px",
+          }}
+        >
+          <div data-reveal="" data-i="0" data-card=""
+            style={{
+              position: "relative",
+              border: "1px solid rgba(143,188,255,0.28)",
+              background: "rgba(18,42,107,0.35)",
+              borderRadius: "6px",
+              padding: "26px 22px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "12px",
+            }}
+          >
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                top: "-1px",
+                left: "-1px",
+                width: "14px",
+                height: "14px",
+                borderTop: "2px solid #8FBCFF",
+                borderLeft: "2px solid #8FBCFF",
+              }}
+            />
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                top: "-1px",
+                right: "-1px",
+                width: "14px",
+                height: "14px",
+                borderTop: "2px solid #8FBCFF",
+                borderRight: "2px solid #8FBCFF",
+              }}
+            />
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                bottom: "-1px",
+                left: "-1px",
+                width: "14px",
+                height: "14px",
+                borderBottom: "2px solid #8FBCFF",
+                borderLeft: "2px solid #8FBCFF",
+              }}
+            />
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                bottom: "-1px",
+                right: "-1px",
+                width: "14px",
+                height: "14px",
+                borderBottom: "2px solid #8FBCFF",
+                borderRight: "2px solid #8FBCFF",
+              }}
+            />
+            <svg
+              aria-hidden="true"
+              width="30"
+              height="30"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#8FBCFF"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              style={{ flexShrink: "0" }}
+            >
+              <rect width="20" height="14" x="2" y="3" rx="2" />
+              <line x1="8" x2="16" y1="21" y2="21" />
+              <line x1="12" x2="12" y1="17" y2="21" />
+            </svg>
+            <h3
+              style={{
+                margin: "0",
+                fontFamily: "var(--font-primary), system-ui, sans-serif",
+                fontWeight: "800",
+                fontSize: "21px",
+                color: "#FFFFFF",
+              }}
+            >
+              {"2 Months"}
+            </h3>
+            <p
+              style={{
+                margin: "0",
+                fontFamily: "var(--font-secondary), sans-serif",
+                fontSize: "16px",
+                lineHeight: "1.6",
+                color: "#C0CCE4",
+              }}
+            >
+              {"Weekday online classes plus weekend hands-on practicals."}
+            </p>
+          </div>
+          <div data-reveal="" data-i="1" data-card=""
+            style={{
+              position: "relative",
+              border: "1px solid rgba(143,188,255,0.28)",
+              background: "rgba(18,42,107,0.35)",
+              borderRadius: "6px",
+              padding: "26px 22px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "12px",
+            }}
+          >
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                top: "-1px",
+                left: "-1px",
+                width: "14px",
+                height: "14px",
+                borderTop: "2px solid #C8ADFF",
+                borderLeft: "2px solid #C8ADFF",
+              }}
+            />
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                top: "-1px",
+                right: "-1px",
+                width: "14px",
+                height: "14px",
+                borderTop: "2px solid #C8ADFF",
+                borderRight: "2px solid #C8ADFF",
+              }}
+            />
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                bottom: "-1px",
+                left: "-1px",
+                width: "14px",
+                height: "14px",
+                borderBottom: "2px solid #C8ADFF",
+                borderLeft: "2px solid #C8ADFF",
+              }}
+            />
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                bottom: "-1px",
+                right: "-1px",
+                width: "14px",
+                height: "14px",
+                borderBottom: "2px solid #C8ADFF",
+                borderRight: "2px solid #C8ADFF",
+              }}
+            />
+            <svg
+              aria-hidden="true"
+              width="30"
+              height="30"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#C8ADFF"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              style={{ flexShrink: "0" }}
+            >
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <h3
+              style={{
+                margin: "0",
+                fontFamily: "var(--font-primary), system-ui, sans-serif",
+                fontWeight: "800",
+                fontSize: "21px",
+                color: "#FFFFFF",
+              }}
+            >
+              {"Industry-Led"}
+            </h3>
+            <p
+              style={{
+                margin: "0",
+                fontFamily: "var(--font-secondary), sans-serif",
+                fontSize: "16px",
+                lineHeight: "1.6",
+                color: "#C0CCE4",
+              }}
+            >
+              {"Taught by 3DPD professionals and industry experts."}
+            </p>
+          </div>
+          <div data-reveal="" data-i="2" data-card=""
+            style={{
+              position: "relative",
+              border: "1px solid rgba(143,188,255,0.28)",
+              background: "rgba(18,42,107,0.35)",
+              borderRadius: "6px",
+              padding: "26px 22px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "12px",
+            }}
+          >
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                top: "-1px",
+                left: "-1px",
+                width: "14px",
+                height: "14px",
+                borderTop: "2px solid #F7C028",
+                borderLeft: "2px solid #F7C028",
+              }}
+            />
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                top: "-1px",
+                right: "-1px",
+                width: "14px",
+                height: "14px",
+                borderTop: "2px solid #F7C028",
+                borderRight: "2px solid #F7C028",
+              }}
+            />
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                bottom: "-1px",
+                left: "-1px",
+                width: "14px",
+                height: "14px",
+                borderBottom: "2px solid #F7C028",
+                borderLeft: "2px solid #F7C028",
+              }}
+            />
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                bottom: "-1px",
+                right: "-1px",
+                width: "14px",
+                height: "14px",
+                borderBottom: "2px solid #F7C028",
+                borderRight: "2px solid #F7C028",
+              }}
+            />
+            <svg
+              aria-hidden="true"
+              width="30"
+              height="30"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#F7C028"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              style={{ flexShrink: "0" }}
+            >
+              <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+              <rect width="20" height="14" x="2" y="6" rx="2" />
+            </svg>
+            <h3
+              style={{
+                margin: "0",
+                fontFamily: "var(--font-primary), system-ui, sans-serif",
+                fontWeight: "800",
+                fontSize: "21px",
+                color: "#FFFFFF",
+              }}
+            >
+              {"Paid Internship*"}
+            </h3>
+            <p
+              style={{
+                margin: "0",
+                fontFamily: "var(--font-secondary), sans-serif",
+                fontSize: "16px",
+                lineHeight: "1.6",
+                color: "#C0CCE4",
+              }}
+            >
+              {
+                "Step into industry with 3DPD in Bengaluru after training & selection."
+              }
+            </p>
+          </div>
+          <div data-reveal="" data-i="3" data-card=""
+            style={{
+              position: "relative",
+              border: "1px solid rgba(143,188,255,0.28)",
+              background: "rgba(18,42,107,0.35)",
+              borderRadius: "6px",
+              padding: "26px 22px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "12px",
+            }}
+          >
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                top: "-1px",
+                left: "-1px",
+                width: "14px",
+                height: "14px",
+                borderTop: "2px solid #8FBCFF",
+                borderLeft: "2px solid #8FBCFF",
+              }}
+            />
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                top: "-1px",
+                right: "-1px",
+                width: "14px",
+                height: "14px",
+                borderTop: "2px solid #8FBCFF",
+                borderRight: "2px solid #8FBCFF",
+              }}
+            />
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                bottom: "-1px",
+                left: "-1px",
+                width: "14px",
+                height: "14px",
+                borderBottom: "2px solid #8FBCFF",
+                borderLeft: "2px solid #8FBCFF",
+              }}
+            />
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                bottom: "-1px",
+                right: "-1px",
+                width: "14px",
+                height: "14px",
+                borderBottom: "2px solid #8FBCFF",
+                borderRight: "2px solid #8FBCFF",
+              }}
+            />
+            <svg
+              aria-hidden="true"
+              width="30"
+              height="30"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#8FBCFF"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              style={{ flexShrink: "0" }}
+            >
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+            <h3
+              style={{
+                margin: "0",
+                fontFamily: "var(--font-primary), system-ui, sans-serif",
+                fontWeight: "800",
+                fontSize: "21px",
+                color: "#FFFFFF",
+              }}
+            >
+              {"Stipend + Stay"}
+            </h3>
+            <p
+              style={{
+                margin: "0",
+                fontFamily: "var(--font-secondary), sans-serif",
+                fontSize: "16px",
+                lineHeight: "1.6",
+                color: "#C0CCE4",
+              }}
+            >
+              {"Stipend and accommodation for eligible selected candidates."}
+            </p>
+          </div>
+        </div>
+      </section>
+      <section
+        style={{
+          backgroundColor: "#0A1030",
+          backgroundImage:
+            "linear-gradient(rgba(143,188,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(143,188,255,0.07) 1px, transparent 1px)",
+          backgroundSize: "40px 40px",
+          padding: "104px 0",
+        }}
+      >
+        <div
+          style={{
+            width: "100%",
+            maxWidth: "1200px",
+            margin: "0 auto",
+            padding: "0 24px",
+            boxSizing: "border-box",
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            gap: "48px",
+          }}
+        >
+          <div
+            style={{
+              flex: "1 1 420px",
+              minWidth: "0",
+              display: "flex",
+              flexDirection: "column",
+              gap: "28px",
+            }}
+          >
+            <div data-reveal=""
+              style={{ display: "flex", flexDirection: "column", gap: "14px" }}
+            >
+              <div
+                className="tag"
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "12px",
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "700",
+                  fontSize: "13px",
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                  color: "#8FBCFF",
+                }}
+              >
+                <span style={{ color: "#F7C028" }}>{"01"}</span>
+                <span
+                  style={{
+                    width: "36px",
+                    height: "1.5px",
+                    background: "#8FBCFF",
+                  }}
                 />
-                <div>
-                  <h3 className="font-open-sans text-white font-bold lg:text-2xl text-[18px] md:text-[20px] mb-2 md:mb-3 lg:mb-4 text-center lg:text-left">
-                    Mr. Krishna Thiruvengadam — Facilitator
-                  </h3>
-                  <p className="font-open-sans text-white font-normal md:text-[18px] text-[14px] text-center lg:text-left">
-                    <span className="font-bold">Krishna Thiruvengadam </span>is
-                    an award-winning impact designer, inventor, educator, and
-                    entrepreneur who builds meaningful, real-world innovations.
-                    As{" "}
-                    <span className="font-bold">
-                      CEO of dVerse Technologies at IIT Madras Research Park{" "}
+                {"How you learn"}
+              </div>
+              <h2
+                style={{
+                  margin: "0",
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "800",
+                  fontSize: "clamp(30px, 4vw, 48px)",
+                  lineHeight: "1.1",
+                  letterSpacing: "-0.02em",
+                  color: "#FFFFFF",
+                }}
+              >
+                {"Learn from people who "}
+                <span style={{ color: "#A785FF" }}>
+                  {"build real products."}
+                </span>
+              </h2>
+            </div>
+            <div
+              style={{ display: "flex", flexDirection: "column", gap: "14px" }}
+            >
+              <div data-reveal="" data-i="0" data-card=""
+                style={{
+                  position: "relative",
+                  border: "1px solid rgba(143,188,255,0.28)",
+                  background: "rgba(18,42,107,0.35)",
+                  borderRadius: "6px",
+                  padding: "22px 24px",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "6px",
+                }}
+              >
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    top: "-1px",
+                    left: "-1px",
+                    width: "14px",
+                    height: "14px",
+                    borderTop: "2px solid #8FBCFF",
+                    borderLeft: "2px solid #8FBCFF",
+                  }}
+                />
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    top: "-1px",
+                    right: "-1px",
+                    width: "14px",
+                    height: "14px",
+                    borderTop: "2px solid #8FBCFF",
+                    borderRight: "2px solid #8FBCFF",
+                  }}
+                />
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    bottom: "-1px",
+                    left: "-1px",
+                    width: "14px",
+                    height: "14px",
+                    borderBottom: "2px solid #8FBCFF",
+                    borderLeft: "2px solid #8FBCFF",
+                  }}
+                />
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    bottom: "-1px",
+                    right: "-1px",
+                    width: "14px",
+                    height: "14px",
+                    borderBottom: "2px solid #8FBCFF",
+                    borderRight: "2px solid #8FBCFF",
+                  }}
+                />
+                <div
+                  style={{
+                    fontFamily: "var(--font-primary), system-ui, sans-serif",
+                    fontWeight: "800",
+                    fontSize: "14px",
+                    letterSpacing: "0.16em",
+                    color: "#F7C028",
+                  }}
+                >
+                  {"2 MONTHS"}
+                </div>
+                <div
+                  style={{
+                    fontFamily: "var(--font-primary), system-ui, sans-serif",
+                    fontWeight: "700",
+                    fontSize: "19px",
+                    color: "#FFFFFF",
+                  }}
+                >
+                  {"Yuvabe Education × 3DPD"}
+                </div>
+                <p
+                  style={{
+                    margin: "0",
+                    fontFamily: "var(--font-secondary), sans-serif",
+                    fontSize: "16px",
+                    lineHeight: "1.6",
+                    color: "#C0CCE4",
+                  }}
+                >
+                  {
+                    "Build foundations in 3D Product Design, CAD & 3D Modelling and Product Development."
+                  }
+                </p>
+              </div>
+              <div data-reveal="" data-i="1" data-card=""
+                style={{
+                  position: "relative",
+                  border: "1px solid rgba(143,188,255,0.28)",
+                  background: "rgba(18,42,107,0.35)",
+                  borderRadius: "6px",
+                  padding: "22px 24px",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "6px",
+                }}
+              >
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    top: "-1px",
+                    left: "-1px",
+                    width: "14px",
+                    height: "14px",
+                    borderTop: "2px solid #8FBCFF",
+                    borderLeft: "2px solid #8FBCFF",
+                  }}
+                />
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    top: "-1px",
+                    right: "-1px",
+                    width: "14px",
+                    height: "14px",
+                    borderTop: "2px solid #8FBCFF",
+                    borderRight: "2px solid #8FBCFF",
+                  }}
+                />
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    bottom: "-1px",
+                    left: "-1px",
+                    width: "14px",
+                    height: "14px",
+                    borderBottom: "2px solid #8FBCFF",
+                    borderLeft: "2px solid #8FBCFF",
+                  }}
+                />
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    bottom: "-1px",
+                    right: "-1px",
+                    width: "14px",
+                    height: "14px",
+                    borderBottom: "2px solid #8FBCFF",
+                    borderRight: "2px solid #8FBCFF",
+                  }}
+                />
+                <div
+                  style={{
+                    fontFamily: "var(--font-primary), system-ui, sans-serif",
+                    fontWeight: "800",
+                    fontSize: "14px",
+                    letterSpacing: "0.16em",
+                    color: "#F7C028",
+                  }}
+                >
+                  {"ONLINE + WEEKEND"}
+                </div>
+                <div
+                  style={{
+                    fontFamily: "var(--font-primary), system-ui, sans-serif",
+                    fontWeight: "700",
+                    fontSize: "19px",
+                    color: "#FFFFFF",
+                  }}
+                >
+                  {"Weekday online + weekend practicals"}
+                </div>
+                <p
+                  style={{
+                    margin: "0",
+                    fontFamily: "var(--font-secondary), sans-serif",
+                    fontSize: "16px",
+                    lineHeight: "1.6",
+                    color: "#C0CCE4",
+                  }}
+                >
+                  {
+                    "Live online learning during the week, followed by practical, hands-on sessions on weekends."
+                  }
+                </p>
+              </div>
+              <div data-reveal="" data-i="2" data-card=""
+                style={{
+                  position: "relative",
+                  border: "1px solid rgba(143,188,255,0.28)",
+                  background: "rgba(18,42,107,0.35)",
+                  borderRadius: "6px",
+                  padding: "22px 24px",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "6px",
+                }}
+              >
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    top: "-1px",
+                    left: "-1px",
+                    width: "14px",
+                    height: "14px",
+                    borderTop: "2px solid #8FBCFF",
+                    borderLeft: "2px solid #8FBCFF",
+                  }}
+                />
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    top: "-1px",
+                    right: "-1px",
+                    width: "14px",
+                    height: "14px",
+                    borderTop: "2px solid #8FBCFF",
+                    borderRight: "2px solid #8FBCFF",
+                  }}
+                />
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    bottom: "-1px",
+                    left: "-1px",
+                    width: "14px",
+                    height: "14px",
+                    borderBottom: "2px solid #8FBCFF",
+                    borderLeft: "2px solid #8FBCFF",
+                  }}
+                />
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    bottom: "-1px",
+                    right: "-1px",
+                    width: "14px",
+                    height: "14px",
+                    borderBottom: "2px solid #8FBCFF",
+                    borderRight: "2px solid #8FBCFF",
+                  }}
+                />
+                <div
+                  style={{
+                    fontFamily: "var(--font-primary), system-ui, sans-serif",
+                    fontWeight: "800",
+                    fontSize: "14px",
+                    letterSpacing: "0.16em",
+                    color: "#F7C028",
+                  }}
+                >
+                  {"3DPD EXPERTS"}
+                </div>
+                <div
+                  style={{
+                    fontFamily: "var(--font-primary), system-ui, sans-serif",
+                    fontWeight: "700",
+                    fontSize: "19px",
+                    color: "#FFFFFF",
+                  }}
+                >
+                  {"Training by 3DPD professionals"}
+                </div>
+                <p
+                  style={{
+                    margin: "0",
+                    fontFamily: "var(--font-secondary), sans-serif",
+                    fontSize: "16px",
+                    lineHeight: "1.6",
+                    color: "#C0CCE4",
+                  }}
+                >
+                  {
+                    "Learn directly from experienced professionals working across real-world product development and advanced manufacturing."
+                  }
+                </p>
+              </div>
+            </div>
+          </div>
+          <div data-reveal="" data-i="1"
+            style={{
+              flex: "1 1 480px",
+              minWidth: "0",
+              border: "1px solid rgba(143,188,255,0.3)",
+              borderRadius: "6px",
+              overflow: "hidden",
+              background: "#0C1A45",
+            }}
+          >
+            <svg
+              role="img"
+              aria-label="Exploded technical drawing of a smart speaker with labelled parts"
+              viewBox="40 128 1000 560"
+              style={{ display: "block", width: "100%", height: "auto" }}
+            >
+              <line
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.16"
+              />
+              <line
+                x1="24"
+                y1="0"
+                x2="24"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="48"
+                y1="0"
+                x2="48"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="72"
+                y1="0"
+                x2="72"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="96"
+                y1="0"
+                x2="96"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="120"
+                y1="0"
+                x2="120"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.16"
+              />
+              <line
+                x1="144"
+                y1="0"
+                x2="144"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="168"
+                y1="0"
+                x2="168"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="192"
+                y1="0"
+                x2="192"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="216"
+                y1="0"
+                x2="216"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="240"
+                y1="0"
+                x2="240"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.16"
+              />
+              <line
+                x1="264"
+                y1="0"
+                x2="264"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="288"
+                y1="0"
+                x2="288"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="312"
+                y1="0"
+                x2="312"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="336"
+                y1="0"
+                x2="336"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="360"
+                y1="0"
+                x2="360"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.16"
+              />
+              <line
+                x1="384"
+                y1="0"
+                x2="384"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="408"
+                y1="0"
+                x2="408"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="432"
+                y1="0"
+                x2="432"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="456"
+                y1="0"
+                x2="456"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="480"
+                y1="0"
+                x2="480"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.16"
+              />
+              <line
+                x1="504"
+                y1="0"
+                x2="504"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="528"
+                y1="0"
+                x2="528"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="552"
+                y1="0"
+                x2="552"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="576"
+                y1="0"
+                x2="576"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="600"
+                y1="0"
+                x2="600"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.16"
+              />
+              <line
+                x1="624"
+                y1="0"
+                x2="624"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="648"
+                y1="0"
+                x2="648"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="672"
+                y1="0"
+                x2="672"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="696"
+                y1="0"
+                x2="696"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="720"
+                y1="0"
+                x2="720"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.16"
+              />
+              <line
+                x1="744"
+                y1="0"
+                x2="744"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="768"
+                y1="0"
+                x2="768"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="792"
+                y1="0"
+                x2="792"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="816"
+                y1="0"
+                x2="816"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="840"
+                y1="0"
+                x2="840"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.16"
+              />
+              <line
+                x1="864"
+                y1="0"
+                x2="864"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="888"
+                y1="0"
+                x2="888"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="912"
+                y1="0"
+                x2="912"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="936"
+                y1="0"
+                x2="936"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="960"
+                y1="0"
+                x2="960"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.16"
+              />
+              <line
+                x1="984"
+                y1="0"
+                x2="984"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="1008"
+                y1="0"
+                x2="1008"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="1032"
+                y1="0"
+                x2="1032"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="1056"
+                y1="0"
+                x2="1056"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="1080"
+                y1="0"
+                x2="1080"
+                y2="700"
+                stroke="#8FBCFF"
+                strokeOpacity="0.16"
+              />
+              <line
+                x1="0"
+                y1="0"
+                x2="1080"
+                y2="0"
+                stroke="#8FBCFF"
+                strokeOpacity="0.16"
+              />
+              <line
+                x1="0"
+                y1="24"
+                x2="1080"
+                y2="24"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="0"
+                y1="48"
+                x2="1080"
+                y2="48"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="0"
+                y1="72"
+                x2="1080"
+                y2="72"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="0"
+                y1="96"
+                x2="1080"
+                y2="96"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="0"
+                y1="120"
+                x2="1080"
+                y2="120"
+                stroke="#8FBCFF"
+                strokeOpacity="0.16"
+              />
+              <line
+                x1="0"
+                y1="144"
+                x2="1080"
+                y2="144"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="0"
+                y1="168"
+                x2="1080"
+                y2="168"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="0"
+                y1="192"
+                x2="1080"
+                y2="192"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="0"
+                y1="216"
+                x2="1080"
+                y2="216"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="0"
+                y1="240"
+                x2="1080"
+                y2="240"
+                stroke="#8FBCFF"
+                strokeOpacity="0.16"
+              />
+              <line
+                x1="0"
+                y1="264"
+                x2="1080"
+                y2="264"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="0"
+                y1="288"
+                x2="1080"
+                y2="288"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="0"
+                y1="312"
+                x2="1080"
+                y2="312"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="0"
+                y1="336"
+                x2="1080"
+                y2="336"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="0"
+                y1="360"
+                x2="1080"
+                y2="360"
+                stroke="#8FBCFF"
+                strokeOpacity="0.16"
+              />
+              <line
+                x1="0"
+                y1="384"
+                x2="1080"
+                y2="384"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="0"
+                y1="408"
+                x2="1080"
+                y2="408"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="0"
+                y1="432"
+                x2="1080"
+                y2="432"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="0"
+                y1="456"
+                x2="1080"
+                y2="456"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="0"
+                y1="480"
+                x2="1080"
+                y2="480"
+                stroke="#8FBCFF"
+                strokeOpacity="0.16"
+              />
+              <line
+                x1="0"
+                y1="504"
+                x2="1080"
+                y2="504"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="0"
+                y1="528"
+                x2="1080"
+                y2="528"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="0"
+                y1="552"
+                x2="1080"
+                y2="552"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="0"
+                y1="576"
+                x2="1080"
+                y2="576"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="0"
+                y1="600"
+                x2="1080"
+                y2="600"
+                stroke="#8FBCFF"
+                strokeOpacity="0.16"
+              />
+              <line
+                x1="0"
+                y1="624"
+                x2="1080"
+                y2="624"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="0"
+                y1="648"
+                x2="1080"
+                y2="648"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="0"
+                y1="672"
+                x2="1080"
+                y2="672"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <line
+                x1="0"
+                y1="696"
+                x2="1080"
+                y2="696"
+                stroke="#8FBCFF"
+                strokeOpacity="0.06"
+              />
+              <rect
+                x="40"
+                y="128"
+                width="1000"
+                height="560"
+                fill="none"
+                stroke="#CFE0FF"
+                strokeOpacity="0.45"
+                strokeWidth="1.5"
+              />
+              <rect
+                x="48"
+                y="136"
+                width="984"
+                height="544"
+                fill="none"
+                stroke="#CFE0FF"
+                strokeOpacity="0.2"
+                strokeWidth="1"
+              />
+              <line
+                x1="420"
+                y1="168"
+                x2="420"
+                y2="660"
+                stroke="#F7C028"
+                strokeOpacity="0.7"
+                strokeWidth="1.2"
+                strokeDasharray="14 5 3 5"
+              />
+              <path
+                d="M302 602 L302 616 A118 40.120000000000005 0 0 0 538 616 L538 602 A118 40.120000000000005 0 0 1 302 602 Z"
+                fill="rgba(143,188,255,0.07)"
+                stroke="#E6F0FF"
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+              />
+              <ellipse
+                cx="420"
+                cy="602"
+                rx="118"
+                ry="40.1"
+                fill="#0E1E52"
+                stroke="#E6F0FF"
+                strokeWidth="1.6"
+              />
+              <ellipse
+                cx="420"
+                cy="602"
+                rx="118"
+                ry="40.1"
+                fill="rgba(143,188,255,0.07)"
+              />
+              <ellipse
+                cx="420"
+                cy="602"
+                rx="80"
+                ry="27.2"
+                fill="none"
+                stroke="#E6F0FF"
+                strokeOpacity="0.5"
+                strokeDasharray="4 4"
+              />
+              <path
+                d="M310 432 L310 560 A110 37.400000000000006 0 0 0 530 560 L530 432 A110 37.400000000000006 0 0 1 310 432 Z"
+                fill="rgba(143,188,255,0.07)"
+                stroke="#E6F0FF"
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+              />
+              <ellipse
+                cx="420"
+                cy="432"
+                rx="110"
+                ry="37.4"
+                fill="#0E1E52"
+                stroke="#E6F0FF"
+                strokeWidth="1.6"
+              />
+              <ellipse
+                cx="420"
+                cy="432"
+                rx="110"
+                ry="37.4"
+                fill="rgba(143,188,255,0.07)"
+              />
+              <ellipse
+                cx="420"
+                cy="432"
+                rx="100"
+                ry="34.0"
+                fill="none"
+                stroke="#E6F0FF"
+                strokeOpacity="0.6"
+              />
+              <circle
+                cx="319.9"
+                cy="463.8"
+                r="0.82"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="324.5"
+                cy="469.4"
+                r="1.13"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="331.4"
+                cy="474.7"
+                r="1.39"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="340.5"
+                cy="479.5"
+                r="1.59"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="351.5"
+                cy="483.8"
+                r="1.76"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="364.3"
+                cy="487.4"
+                r="1.89"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="378.4"
+                cy="490.2"
+                r="1.99"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="393.5"
+                cy="492.1"
+                r="2.06"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="409.3"
+                cy="493.2"
+                r="2.09"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="425.4"
+                cy="493.3"
+                r="2.10"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="441.3"
+                cy="492.6"
+                r="2.07"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="456.7"
+                cy="490.9"
+                r="2.02"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="471.1"
+                cy="488.4"
+                r="1.93"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="484.4"
+                cy="485.1"
+                r="1.81"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="496.0"
+                cy="481.0"
+                r="1.65"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="505.8"
+                cy="476.4"
+                r="1.46"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="513.5"
+                cy="471.2"
+                r="1.22"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="518.8"
+                cy="465.7"
+                r="0.93"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="319.9"
+                cy="476.8"
+                r="0.82"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="324.5"
+                cy="482.4"
+                r="1.13"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="331.4"
+                cy="487.7"
+                r="1.39"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="340.5"
+                cy="492.5"
+                r="1.59"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="351.5"
+                cy="496.8"
+                r="1.76"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="364.3"
+                cy="500.4"
+                r="1.89"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="378.4"
+                cy="503.2"
+                r="1.99"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="393.5"
+                cy="505.1"
+                r="2.06"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="409.3"
+                cy="506.2"
+                r="2.09"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="425.4"
+                cy="506.3"
+                r="2.10"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="441.3"
+                cy="505.6"
+                r="2.07"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="456.7"
+                cy="503.9"
+                r="2.02"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="471.1"
+                cy="501.4"
+                r="1.93"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="484.4"
+                cy="498.1"
+                r="1.81"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="496.0"
+                cy="494.0"
+                r="1.65"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="505.8"
+                cy="489.4"
+                r="1.46"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="513.5"
+                cy="484.2"
+                r="1.22"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="518.8"
+                cy="478.7"
+                r="0.93"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="319.9"
+                cy="489.8"
+                r="0.82"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="324.5"
+                cy="495.4"
+                r="1.13"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="331.4"
+                cy="500.7"
+                r="1.39"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="340.5"
+                cy="505.5"
+                r="1.59"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="351.5"
+                cy="509.8"
+                r="1.76"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="364.3"
+                cy="513.4"
+                r="1.89"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="378.4"
+                cy="516.2"
+                r="1.99"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="393.5"
+                cy="518.1"
+                r="2.06"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="409.3"
+                cy="519.2"
+                r="2.09"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="425.4"
+                cy="519.3"
+                r="2.10"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="441.3"
+                cy="518.6"
+                r="2.07"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="456.7"
+                cy="516.9"
+                r="2.02"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="471.1"
+                cy="514.4"
+                r="1.93"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="484.4"
+                cy="511.1"
+                r="1.81"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="496.0"
+                cy="507.0"
+                r="1.65"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="505.8"
+                cy="502.4"
+                r="1.46"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="513.5"
+                cy="497.2"
+                r="1.22"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="518.8"
+                cy="491.7"
+                r="0.93"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="319.9"
+                cy="502.8"
+                r="0.82"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="324.5"
+                cy="508.4"
+                r="1.13"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="331.4"
+                cy="513.7"
+                r="1.39"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="340.5"
+                cy="518.5"
+                r="1.59"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="351.5"
+                cy="522.8"
+                r="1.76"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="364.3"
+                cy="526.4"
+                r="1.89"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="378.4"
+                cy="529.2"
+                r="1.99"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="393.5"
+                cy="531.1"
+                r="2.06"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="409.3"
+                cy="532.2"
+                r="2.09"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="425.4"
+                cy="532.3"
+                r="2.10"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="441.3"
+                cy="531.6"
+                r="2.07"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="456.7"
+                cy="529.9"
+                r="2.02"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="471.1"
+                cy="527.4"
+                r="1.93"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="484.4"
+                cy="524.1"
+                r="1.81"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="496.0"
+                cy="520.0"
+                r="1.65"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="505.8"
+                cy="515.4"
+                r="1.46"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="513.5"
+                cy="510.2"
+                r="1.22"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="518.8"
+                cy="504.7"
+                r="0.93"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="319.9"
+                cy="515.8"
+                r="0.82"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="324.5"
+                cy="521.4"
+                r="1.13"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="331.4"
+                cy="526.7"
+                r="1.39"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="340.5"
+                cy="531.5"
+                r="1.59"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="351.5"
+                cy="535.8"
+                r="1.76"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="364.3"
+                cy="539.4"
+                r="1.89"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="378.4"
+                cy="542.2"
+                r="1.99"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="393.5"
+                cy="544.1"
+                r="2.06"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="409.3"
+                cy="545.2"
+                r="2.09"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="425.4"
+                cy="545.3"
+                r="2.10"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="441.3"
+                cy="544.6"
+                r="2.07"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="456.7"
+                cy="542.9"
+                r="2.02"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="471.1"
+                cy="540.4"
+                r="1.93"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="484.4"
+                cy="537.1"
+                r="1.81"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="496.0"
+                cy="533.0"
+                r="1.65"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="505.8"
+                cy="528.4"
+                r="1.46"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="513.5"
+                cy="523.2"
+                r="1.22"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="518.8"
+                cy="517.7"
+                r="0.93"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="319.9"
+                cy="528.8"
+                r="0.82"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="324.5"
+                cy="534.4"
+                r="1.13"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="331.4"
+                cy="539.7"
+                r="1.39"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="340.5"
+                cy="544.5"
+                r="1.59"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="351.5"
+                cy="548.8"
+                r="1.76"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="364.3"
+                cy="552.4"
+                r="1.89"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="378.4"
+                cy="555.2"
+                r="1.99"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="393.5"
+                cy="557.1"
+                r="2.06"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="409.3"
+                cy="558.2"
+                r="2.09"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="425.4"
+                cy="558.3"
+                r="2.10"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="441.3"
+                cy="557.6"
+                r="2.07"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="456.7"
+                cy="555.9"
+                r="2.02"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="471.1"
+                cy="553.4"
+                r="1.93"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="484.4"
+                cy="550.1"
+                r="1.81"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="496.0"
+                cy="546.0"
+                r="1.65"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="505.8"
+                cy="541.4"
+                r="1.46"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="513.5"
+                cy="536.2"
+                r="1.22"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="518.8"
+                cy="530.7"
+                r="0.93"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="319.9"
+                cy="541.8"
+                r="0.82"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="324.5"
+                cy="547.4"
+                r="1.13"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="331.4"
+                cy="552.7"
+                r="1.39"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="340.5"
+                cy="557.5"
+                r="1.59"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="351.5"
+                cy="561.8"
+                r="1.76"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="364.3"
+                cy="565.4"
+                r="1.89"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="378.4"
+                cy="568.2"
+                r="1.99"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="393.5"
+                cy="570.1"
+                r="2.06"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="409.3"
+                cy="571.2"
+                r="2.09"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="425.4"
+                cy="571.3"
+                r="2.10"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="441.3"
+                cy="570.6"
+                r="2.07"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="456.7"
+                cy="568.9"
+                r="2.02"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="471.1"
+                cy="566.4"
+                r="1.93"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="484.4"
+                cy="563.1"
+                r="1.81"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="496.0"
+                cy="559.0"
+                r="1.65"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="505.8"
+                cy="554.4"
+                r="1.46"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="513.5"
+                cy="549.2"
+                r="1.22"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="518.8"
+                cy="543.7"
+                r="0.93"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="319.9"
+                cy="554.8"
+                r="0.82"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="324.5"
+                cy="560.4"
+                r="1.13"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="331.4"
+                cy="565.7"
+                r="1.39"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="340.5"
+                cy="570.5"
+                r="1.59"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="351.5"
+                cy="574.8"
+                r="1.76"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="364.3"
+                cy="578.4"
+                r="1.89"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="378.4"
+                cy="581.2"
+                r="1.99"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="393.5"
+                cy="583.1"
+                r="2.06"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="409.3"
+                cy="584.2"
+                r="2.09"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="425.4"
+                cy="584.3"
+                r="2.10"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="441.3"
+                cy="583.6"
+                r="2.07"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="456.7"
+                cy="581.9"
+                r="2.02"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="471.1"
+                cy="579.4"
+                r="1.93"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="484.4"
+                cy="576.1"
+                r="1.81"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="496.0"
+                cy="572.0"
+                r="1.65"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="505.8"
+                cy="567.4"
+                r="1.46"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="513.5"
+                cy="562.2"
+                r="1.22"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <circle
+                cx="518.8"
+                cy="556.7"
+                r="0.93"
+                fill="#E6F0FF"
+                fillOpacity="0.55"
+              />
+              <path
+                d="M324 352 L324 362 A96 32.64 0 0 0 516 362 L516 352 A96 32.64 0 0 1 324 352 Z"
+                fill="rgba(107,44,224,0.32)"
+                stroke="#C8ADFF"
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+              <ellipse
+                cx="420"
+                cy="352"
+                rx="96"
+                ry="32.6"
+                fill="#0E1E52"
+                stroke="#C8ADFF"
+                strokeWidth="2"
+              />
+              <ellipse
+                cx="420"
+                cy="352"
+                rx="96"
+                ry="32.6"
+                fill="rgba(107,44,224,0.32)"
+              />
+              <ellipse
+                cx="420"
+                cy="356"
+                rx="74"
+                ry="25.2"
+                fill="none"
+                stroke="#C8ADFF"
+                strokeWidth="1.3"
+              />
+              <ellipse
+                cx="420"
+                cy="362"
+                rx="50"
+                ry="17.0"
+                fill="rgba(107,44,224,0.35)"
+                stroke="#C8ADFF"
+                strokeWidth="1.3"
+              />
+              <ellipse
+                cx="420"
+                cy="367"
+                rx="26"
+                ry="8.8"
+                fill="none"
+                stroke="#C8ADFF"
+                strokeWidth="1.3"
+              />
+              <ellipse
+                cx="420"
+                cy="370"
+                rx="10"
+                ry="3.4"
+                fill="rgba(107,44,224,0.35)"
+                stroke="#C8ADFF"
+                strokeWidth="1.3"
+              />
+              <path
+                d="M320 282 L320 288 A100 34.0 0 0 0 520 288 L520 282 A100 34.0 0 0 1 320 282 Z"
+                fill="rgba(61,139,255,0.12)"
+                stroke="#8FBCFF"
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+              />
+              <ellipse
+                cx="420"
+                cy="282"
+                rx="100"
+                ry="34.0"
+                fill="#0E1E52"
+                stroke="#8FBCFF"
+                strokeWidth="1.6"
+              />
+              <ellipse
+                cx="420"
+                cy="282"
+                rx="100"
+                ry="34.0"
+                fill="rgba(61,139,255,0.12)"
+              />
+              <path
+                d="M380.0 260.0 L414.8 280.0 L395.7 291.0 L360.9 271.0 Z"
+                fill="rgba(247,192,40,0.25)"
+                stroke="#F7C028"
+                strokeWidth="1.2"
+              />
+              <path
+                d="M438.0 270.0 L460.6 283.0 L448.4 290.0 L425.8 277.0 Z"
+                fill="rgba(61,139,255,0.3)"
+                stroke="#8FBCFF"
+                strokeWidth="1.2"
+              />
+              <path
+                d="M350.0 284.0 L369.1 295.0 L358.7 301.0 L339.6 290.0 Z"
+                fill="rgba(61,139,255,0.3)"
+                stroke="#8FBCFF"
+                strokeWidth="1.2"
+              />
+              <line
+                x1="410"
+                y1="292"
+                x2="460"
+                y2="280"
+                stroke="#8FBCFF"
+                strokeOpacity="0.5"
+              />
+              <line
+                x1="418"
+                y1="294"
+                x2="468"
+                y2="282"
+                stroke="#8FBCFF"
+                strokeOpacity="0.5"
+              />
+              <line
+                x1="426"
+                y1="296"
+                x2="476"
+                y2="284"
+                stroke="#8FBCFF"
+                strokeOpacity="0.5"
+              />
+              <line
+                x1="434"
+                y1="298"
+                x2="484"
+                y2="286"
+                stroke="#8FBCFF"
+                strokeOpacity="0.5"
+              />
+              <line
+                x1="442"
+                y1="300"
+                x2="492"
+                y2="288"
+                stroke="#8FBCFF"
+                strokeOpacity="0.5"
+              />
+              <line
+                x1="450"
+                y1="302"
+                x2="500"
+                y2="290"
+                stroke="#8FBCFF"
+                strokeOpacity="0.5"
+              />
+              <path
+                d="M310 200 L310 216 A110 37.400000000000006 0 0 0 530 216 L530 200 A110 37.400000000000006 0 0 1 310 200 Z"
+                fill="rgba(143,188,255,0.07)"
+                stroke="#E6F0FF"
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+              />
+              <ellipse
+                cx="420"
+                cy="200"
+                rx="110"
+                ry="37.4"
+                fill="#0E1E52"
+                stroke="#E6F0FF"
+                strokeWidth="1.6"
+              />
+              <ellipse
+                cx="420"
+                cy="200"
+                rx="110"
+                ry="37.4"
+                fill="rgba(143,188,255,0.07)"
+              />
+              <ellipse
+                cx="386"
+                cy="202"
+                rx="13"
+                ry="4.5"
+                fill="#0E1E52"
+                stroke="#F7C028"
+                strokeWidth="1.3"
+              />
+              <ellipse
+                cx="420"
+                cy="196"
+                rx="13"
+                ry="4.5"
+                fill="#0E1E52"
+                stroke="#F7C028"
+                strokeWidth="1.3"
+              />
+              <ellipse
+                cx="454"
+                cy="202"
+                rx="13"
+                ry="4.5"
+                fill="#0E1E52"
+                stroke="#F7C028"
+                strokeWidth="1.3"
+              />
+              <ellipse
+                cx="420"
+                cy="200"
+                rx="88"
+                ry="29.9"
+                fill="none"
+                stroke="#E6F0FF"
+                strokeOpacity="0.45"
+              />
+              <circle cx="302" cy="610" r="3.5" fill="#CFE0FF" />
+              <line
+                x1="302"
+                y1="610"
+                x2="272"
+                y2="640"
+                stroke="#CFE0FF"
+                strokeWidth="1.2"
+              />
+              <line
+                x1="272"
+                y1="640"
+                x2="90"
+                y2="640"
+                stroke="#CFE0FF"
+                strokeWidth="1.2"
+              />
+              <text
+                x="90"
+                y="632"
+                fontSize="15"
+                fontWeight="700"
+                letterSpacing="1.6"
+                fill="#F7C028"
+                style={{ fontFamily: "var(--font-primary), sans-serif" }}
+              >
+                {"05"}
+              </text>
+              <text
+                x="120"
+                y="632"
+                fontSize="15"
+                fontWeight="600"
+                letterSpacing="1.6"
+                fill="#CFE0FF"
+                style={{ fontFamily: "var(--font-primary), sans-serif" }}
+              >
+                {"BASE"}
+              </text>
+              <circle cx="530" cy="200" r="3.5" fill="#CFE0FF" />
+              <line
+                x1="530"
+                y1="200"
+                x2="570"
+                y2="176"
+                stroke="#CFE0FF"
+                strokeWidth="1.2"
+              />
+              <line
+                x1="570"
+                y1="176"
+                x2="652"
+                y2="176"
+                stroke="#CFE0FF"
+                strokeWidth="1.2"
+              />
+              <text
+                x="660"
+                y="181"
+                fontSize="15"
+                fontWeight="700"
+                letterSpacing="1.6"
+                fill="#F7C028"
+                style={{ fontFamily: "var(--font-primary), sans-serif" }}
+              >
+                {"01"}
+              </text>
+              <text
+                x="690"
+                y="181"
+                fontSize="15"
+                fontWeight="600"
+                letterSpacing="1.6"
+                fill="#CFE0FF"
+                style={{ fontFamily: "var(--font-primary), sans-serif" }}
+              >
+                {"TOP CAP"}
+              </text>
+              <circle cx="520" cy="282" r="3.5" fill="#CFE0FF" />
+              <line
+                x1="520"
+                y1="282"
+                x2="560"
+                y2="258"
+                stroke="#CFE0FF"
+                strokeWidth="1.2"
+              />
+              <line
+                x1="560"
+                y1="258"
+                x2="652"
+                y2="258"
+                stroke="#CFE0FF"
+                strokeWidth="1.2"
+              />
+              <text
+                x="660"
+                y="263"
+                fontSize="15"
+                fontWeight="700"
+                letterSpacing="1.6"
+                fill="#F7C028"
+                style={{ fontFamily: "var(--font-primary), sans-serif" }}
+              >
+                {"02"}
+              </text>
+              <text
+                x="690"
+                y="263"
+                fontSize="15"
+                fontWeight="600"
+                letterSpacing="1.6"
+                fill="#CFE0FF"
+                style={{ fontFamily: "var(--font-primary), sans-serif" }}
+              >
+                {"PCB · ELECTRONICS"}
+              </text>
+              <circle cx="516" cy="352" r="3.5" fill="#C8ADFF" />
+              <line
+                x1="516"
+                y1="352"
+                x2="556"
+                y2="328"
+                stroke="#C8ADFF"
+                strokeWidth="1.2"
+              />
+              <line
+                x1="556"
+                y1="328"
+                x2="652"
+                y2="328"
+                stroke="#C8ADFF"
+                strokeWidth="1.2"
+              />
+              <text
+                x="660"
+                y="333"
+                fontSize="15"
+                fontWeight="700"
+                letterSpacing="1.6"
+                fill="#F7C028"
+                style={{ fontFamily: "var(--font-primary), sans-serif" }}
+              >
+                {"03"}
+              </text>
+              <text
+                x="690"
+                y="333"
+                fontSize="15"
+                fontWeight="600"
+                letterSpacing="1.6"
+                fill="#C8ADFF"
+                style={{ fontFamily: "var(--font-primary), sans-serif" }}
+              >
+                {"ACOUSTIC DRIVER"}
+              </text>
+              <circle cx="530" cy="470" r="3.5" fill="#CFE0FF" />
+              <line
+                x1="530"
+                y1="470"
+                x2="570"
+                y2="446"
+                stroke="#CFE0FF"
+                strokeWidth="1.2"
+              />
+              <line
+                x1="570"
+                y1="446"
+                x2="652"
+                y2="446"
+                stroke="#CFE0FF"
+                strokeWidth="1.2"
+              />
+              <text
+                x="660"
+                y="451"
+                fontSize="15"
+                fontWeight="700"
+                letterSpacing="1.6"
+                fill="#F7C028"
+                style={{ fontFamily: "var(--font-primary), sans-serif" }}
+              >
+                {"04"}
+              </text>
+              <text
+                x="690"
+                y="451"
+                fontSize="15"
+                fontWeight="600"
+                letterSpacing="1.6"
+                fill="#CFE0FF"
+                style={{ fontFamily: "var(--font-primary), sans-serif" }}
+              >
+                {"HOUSING + GRILLE"}
+              </text>
+              <line
+                x1="256"
+                y1="200"
+                x2="256"
+                y2="616"
+                stroke="#CFE0FF"
+                strokeWidth="1"
+              />
+              <line x1="248" y1="200" x2="264" y2="200" stroke="#CFE0FF" />
+              <line x1="248" y1="616" x2="264" y2="616" stroke="#CFE0FF" />
+              <line
+                x1="264"
+                y1="200"
+                x2="310"
+                y2="200"
+                stroke="#CFE0FF"
+                strokeOpacity="0.35"
+                strokeDasharray="3 3"
+              />
+              <line
+                x1="264"
+                y1="616"
+                x2="302"
+                y2="616"
+                stroke="#CFE0FF"
+                strokeOpacity="0.35"
+                strokeDasharray="3 3"
+              />
+              <rect x="232" y="384" width="48" height="50" fill="#0C1A45" />
+              <text
+                x="256"
+                y="409"
+                transform="rotate(-90 256 409)"
+                textAnchor="middle"
+                dominantBaseline="middle"
+                fontSize="14"
+                fontWeight="600"
+                fill="#E6F0FF"
+                style={{ fontFamily: "var(--font-primary), sans-serif" }}
+              >
+                {"H 186"}
+              </text>
+              <line x1="302" y1="664" x2="538" y2="664" stroke="#CFE0FF" />
+              <line x1="302" y1="656" x2="302" y2="672" stroke="#CFE0FF" />
+              <line x1="538" y1="656" x2="538" y2="672" stroke="#CFE0FF" />
+              <rect x="386" y="654" width="68" height="20" fill="#0C1A45" />
+              <text
+                x="420"
+                y="669"
+                textAnchor="middle"
+                fontSize="14"
+                fontWeight="600"
+                fill="#E6F0FF"
+                style={{ fontFamily: "var(--font-primary), sans-serif" }}
+              >
+                {"Ø 236"}
+              </text>
+              <text
+                x="64"
+                y="166"
+                fontSize="13"
+                fontWeight="600"
+                letterSpacing="2"
+                fill="#8FBCFF"
+                style={{ fontFamily: "var(--font-primary), sans-serif" }}
+              >
+                {"EXPLODED VIEW · SCALE 1:2"}
+              </text>
+            </svg>
+          </div>
+        </div>
+      </section>
+      <section style={{ background: "#070B20", padding: "104px 0" }}>
+        <div
+          style={{
+            width: "100%",
+            maxWidth: "1200px",
+            margin: "0 auto",
+            padding: "0 24px",
+            boxSizing: "border-box",
+            display: "flex",
+            flexDirection: "column",
+            gap: "44px",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "14px",
+              maxWidth: "680px",
+            }}
+          >
+            <div data-reveal=""
+              className="tag"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "12px",
+                fontFamily: "var(--font-primary), system-ui, sans-serif",
+                fontWeight: "700",
+                fontSize: "13px",
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                color: "#8FBCFF",
+              }}
+            >
+              <span style={{ color: "#F7C028" }}>{"02"}</span>
+              <span
+                style={{
+                  width: "36px",
+                  height: "1.5px",
+                  background: "#8FBCFF",
+                }}
+              />
+              {"What you learn · Months 01–02"}
+            </div>
+            <h2
+              style={{
+                margin: "0",
+                fontFamily: "var(--font-primary), system-ui, sans-serif",
+                fontWeight: "800",
+                fontSize: "clamp(30px, 4vw, 48px)",
+                lineHeight: "1.1",
+                letterSpacing: "-0.02em",
+                color: "#FFFFFF",
+              }}
+            >
+              {"From first sketch to "}
+              <span style={{ color: "#A785FF" }}>{"finished product."}</span>
+            </h2>
+          </div>
+          <div style={{ position: "relative" }}>
+            <div data-draw=""
+              className="step-line"
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                left: "0",
+                right: "0",
+                top: "27px",
+                borderTop: "2px dashed rgba(143,188,255,0.4)",
+              }}
+            />
+            <ol
+              style={{
+                position: "relative",
+                listStyle: "none",
+                margin: "0",
+                padding: "0",
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+                gap: "18px",
+              }}
+            >
+              <li data-reveal="" data-i="0" data-step=""
+                className="step"
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "16px",
+                }}
+              >
+                <div
+                  style={{
+                    width: "56px",
+                    height: "56px",
+                    borderRadius: "50%",
+                    background: "#0A1030",
+                    border: "2px solid #8A5DFF",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#C8ADFF"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ flexShrink: "0" }}
+                  >
+                    <path d="M12 20h9" />
+                    <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" />
+                  </svg>
+                </div>
+                <div
+                  style={{
+                    position: "relative",
+                    border: "1px solid rgba(143,188,255,0.28)",
+                    background: "rgba(18,42,107,0.35)",
+                    borderRadius: "6px",
+                    padding: "22px 20px",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "10px",
+                    flex: "1",
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "baseline",
+                      gap: "10px",
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontFamily:
+                          "var(--font-primary), system-ui, sans-serif",
+                        fontWeight: "800",
+                        fontSize: "14px",
+                        letterSpacing: "0.14em",
+                        color: "#F7C028",
+                      }}
+                    >
+                      {"01"}
                     </span>
-                    , he leads breakthrough assistive technology solutions —
-                    earning national recognition including the{" "}
-                    <span className="font-bold">
-                      Boeing Build Award 2024 and the StartupTN TANSEED Award
-                    </span>{" "}
-                    from the Hon'ble Chief Minister of Tamil Nadu.
-                    <br />
-                    <br />
-                    Through his social initiative{" "}
-                    <span className="font-bold">dHive Labs</span>, he has
-                    empowered rural youth to design and manufacture market-ready
-                    products using local resources. His work across healthcare,
-                    public safety, and social impact has earned global
-                    recognition — including the{" "}
-                    <span className="font-bold">
-                      James Dyson Award (International Runner-Up) and the IF
-                      Design Award
+                    <span
+                      style={{
+                        fontFamily:
+                          "var(--font-primary), system-ui, sans-serif",
+                        fontWeight: "800",
+                        fontSize: "23px",
+                        color: "#FFFFFF",
+                      }}
+                    >
+                      {"Design"}
                     </span>
-                    . He also serves as Visiting Faculty at the{" "}
-                    <span className="font-bold">
-                      National Institute of Design (NID), Ahmedabad.
-                    </span>
-                  </p>
-                  <br />
-                  <br />
-                  <span className="font-open-sans font-bold  md:text-xl text-[16px] text-white text-center lg:text-left">
-                    Key Accomplishments
-                  </span>
-                  <br />
-                  <br />
-                  <ul className="list-disc list-inside lg:text-left md:inline-block">
-                    <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-white">
-                      <span className="font-bold">
-                        CEO, dVerse Technologies
-                      </span>{" "}
-                      — National Award-Winning Assistive Tech Startup
+                  </div>
+                  <ul
+                    style={{
+                      margin: "0",
+                      padding: "0",
+                      listStyle: "none",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "7px",
+                    }}
+                  >
+                    <li
+                      style={{
+                        display: "flex",
+                        gap: "8px",
+                        fontFamily: "var(--font-secondary), sans-serif",
+                        fontSize: "15px",
+                        lineHeight: "1.4",
+                        color: "#C0CCE4",
+                      }}
+                    >
+                      <span style={{ color: "#8FBCFF" }}>{"—"}</span>
+                      {"Product Design Fundamentals"}
                     </li>
-                    <br />
-                    <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-white">
-                      <span className="font-bold">Founder, dHive Labs</span> —
-                      16+ Community Innovations with Successful Market Products
+                    <li
+                      style={{
+                        display: "flex",
+                        gap: "8px",
+                        fontFamily: "var(--font-secondary), sans-serif",
+                        fontSize: "15px",
+                        lineHeight: "1.4",
+                        color: "#C0CCE4",
+                      }}
+                    >
+                      <span style={{ color: "#8FBCFF" }}>{"—"}</span>
+                      {"Design Thinking"}
                     </li>
-                    <br />
-                    <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-white">
-                      Recipient of the{" "}
-                      <span className="font-bold">
-                        James Dyson Award & IF Design Award
-                      </span>
-                    </li>
-                    <br />
-                    <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-white">
-                      Featured in{" "}
-                      <span className="font-bold">BBC, The Guardian, NDTV</span>{" "}
-                      & other leading global media
-                    </li>
-                    <br />
-                    <li className="font-open-sans font-normal  md:text-[18px] text-[14px] text-white">
-                      Visiting Faculty at{" "}
-                      <span className="font-bold">NID Ahmedabad</span> | Mentor
-                      in Product Design & Entrepreneurship
+                    <li
+                      style={{
+                        display: "flex",
+                        gap: "8px",
+                        fontFamily: "var(--font-secondary), sans-serif",
+                        fontSize: "15px",
+                        lineHeight: "1.4",
+                        color: "#C0CCE4",
+                      }}
+                    >
+                      <span style={{ color: "#8FBCFF" }}>{"—"}</span>
+                      {"Materials & Manufacturing Basics"}
                     </li>
                   </ul>
                 </div>
+              </li>
+              <li data-reveal="" data-i="1" data-step=""
+                className="step"
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "16px",
+                }}
+              >
+                <div
+                  style={{
+                    width: "56px",
+                    height: "56px",
+                    borderRadius: "50%",
+                    background: "#0A1030",
+                    border: "2px solid #8A5DFF",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#C8ADFF"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ flexShrink: "0" }}
+                  >
+                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                    <path d="m3.3 7 8.7 5 8.7-5" />
+                    <path d="M12 22V12" />
+                  </svg>
+                </div>
+                <div
+                  style={{
+                    position: "relative",
+                    border: "1px solid rgba(143,188,255,0.28)",
+                    background: "rgba(18,42,107,0.35)",
+                    borderRadius: "6px",
+                    padding: "22px 20px",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "10px",
+                    flex: "1",
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "baseline",
+                      gap: "10px",
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontFamily:
+                          "var(--font-primary), system-ui, sans-serif",
+                        fontWeight: "800",
+                        fontSize: "14px",
+                        letterSpacing: "0.14em",
+                        color: "#F7C028",
+                      }}
+                    >
+                      {"02"}
+                    </span>
+                    <span
+                      style={{
+                        fontFamily:
+                          "var(--font-primary), system-ui, sans-serif",
+                        fontWeight: "800",
+                        fontSize: "23px",
+                        color: "#FFFFFF",
+                      }}
+                    >
+                      {"Model"}
+                    </span>
+                  </div>
+                  <ul
+                    style={{
+                      margin: "0",
+                      padding: "0",
+                      listStyle: "none",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "7px",
+                    }}
+                  >
+                    <li
+                      style={{
+                        display: "flex",
+                        gap: "8px",
+                        fontFamily: "var(--font-secondary), sans-serif",
+                        fontSize: "15px",
+                        lineHeight: "1.4",
+                        color: "#C0CCE4",
+                      }}
+                    >
+                      <span style={{ color: "#8FBCFF" }}>{"—"}</span>
+                      {"3D Modelling"}
+                    </li>
+                    <li
+                      style={{
+                        display: "flex",
+                        gap: "8px",
+                        fontFamily: "var(--font-secondary), sans-serif",
+                        fontSize: "15px",
+                        lineHeight: "1.4",
+                        color: "#C0CCE4",
+                      }}
+                    >
+                      <span style={{ color: "#8FBCFF" }}>{"—"}</span>
+                      {"SolidWorks"}
+                    </li>
+                    <li
+                      style={{
+                        display: "flex",
+                        gap: "8px",
+                        fontFamily: "var(--font-secondary), sans-serif",
+                        fontSize: "15px",
+                        lineHeight: "1.4",
+                        color: "#C0CCE4",
+                      }}
+                    >
+                      <span style={{ color: "#8FBCFF" }}>{"—"}</span>
+                      {"Assemblies & Mechanisms"}
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li data-reveal="" data-i="2" data-step=""
+                className="step"
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "16px",
+                }}
+              >
+                <div
+                  style={{
+                    width: "56px",
+                    height: "56px",
+                    borderRadius: "50%",
+                    background: "#0A1030",
+                    border: "2px solid #8A5DFF",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#C8ADFF"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ flexShrink: "0" }}
+                  >
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                    <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
+                    <rect x="6" y="14" width="12" height="8" rx="1" />
+                  </svg>
+                </div>
+                <div
+                  style={{
+                    position: "relative",
+                    border: "1px solid rgba(143,188,255,0.28)",
+                    background: "rgba(18,42,107,0.35)",
+                    borderRadius: "6px",
+                    padding: "22px 20px",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "10px",
+                    flex: "1",
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "baseline",
+                      gap: "10px",
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontFamily:
+                          "var(--font-primary), system-ui, sans-serif",
+                        fontWeight: "800",
+                        fontSize: "14px",
+                        letterSpacing: "0.14em",
+                        color: "#F7C028",
+                      }}
+                    >
+                      {"03"}
+                    </span>
+                    <span
+                      style={{
+                        fontFamily:
+                          "var(--font-primary), system-ui, sans-serif",
+                        fontWeight: "800",
+                        fontSize: "23px",
+                        color: "#FFFFFF",
+                      }}
+                    >
+                      {"Make"}
+                    </span>
+                  </div>
+                  <ul
+                    style={{
+                      margin: "0",
+                      padding: "0",
+                      listStyle: "none",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "7px",
+                    }}
+                  >
+                    <li
+                      style={{
+                        display: "flex",
+                        gap: "8px",
+                        fontFamily: "var(--font-secondary), sans-serif",
+                        fontSize: "15px",
+                        lineHeight: "1.4",
+                        color: "#C0CCE4",
+                      }}
+                    >
+                      <span style={{ color: "#8FBCFF" }}>{"—"}</span>
+                      {"Prototyping"}
+                    </li>
+                    <li
+                      style={{
+                        display: "flex",
+                        gap: "8px",
+                        fontFamily: "var(--font-secondary), sans-serif",
+                        fontSize: "15px",
+                        lineHeight: "1.4",
+                        color: "#C0CCE4",
+                      }}
+                    >
+                      <span style={{ color: "#8FBCFF" }}>{"—"}</span>
+                      {"3D Printing"}
+                    </li>
+                    <li
+                      style={{
+                        display: "flex",
+                        gap: "8px",
+                        fontFamily: "var(--font-secondary), sans-serif",
+                        fontSize: "15px",
+                        lineHeight: "1.4",
+                        color: "#C0CCE4",
+                      }}
+                    >
+                      <span style={{ color: "#8FBCFF" }}>{"—"}</span>
+                      {"Design for Manufacturing"}
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li data-reveal="" data-i="3" data-step=""
+                className="step"
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "16px",
+                }}
+              >
+                <div
+                  style={{
+                    width: "56px",
+                    height: "56px",
+                    borderRadius: "50%",
+                    background: "#0A1030",
+                    border: "2px solid #8A5DFF",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#C8ADFF"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ flexShrink: "0" }}
+                  >
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                  </svg>
+                </div>
+                <div
+                  style={{
+                    position: "relative",
+                    border: "1px solid rgba(143,188,255,0.28)",
+                    background: "rgba(18,42,107,0.35)",
+                    borderRadius: "6px",
+                    padding: "22px 20px",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "10px",
+                    flex: "1",
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "baseline",
+                      gap: "10px",
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontFamily:
+                          "var(--font-primary), system-ui, sans-serif",
+                        fontWeight: "800",
+                        fontSize: "14px",
+                        letterSpacing: "0.14em",
+                        color: "#F7C028",
+                      }}
+                    >
+                      {"04"}
+                    </span>
+                    <span
+                      style={{
+                        fontFamily:
+                          "var(--font-primary), system-ui, sans-serif",
+                        fontWeight: "800",
+                        fontSize: "23px",
+                        color: "#FFFFFF",
+                      }}
+                    >
+                      {"Build"}
+                    </span>
+                  </div>
+                  <ul
+                    style={{
+                      margin: "0",
+                      padding: "0",
+                      listStyle: "none",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "7px",
+                    }}
+                  >
+                    <li
+                      style={{
+                        display: "flex",
+                        gap: "8px",
+                        fontFamily: "var(--font-secondary), sans-serif",
+                        fontSize: "15px",
+                        lineHeight: "1.4",
+                        color: "#C0CCE4",
+                      }}
+                    >
+                      <span style={{ color: "#8FBCFF" }}>{"—"}</span>
+                      {"Real-World Projects"}
+                    </li>
+                    <li
+                      style={{
+                        display: "flex",
+                        gap: "8px",
+                        fontFamily: "var(--font-secondary), sans-serif",
+                        fontSize: "15px",
+                        lineHeight: "1.4",
+                        color: "#C0CCE4",
+                      }}
+                    >
+                      <span style={{ color: "#8FBCFF" }}>{"—"}</span>
+                      {"Capstone Project"}
+                    </li>
+                    <li
+                      style={{
+                        display: "flex",
+                        gap: "8px",
+                        fontFamily: "var(--font-secondary), sans-serif",
+                        fontSize: "15px",
+                        lineHeight: "1.4",
+                        color: "#C0CCE4",
+                      }}
+                    >
+                      <span style={{ color: "#8FBCFF" }}>{"—"}</span>
+                      {"Portfolio Development"}
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li data-reveal="" data-i="4" data-step=""
+                className="step"
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "16px",
+                }}
+              >
+                <div
+                  style={{
+                    width: "56px",
+                    height: "56px",
+                    borderRadius: "50%",
+                    background: "#F7C028",
+                    border: "2px solid #F7C028",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#121212"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ flexShrink: "0" }}
+                  >
+                    <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" />
+                    <circle cx="12" cy="8" r="6" />
+                  </svg>
+                </div>
+                <div
+                  style={{
+                    position: "relative",
+                    border: "1px solid rgba(143,188,255,0.28)",
+                    background: "rgba(18,42,107,0.35)",
+                    borderRadius: "6px",
+                    padding: "22px 20px",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "10px",
+                    flex: "1",
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "baseline",
+                      gap: "10px",
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontFamily:
+                          "var(--font-primary), system-ui, sans-serif",
+                        fontWeight: "800",
+                        fontSize: "14px",
+                        letterSpacing: "0.14em",
+                        color: "#F7C028",
+                      }}
+                    >
+                      {"05"}
+                    </span>
+                    <span
+                      style={{
+                        fontFamily:
+                          "var(--font-primary), system-ui, sans-serif",
+                        fontWeight: "800",
+                        fontSize: "23px",
+                        color: "#FFFFFF",
+                      }}
+                    >
+                      {"Product"}
+                    </span>
+                  </div>
+                  <ul
+                    style={{
+                      margin: "0",
+                      padding: "0",
+                      listStyle: "none",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "7px",
+                    }}
+                  >
+                    <li
+                      style={{
+                        display: "flex",
+                        gap: "8px",
+                        fontFamily: "var(--font-secondary), sans-serif",
+                        fontSize: "15px",
+                        lineHeight: "1.4",
+                        color: "#C0CCE4",
+                      }}
+                    >
+                      <span style={{ color: "#8FBCFF" }}>{"—"}</span>
+                      {"Final Product Presentation"}
+                    </li>
+                    <li
+                      style={{
+                        display: "flex",
+                        gap: "8px",
+                        fontFamily: "var(--font-secondary), sans-serif",
+                        fontSize: "15px",
+                        lineHeight: "1.4",
+                        color: "#C0CCE4",
+                      }}
+                    >
+                      <span style={{ color: "#8FBCFF" }}>{"—"}</span>
+                      {"Showcase-Ready Work"}
+                    </li>
+                  </ul>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div data-reveal="" data-card=""
+            style={{
+              position: "relative",
+              border: "1px solid rgba(143,188,255,0.28)",
+              background:
+                "linear-gradient(90deg, rgba(107,44,224,0.35) 0%, rgba(61,139,255,0.15) 100%)",
+              borderRadius: "6px",
+              padding: "32px 36px",
+            }}
+          >
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                top: "-1px",
+                left: "-1px",
+                width: "14px",
+                height: "14px",
+                borderTop: "2px solid #F7C028",
+                borderLeft: "2px solid #F7C028",
+              }}
+            />
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                top: "-1px",
+                right: "-1px",
+                width: "14px",
+                height: "14px",
+                borderTop: "2px solid #F7C028",
+                borderRight: "2px solid #F7C028",
+              }}
+            />
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                bottom: "-1px",
+                left: "-1px",
+                width: "14px",
+                height: "14px",
+                borderBottom: "2px solid #F7C028",
+                borderLeft: "2px solid #F7C028",
+              }}
+            />
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                bottom: "-1px",
+                right: "-1px",
+                width: "14px",
+                height: "14px",
+                borderBottom: "2px solid #F7C028",
+                borderRight: "2px solid #F7C028",
+              }}
+            />
+            <div
+              style={{
+                fontFamily: "var(--font-primary), system-ui, sans-serif",
+                fontWeight: "800",
+                fontSize: "clamp(22px, 2.6vw, 30px)",
+                lineHeight: "1.25",
+                color: "#FFFFFF",
+              }}
+            >
+              {"NOT JUST LEARNING SOFTWARE. "}
+              <span style={{ color: "#F7C028" }}>
+                {"UNDERSTANDING HOW PRODUCTS ARE DESIGNED, DEVELOPED AND MADE."}
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        style={{
+          position: "relative",
+          overflow: "hidden",
+          backgroundColor: "#0A1030",
+          backgroundImage:
+            "linear-gradient(rgba(143,188,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(143,188,255,0.07) 1px, transparent 1px)",
+          backgroundSize: "40px 40px",
+          padding: "104px 0",
+        }}
+      >
+        <div
+          style={{
+            width: "100%",
+            maxWidth: "1200px",
+            margin: "0 auto",
+            padding: "0 24px",
+            boxSizing: "border-box",
+            position: "relative",
+            display: "flex",
+            flexDirection: "column",
+            gap: "44px",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "14px",
+              maxWidth: "720px",
+            }}
+          >
+            <div data-reveal=""
+              className="tag"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "12px",
+                fontFamily: "var(--font-primary), system-ui, sans-serif",
+                fontWeight: "700",
+                fontSize: "13px",
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                color: "#F7C028",
+              }}
+            >
+              <span style={{ color: "#F7C028" }}>{"03"}</span>
+              <span
+                style={{
+                  width: "36px",
+                  height: "1.5px",
+                  background: "#F7C028",
+                }}
+              />
+              {"Where it leads"}
+            </div>
+            <h2
+              style={{
+                margin: "0",
+                fontFamily: "var(--font-primary), system-ui, sans-serif",
+                fontWeight: "800",
+                fontSize: "clamp(30px, 4vw, 48px)",
+                lineHeight: "1.1",
+                letterSpacing: "-0.02em",
+                color: "#FFFFFF",
+              }}
+            >
+              {"Train for free. Get ready to "}
+              <span style={{ color: "#F7C028" }}>{"work in Bengaluru."}</span>
+            </h2>
+          </div>
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "stretch",
+              gap: "20px",
+            }}
+          >
+            <div data-reveal="" data-i="0" data-card=""
+              style={{
+                flex: "1 1 340px",
+                minWidth: "0",
+                position: "relative",
+                border: "1px solid rgba(143,188,255,0.28)",
+                background: "rgba(18,42,107,0.35)",
+                borderRadius: "6px",
+                padding: "32px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "14px",
+              }}
+            >
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  top: "-1px",
+                  left: "-1px",
+                  width: "14px",
+                  height: "14px",
+                  borderTop: "2px solid #8FBCFF",
+                  borderLeft: "2px solid #8FBCFF",
+                }}
+              />
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  top: "-1px",
+                  right: "-1px",
+                  width: "14px",
+                  height: "14px",
+                  borderTop: "2px solid #8FBCFF",
+                  borderRight: "2px solid #8FBCFF",
+                }}
+              />
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  bottom: "-1px",
+                  left: "-1px",
+                  width: "14px",
+                  height: "14px",
+                  borderBottom: "2px solid #8FBCFF",
+                  borderLeft: "2px solid #8FBCFF",
+                }}
+              />
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  bottom: "-1px",
+                  right: "-1px",
+                  width: "14px",
+                  height: "14px",
+                  borderBottom: "2px solid #8FBCFF",
+                  borderRight: "2px solid #8FBCFF",
+                }}
+              />
+              <div
+                style={{
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "700",
+                  fontSize: "13px",
+                  letterSpacing: "0.16em",
+                  color: "#8FBCFF",
+                }}
+              >
+                {"STEP 1 · MONTHS 01–02"}
+              </div>
+              <div
+                style={{
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "800",
+                  fontSize: "30px",
+                  color: "#FFFFFF",
+                }}
+              >
+                {"Learn + Build"}
+              </div>
+              <div
+                style={{
+                  fontFamily: "var(--font-secondary), sans-serif",
+                  fontSize: "16px",
+                  color: "#C0CCE4",
+                }}
+              >
+                {"Yuvabe Education × 3DPD"}
+              </div>
+              <ul
+                style={{
+                  margin: "0",
+                  padding: "0",
+                  listStyle: "none",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "10px",
+                }}
+              >
+                <li
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "10px",
+                    fontFamily: "var(--font-secondary), sans-serif",
+                    fontSize: "16px",
+                    color: "#E6EBF4",
+                  }}
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#8FBCFF"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ flexShrink: "0" }}
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  {"Online learning"}
+                </li>
+                <li
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "10px",
+                    fontFamily: "var(--font-secondary), sans-serif",
+                    fontSize: "16px",
+                    color: "#E6EBF4",
+                  }}
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#8FBCFF"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ flexShrink: "0" }}
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  {"Weekend practicals"}
+                </li>
+                <li
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "10px",
+                    fontFamily: "var(--font-secondary), sans-serif",
+                    fontSize: "16px",
+                    color: "#E6EBF4",
+                  }}
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#8FBCFF"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ flexShrink: "0" }}
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  {"Industry-led training"}
+                </li>
+                <li
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "10px",
+                    fontFamily: "var(--font-secondary), sans-serif",
+                    fontSize: "16px",
+                    color: "#E6EBF4",
+                  }}
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#8FBCFF"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ flexShrink: "0" }}
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  {"Product design projects"}
+                </li>
+                <li
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "10px",
+                    fontFamily: "var(--font-secondary), sans-serif",
+                    fontSize: "16px",
+                    color: "#E6EBF4",
+                  }}
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#8FBCFF"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ flexShrink: "0" }}
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  {"Portfolio development"}
+                </li>
+              </ul>
+            </div>
+            <div data-reveal="" data-i="1" data-nudge=""
+              className="path-arrow"
+              aria-hidden="true"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flex: "0 0 48px",
+              }}
+            >
+              <svg
+                aria-hidden="true"
+                width="38"
+                height="38"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#F7C028"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                style={{ flexShrink: "0" }}
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </div>
+            <div data-reveal="" data-i="2" data-card=""
+              style={{
+                flex: "1 1 340px",
+                minWidth: "0",
+                position: "relative",
+                borderRadius: "6px",
+                background: "#F7C028",
+                padding: "32px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "14px",
+                color: "#121212",
+              }}
+            >
+              <div
+                style={{
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "700",
+                  fontSize: "13px",
+                  letterSpacing: "0.16em",
+                }}
+              >
+                {"STEP 2 · AFTER TRAINING & SELECTION"}
+              </div>
+              <div
+                style={{
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "800",
+                  fontSize: "30px",
+                }}
+              >
+                {"Work + Experience"}
+              </div>
+              <div
+                style={{
+                  fontFamily: "var(--font-secondary), sans-serif",
+                  fontSize: "16px",
+                  fontWeight: "800",
+                }}
+              >
+                {"3DPD Paid Internship*"}
+              </div>
+              <ul
+                style={{
+                  margin: "0",
+                  padding: "0",
+                  listStyle: "none",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "10px",
+                }}
+              >
+                <li
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "10px",
+                    fontFamily: "var(--font-secondary), sans-serif",
+                    fontSize: "16px",
+                    fontWeight: "600",
+                  }}
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#121212"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ flexShrink: "0" }}
+                  >
+                    <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+                    <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+                  </svg>
+                  {"Stipend"}
+                </li>
+                <li
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "10px",
+                    fontFamily: "var(--font-secondary), sans-serif",
+                    fontSize: "16px",
+                    fontWeight: "600",
+                  }}
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#121212"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ flexShrink: "0" }}
+                  >
+                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    <polyline points="9 22 9 12 15 12 15 22" />
+                  </svg>
+                  {"Accommodation"}
+                </li>
+                <li
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "10px",
+                    fontFamily: "var(--font-secondary), sans-serif",
+                    fontSize: "16px",
+                    fontWeight: "600",
+                  }}
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#121212"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ flexShrink: "0" }}
+                  >
+                    <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  {"Based at 3DPD, Bengaluru, Karnataka"}
+                </li>
+              </ul>
+              <p
+                style={{
+                  margin: "0",
+                  fontFamily: "var(--font-secondary), sans-serif",
+                  fontSize: "15px",
+                  lineHeight: "1.55",
+                }}
+              >
+                {
+                  "Gain hands-on exposure to a real industrial environment and understand how product design connects with manufacturing."
+                }
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section style={{ background: "#070B20", padding: "104px 0" }}>
+        <div
+          style={{
+            width: "100%",
+            maxWidth: "1200px",
+            margin: "0 auto",
+            padding: "0 24px",
+            boxSizing: "border-box",
+            display: "flex",
+            flexDirection: "column",
+            gap: "40px",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "24px 48px",
+              alignItems: "flex-end",
+              justifyContent: "space-between",
+            }}
+          >
+            <div data-reveal=""
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "14px",
+                maxWidth: "640px",
+              }}
+            >
+              <div
+                className="tag"
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "12px",
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "700",
+                  fontSize: "13px",
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                  color: "#8FBCFF",
+                }}
+              >
+                <span style={{ color: "#F7C028" }}>{"04"}</span>
+                <span
+                  style={{
+                    width: "36px",
+                    height: "1.5px",
+                    background: "#8FBCFF",
+                  }}
+                />
+                {"Industry partner"}
+              </div>
+              <h2
+                style={{
+                  margin: "0",
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "800",
+                  fontSize: "clamp(30px, 4vw, 48px)",
+                  lineHeight: "1.1",
+                  letterSpacing: "-0.02em",
+                  color: "#FFFFFF",
+                }}
+              >
+                {"The industry behind "}
+                <span style={{ color: "#A785FF" }}>{"the learning."}</span>
+              </h2>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
+              <img
+                src="/3d/3dpd-logo-dark.png"
+                alt="3DPD logo"
+                style={{ height: "84px", width: "auto", display: "block" }}
+              />
+              <div
+                style={{ display: "flex", flexDirection: "column", gap: "4px" }}
+              >
+                <div
+                  style={{
+                    fontFamily: "var(--font-primary), system-ui, sans-serif",
+                    fontWeight: "900",
+                    fontSize: "40px",
+                    lineHeight: "1",
+                    color: "#FFFFFF",
+                    letterSpacing: "-0.01em",
+                  }}
+                >
+                  {"3DPD"}
+                </div>
+                <div
+                  style={{
+                    fontFamily: "var(--font-secondary), sans-serif",
+                    fontSize: "15px",
+                    color: "#C0CCE4",
+                  }}
+                >
+                  {"3D Product Development · Engineering Smiles Since 2000"}
+                </div>
               </div>
             </div>
           </div>
-        </motion.div>
-        {/* Blur Effects */}
-        <div className="absolute w-122 h-122 left-0 top-0 bg-[rgba(152,0,203,0.5)] filter blur-[105.805px] scale-50 md:scale-75 lg:scale-100"></div>
-        <div className="absolute w-[511.51px] h-[511.51px] right-0 bottom-0 bg-[rgba(152,0,203,0.5)] filter blur-[164.805px] scale-50 md:scale-75 lg:scale-100"></div>
-      </section>
-
-      {/*Ready to Build Something Real? */}
-      <section className="custom-glass pb-16 xl:pb-32 md:pb-24 xl:pt-32 pt-16 md:pt-24 relative overflow-hidden">
-        <div className="max-w-[1240px] flex flex-col m-auto px-5 md:px-8 xl:px-0 gap-y-4 md:gap-y-6 lg:gap-y-6 z-10">
-          <motion.h2
-            className="font-bold font-open-sans leading-[150%] xl:text-5xl md:text-4xl text-3xl  bg-gradient-to-b from-[#3416D8] via-[#3416D8] via-[21.54%] to-[#A887F6] to-[88.46%] bg-clip-text text-transparent text-center"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-            viewport={{ once: true }}
+          <div
+            className="stats"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+              gap: "16px",
+            }}
           >
-            Ready to Build Something Real?
-          </motion.h2>
-          <motion.p
-            className="font-open-sans font-normal  md:text-[18px] text-[14px] text-black text-center max-w-137.5 m-auto"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
-            viewport={{ once: true }}
+            <div data-reveal="" data-i="0" data-card=""
+              style={{
+                position: "relative",
+                border: "1px solid rgba(143,188,255,0.28)",
+                background: "rgba(18,42,107,0.35)",
+                borderRadius: "6px",
+                padding: "24px 22px 22px",
+              }}
+            >
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  top: "-1px",
+                  left: "-1px",
+                  width: "14px",
+                  height: "14px",
+                  borderTop: "2px solid #8FBCFF",
+                  borderLeft: "2px solid #8FBCFF",
+                }}
+              />
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  top: "-1px",
+                  right: "-1px",
+                  width: "14px",
+                  height: "14px",
+                  borderTop: "2px solid #8FBCFF",
+                  borderRight: "2px solid #8FBCFF",
+                }}
+              />
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  bottom: "-1px",
+                  left: "-1px",
+                  width: "14px",
+                  height: "14px",
+                  borderBottom: "2px solid #8FBCFF",
+                  borderLeft: "2px solid #8FBCFF",
+                }}
+              />
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  bottom: "-1px",
+                  right: "-1px",
+                  width: "14px",
+                  height: "14px",
+                  borderBottom: "2px solid #8FBCFF",
+                  borderRight: "2px solid #8FBCFF",
+                }}
+              />
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  marginBottom: "10px",
+                }}
+              >
+                <span
+                  style={{
+                    width: "1.5px",
+                    height: "12px",
+                    background: "#8FBCFF",
+                  }}
+                />
+                <span
+                  style={{
+                    flex: "1",
+                    height: "1.5px",
+                    background: "rgba(143,188,255,0.5)",
+                  }}
+                />
+                <span
+                  style={{
+                    width: "1.5px",
+                    height: "12px",
+                    background: "#8FBCFF",
+                  }}
+                />
+              </div>
+              <div data-count=""
+                style={{
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "900",
+                  fontSize: "48px",
+                  lineHeight: "1",
+                  color: "#FFFFFF",
+                  letterSpacing: "-0.02em",
+                }}
+              >
+                {"25+"}
+              </div>
+              <div
+                style={{
+                  marginTop: "8px",
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "700",
+                  fontSize: "12px",
+                  letterSpacing: "0.18em",
+                  color: "#F7C028",
+                }}
+              >
+                {"YEARS"}
+              </div>
+              <div
+                style={{
+                  fontFamily: "var(--font-secondary), sans-serif",
+                  fontSize: "15px",
+                  color: "#C0CCE4",
+                }}
+              >
+                {"Engineering experience"}
+              </div>
+            </div>
+            <div data-reveal="" data-i="1" data-card=""
+              style={{
+                position: "relative",
+                border: "1px solid rgba(143,188,255,0.28)",
+                background: "rgba(18,42,107,0.35)",
+                borderRadius: "6px",
+                padding: "24px 22px 22px",
+              }}
+            >
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  top: "-1px",
+                  left: "-1px",
+                  width: "14px",
+                  height: "14px",
+                  borderTop: "2px solid #8FBCFF",
+                  borderLeft: "2px solid #8FBCFF",
+                }}
+              />
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  top: "-1px",
+                  right: "-1px",
+                  width: "14px",
+                  height: "14px",
+                  borderTop: "2px solid #8FBCFF",
+                  borderRight: "2px solid #8FBCFF",
+                }}
+              />
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  bottom: "-1px",
+                  left: "-1px",
+                  width: "14px",
+                  height: "14px",
+                  borderBottom: "2px solid #8FBCFF",
+                  borderLeft: "2px solid #8FBCFF",
+                }}
+              />
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  bottom: "-1px",
+                  right: "-1px",
+                  width: "14px",
+                  height: "14px",
+                  borderBottom: "2px solid #8FBCFF",
+                  borderRight: "2px solid #8FBCFF",
+                }}
+              />
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  marginBottom: "10px",
+                }}
+              >
+                <span
+                  style={{
+                    width: "1.5px",
+                    height: "12px",
+                    background: "#8FBCFF",
+                  }}
+                />
+                <span
+                  style={{
+                    flex: "1",
+                    height: "1.5px",
+                    background: "rgba(143,188,255,0.5)",
+                  }}
+                />
+                <span
+                  style={{
+                    width: "1.5px",
+                    height: "12px",
+                    background: "#8FBCFF",
+                  }}
+                />
+              </div>
+              <div data-count=""
+                style={{
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "900",
+                  fontSize: "48px",
+                  lineHeight: "1",
+                  color: "#FFFFFF",
+                  letterSpacing: "-0.02em",
+                }}
+              >
+                {"10M+"}
+              </div>
+              <div
+                style={{
+                  marginTop: "8px",
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "700",
+                  fontSize: "12px",
+                  letterSpacing: "0.18em",
+                  color: "#F7C028",
+                }}
+              >
+                {"PARTS"}
+              </div>
+              <div
+                style={{
+                  fontFamily: "var(--font-secondary), sans-serif",
+                  fontSize: "15px",
+                  color: "#C0CCE4",
+                }}
+              >
+                {"Delivered"}
+              </div>
+            </div>
+            <div data-reveal="" data-i="2" data-card=""
+              style={{
+                position: "relative",
+                border: "1px solid rgba(143,188,255,0.28)",
+                background: "rgba(18,42,107,0.35)",
+                borderRadius: "6px",
+                padding: "24px 22px 22px",
+              }}
+            >
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  top: "-1px",
+                  left: "-1px",
+                  width: "14px",
+                  height: "14px",
+                  borderTop: "2px solid #8FBCFF",
+                  borderLeft: "2px solid #8FBCFF",
+                }}
+              />
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  top: "-1px",
+                  right: "-1px",
+                  width: "14px",
+                  height: "14px",
+                  borderTop: "2px solid #8FBCFF",
+                  borderRight: "2px solid #8FBCFF",
+                }}
+              />
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  bottom: "-1px",
+                  left: "-1px",
+                  width: "14px",
+                  height: "14px",
+                  borderBottom: "2px solid #8FBCFF",
+                  borderLeft: "2px solid #8FBCFF",
+                }}
+              />
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  bottom: "-1px",
+                  right: "-1px",
+                  width: "14px",
+                  height: "14px",
+                  borderBottom: "2px solid #8FBCFF",
+                  borderRight: "2px solid #8FBCFF",
+                }}
+              />
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  marginBottom: "10px",
+                }}
+              >
+                <span
+                  style={{
+                    width: "1.5px",
+                    height: "12px",
+                    background: "#8FBCFF",
+                  }}
+                />
+                <span
+                  style={{
+                    flex: "1",
+                    height: "1.5px",
+                    background: "rgba(143,188,255,0.5)",
+                  }}
+                />
+                <span
+                  style={{
+                    width: "1.5px",
+                    height: "12px",
+                    background: "#8FBCFF",
+                  }}
+                />
+              </div>
+              <div data-count=""
+                style={{
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "900",
+                  fontSize: "48px",
+                  lineHeight: "1",
+                  color: "#FFFFFF",
+                  letterSpacing: "-0.02em",
+                }}
+              >
+                {"4"}
+              </div>
+              <div
+                style={{
+                  marginTop: "8px",
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "700",
+                  fontSize: "12px",
+                  letterSpacing: "0.18em",
+                  color: "#F7C028",
+                }}
+              >
+                {"CONTINENTS"}
+              </div>
+              <div
+                style={{
+                  fontFamily: "var(--font-secondary), sans-serif",
+                  fontSize: "15px",
+                  color: "#C0CCE4",
+                }}
+              >
+                {"Served"}
+              </div>
+            </div>
+            <div data-reveal="" data-i="3" data-card=""
+              style={{
+                position: "relative",
+                border: "1px solid rgba(143,188,255,0.28)",
+                background: "rgba(18,42,107,0.35)",
+                borderRadius: "6px",
+                padding: "24px 22px 22px",
+              }}
+            >
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  top: "-1px",
+                  left: "-1px",
+                  width: "14px",
+                  height: "14px",
+                  borderTop: "2px solid #8FBCFF",
+                  borderLeft: "2px solid #8FBCFF",
+                }}
+              />
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  top: "-1px",
+                  right: "-1px",
+                  width: "14px",
+                  height: "14px",
+                  borderTop: "2px solid #8FBCFF",
+                  borderRight: "2px solid #8FBCFF",
+                }}
+              />
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  bottom: "-1px",
+                  left: "-1px",
+                  width: "14px",
+                  height: "14px",
+                  borderBottom: "2px solid #8FBCFF",
+                  borderLeft: "2px solid #8FBCFF",
+                }}
+              />
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  bottom: "-1px",
+                  right: "-1px",
+                  width: "14px",
+                  height: "14px",
+                  borderBottom: "2px solid #8FBCFF",
+                  borderRight: "2px solid #8FBCFF",
+                }}
+              />
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  marginBottom: "10px",
+                }}
+              >
+                <span
+                  style={{
+                    width: "1.5px",
+                    height: "12px",
+                    background: "#8FBCFF",
+                  }}
+                />
+                <span
+                  style={{
+                    flex: "1",
+                    height: "1.5px",
+                    background: "rgba(143,188,255,0.5)",
+                  }}
+                />
+                <span
+                  style={{
+                    width: "1.5px",
+                    height: "12px",
+                    background: "#8FBCFF",
+                  }}
+                />
+              </div>
+              <div data-count=""
+                style={{
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "900",
+                  fontSize: "48px",
+                  lineHeight: "1",
+                  color: "#FFFFFF",
+                  letterSpacing: "-0.02em",
+                }}
+              >
+                {"18+"}
+              </div>
+              <div
+                style={{
+                  marginTop: "8px",
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "700",
+                  fontSize: "12px",
+                  letterSpacing: "0.18em",
+                  color: "#F7C028",
+                }}
+              >
+                {"TECHNOLOGIES"}
+              </div>
+              <div
+                style={{
+                  fontFamily: "var(--font-secondary), sans-serif",
+                  fontSize: "15px",
+                  color: "#C0CCE4",
+                }}
+              >
+                {"Manufacturing"}
+              </div>
+            </div>
+          </div>
+          <div
+            style={{
+              position: "relative",
+              border: "1px solid rgba(143,188,255,0.28)",
+              background: "rgba(18,42,107,0.35)",
+              borderRadius: "6px",
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+              gap: "24px",
+              padding: "32px",
+            }}
           >
-            If you're ready to turn your design ideas into manufacturable
-            products — this is your launchpad.
-          </motion.p>
-          {/* Buttons */}
-          <div className="flex flex-row justify-center gap-8 flex-wrap md:flex-nowrap z-10">
-            {/* Apply Now */}
-            <Link href={"https://forms.gle/kPdDvDWuoC2BYDJAA"} target="_blank">
-              <div className="bg-[#3518D8] px-9 py-3 md:py-[18.5px] rounded-4xl w-2xs">
-                <p className="font-open-sans font-bold md:text-xl text-[14px] md:text-[16px] text-white text-center m-auto">
-                  Apply Now
-                </p>
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                top: "-1px",
+                left: "-1px",
+                width: "14px",
+                height: "14px",
+                borderTop: "2px solid #F7C028",
+                borderLeft: "2px solid #F7C028",
+              }}
+            />
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                top: "-1px",
+                right: "-1px",
+                width: "14px",
+                height: "14px",
+                borderTop: "2px solid #F7C028",
+                borderRight: "2px solid #F7C028",
+              }}
+            />
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                bottom: "-1px",
+                left: "-1px",
+                width: "14px",
+                height: "14px",
+                borderBottom: "2px solid #F7C028",
+                borderLeft: "2px solid #F7C028",
+              }}
+            />
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                bottom: "-1px",
+                right: "-1px",
+                width: "14px",
+                height: "14px",
+                borderBottom: "2px solid #F7C028",
+                borderRight: "2px solid #F7C028",
+              }}
+            />
+            <div data-reveal="" data-i="0" data-card=""
+              style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+            >
+              <div
+                style={{
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "700",
+                  fontSize: "12px",
+                  letterSpacing: "0.16em",
+                  textTransform: "uppercase",
+                  color: "#8FBCFF",
+                }}
+              >
+                {"Industries"}
               </div>
-            </Link>
-
-            {/*    /~ Download Brochure ~/
-            <Link href={"../docs/3D Printing Brochure New.pdf"} target="_blank">
-              <div className="bg-transparent px-9 py-3 md:py-[18.5px] rounded-4xl border-[#3518D8] border-2 w-2xs">
-                <p className="font-open-sans font-bold  md:text-xl text-[14px] md:text-[16px] text-[#3518D8] text-center">
-                  Download Brochure
-                </p>
+              <ul
+                style={{
+                  margin: "0",
+                  padding: "0",
+                  listStyle: "none",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "8px",
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "600",
+                  fontSize: "16px",
+                  color: "#FFFFFF",
+                }}
+              >
+                <li>{"Automotive"}</li>
+                <li>{"Aerospace & Defence"}</li>
+                <li>{"Healthcare"}</li>
+                <li>{"Consumer Electronics"}</li>
+                <li>{"General Engineering"}</li>
+              </ul>
+            </div>
+            <div data-reveal="" data-i="1" data-card=""
+              style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+            >
+              <div
+                style={{
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "700",
+                  fontSize: "12px",
+                  letterSpacing: "0.16em",
+                  textTransform: "uppercase",
+                  color: "#8FBCFF",
+                }}
+              >
+                {"Selected industry engagements"}
               </div>
-            </Link>*/}
+              <ul
+                style={{
+                  margin: "0",
+                  padding: "0",
+                  listStyle: "none",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "8px",
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "600",
+                  fontSize: "16px",
+                  color: "#FFFFFF",
+                }}
+              >
+                <li>{"Tata Motors"}</li>
+                <li>{"Mahindra"}</li>
+                <li>{"Bajaj"}</li>
+                <li>{"Hero Motors"}</li>
+              </ul>
+            </div>
+            <div data-reveal="" data-i="2" data-card=""
+              style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+            >
+              <div
+                style={{
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "700",
+                  fontSize: "12px",
+                  letterSpacing: "0.16em",
+                  textTransform: "uppercase",
+                  color: "#8FBCFF",
+                }}
+              >
+                {"Preferred vendor relationships"}
+              </div>
+              <ul
+                style={{
+                  margin: "0",
+                  padding: "0",
+                  listStyle: "none",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "8px",
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "600",
+                  fontSize: "16px",
+                  color: "#FFFFFF",
+                }}
+              >
+                <li>{"Ather Energy"}</li>
+                <li>{"Escorts Kubota"}</li>
+                <li>{"UD Trucks"}</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
-
-      {/* Contact Us */}
-      {/* Wrapper */}
-      <section className="bg-gradient-to-b from-[#3416D8] to-[#6081D0] pb-16 xl:pb-32 md:pb-24 xl:pt-32 pt-16 md:pt-40 relative overflow-hidden">
-        <div className="max-w-[1240px] flex flex-col m-auto px-5 md:px-8 xl:px-0 gap-y-6 md:gap-y-12 lg:gap-y-16 z-10">
-          {/* Text */}
-          <div className="flex flex-col gap-y-6">
-            <motion.h2
-              className="font-open-sans text-white font-bold xl:text-5xl md:text-4xl text-3xl mb-2 md:mb-3 lg:mb-4 text-center z-10"
-              initial={{ opacity: 0, x: -100 }} // Start with opacity 0 and slide from the left
-              whileInView={{ opacity: 1, x: 0 }} // Trigger animation when in view
-              transition={{ duration: 1 }} // Duration of 1 second for the animation
-              viewport={{ once: true }} // Trigger the animation only once when the element comes into view
-            >
-              Contact Us
-            </motion.h2>
-            <motion.p
-              className="font-open-sans font-normal md:text-[18px] text-[14px] text-white text-center z-10"
-              initial={{ opacity: 0, x: -100 }} // Start with opacity 0 and slide from the left
-              whileInView={{ opacity: 1, x: 0 }} // Trigger animation when in view
-              transition={{ duration: 1 }} // Duration of 1 second for the animation
-              viewport={{ once: true }} // Trigger the animation only once when the element comes into view
-            >
-              For any questions, reach out to our team directly at{" "}
-              <Link
-                href={"mailto:bridge@yuvabe.com"}
-                className="underline font-bold"
-              >
-                bridge@yuvabe.com
-              </Link>{" "}
-              /{" "}
-              <Link href={"tel:+91 9677604467"} className="underline font-bold">
-                +91 9677604467
-              </Link>
-            </motion.p>
-          </div>
-          {/* Social Media */}
-          <div className="flex flex-col gap-y-6">
-            <motion.h2
-              className="font-open-sans text-white font-bold xl:text-2xl md:text-[20px] text-[18px] mb-2 md:mb-3 lg:mb-4 text-center z-10"
-              initial={{ opacity: 0, x: -100 }} // Start with opacity 0 and slide from the left
-              whileInView={{ opacity: 1, x: 0 }} // Trigger animation when in view
-              transition={{ duration: 1 }} // Duration of 1 second for the animation
-              viewport={{ once: true }} // Trigger the animation only once when the element comes into view
-            >
-              Follow us on Social Media
-            </motion.h2>
-            <motion.div
-              initial={{ opacity: 0, x: -100 }} // Start with opacity 0 and slide from the left
-              whileInView={{ opacity: 1, x: 0 }} // Trigger animation when in view
-              transition={{ duration: 1 }} // Duration of 1 second for the animation
-              viewport={{ once: true }} // Trigger the animation only once when the element comes into view
-              className="flex flex-row gap-x-12 justify-center flex-wrap gap-y-6 z-10"
-            >
-              <Link
-                href={"https://www.linkedin.com/company/yuvabe/"}
-                target="_blank"
-              >
-                <svg
-                  width="41"
-                  height="40"
-                  viewBox="0 0 41 40"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="z-10"
-                >
-                  <path
-                    d="M40.7017 19.9964C40.7017 25.6582 40.7017 31.3204 40.7017 36.9829C40.7017 37.739 40.4925 38.4157 39.9892 38.9872C39.7226 39.305 39.389 39.56 39.0124 39.734C38.6358 39.908 38.2254 39.9968 37.8105 39.9938C26.4025 40.002 14.9945 40.002 3.58645 39.9938C2.87971 39.9972 2.19682 39.7384 1.66968 39.2677C1.14254 38.7969 0.808541 38.1475 0.732204 37.4448C0.717665 37.2893 0.703125 37.1316 0.703125 36.9751C0.703125 25.6411 0.703125 14.3104 0.703125 2.98315C0.703125 1.47319 1.58669 0.380433 3.06638 0.0605464C3.24505 0.0220512 3.42717 0.0018145 3.60994 0.000148189C14.9993 0.000148189 26.3887 0.000148189 37.7781 0.000148189C38.4454 -0.0066033 39.0945 0.217529 39.6155 0.634579C40.1365 1.05163 40.4973 1.63595 40.6368 2.28857C40.6844 2.53241 40.7058 2.78063 40.7006 3.02901C40.7036 8.68184 40.7039 14.3376 40.7017 19.9964ZM22.0317 17.5805L21.9869 17.5727C21.9869 17.5067 21.9746 17.4407 21.9746 17.3747C21.9746 16.66 21.9746 15.9464 21.9746 15.2317C21.9746 14.9554 21.9746 14.9543 21.7051 14.9543H16.5155C16.2572 14.9543 16.2505 14.961 16.2505 15.2194V33.8355C16.2505 34.0882 16.2505 34.0894 16.5133 34.0894H21.9187C22.2419 34.0894 22.2095 34.1285 22.2106 33.793C22.2233 30.4457 22.2363 27.0985 22.2498 23.7512C22.255 23.0845 22.3746 22.4235 22.6032 21.7972C22.9387 20.8621 23.5438 20.1944 24.5191 19.9126C25.0772 19.753 25.6615 19.7055 26.2381 19.7727C27.2626 19.8846 27.9952 20.3857 28.4 21.3386C28.7434 22.1462 28.8262 23.0029 28.8284 23.8664C28.8351 27.1883 28.8351 30.5106 28.8284 33.8332C28.8284 34.0894 28.8284 34.0905 29.0879 34.0905H34.8299V33.8019C34.8299 31.3905 34.8299 28.979 34.8299 26.5675C34.8299 25.0811 34.8232 23.5946 34.7841 22.1093C34.7599 21.4581 34.6938 20.8091 34.5861 20.1664C34.4273 19.1598 34.1443 18.1834 33.6164 17.2964C32.9881 16.2119 31.9892 15.3908 30.8035 14.9845C29.7198 14.6009 28.6036 14.4868 27.4617 14.5125C26.3556 14.525 25.2701 14.8129 24.3032 15.3502C23.4939 15.7877 22.803 16.4153 22.29 17.179C22.205 17.3121 22.1189 17.4463 22.0317 17.5805ZM6.60958 34.0894H12.3136C12.5764 34.0894 12.5775 34.0894 12.5775 33.8176V15.2395C12.5775 14.9554 12.5775 14.9543 12.2935 14.9543H6.88136C6.61069 14.9543 6.60958 14.9543 6.60958 15.2183V34.0894ZM9.60251 5.47178C7.709 5.43375 6.12977 7.04437 6.13312 8.92343C6.13312 10.8372 7.62735 12.4165 9.58573 12.4097C11.5754 12.4019 13.0697 10.883 13.0708 8.93014C13.0726 8.47463 12.984 8.02329 12.8102 7.60224C12.6364 7.18119 12.3808 6.79879 12.0583 6.47716C11.7358 6.15554 11.3526 5.90107 10.9311 5.7285C10.5096 5.55593 10.058 5.46867 9.60251 5.47178Z"
-                    fill="white"
-                  />
-                </svg>
-              </Link>
-              <Link
-                href={"https://www.instagram.com/yuvabe.auroville/"}
-                target="_blank"
-              >
-                <svg
-                  width="41"
-                  height="40"
-                  viewBox="0 0 41 40"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="z-10"
-                >
-                  <path
-                    d="M20.7378 40C18.1115 39.9512 15.4852 39.9186 12.8604 39.852C11.1677 39.8047 9.48687 39.6153 7.89037 39.0101C4.39111 37.6785 2.21165 35.1632 1.30613 31.5441C1.03883 30.4245 0.890056 29.2799 0.862249 28.1291C0.810956 26.691 0.775939 25.2533 0.757197 23.8161C0.733523 22.0154 0.711329 20.2132 0.729084 18.4126C0.750785 16.1991 0.797146 13.9866 0.868167 11.7751C0.915515 10.3339 1.09455 8.90314 1.55914 7.53155C2.79757 3.86953 5.31734 1.59094 9.02671 0.614399C10.0827 0.348382 11.1639 0.195126 12.2522 0.157201C16.7014 -0.0529031 21.1535 -0.00703522 25.6057 0.0388325C26.8811 0.0506694 28.1565 0.0980167 29.429 0.173477C31.0728 0.269651 32.6841 0.540418 34.1992 1.22695C37.3064 2.63998 39.255 5.02362 40.0969 8.32018C40.3582 9.38708 40.5109 10.4777 40.5527 11.5753C40.7539 15.9135 40.7139 20.2532 40.671 24.5958C40.6592 25.9275 40.6104 27.271 40.5379 28.607C40.4446 30.2894 40.1739 31.9435 39.4681 33.4897C38.024 36.6443 35.5797 38.5944 32.218 39.4082C31.0478 39.6807 29.8521 39.8295 28.6507 39.852C26.7006 39.9068 24.7505 39.9319 22.7989 39.963C22.1123 39.9734 21.4243 39.963 20.7363 39.963L20.7378 40ZM20.6949 3.61504V3.5958C19.2567 3.5958 17.82 3.5958 16.3818 3.5958C14.4421 3.5958 12.5082 3.66978 10.5877 3.97754C8.84028 4.25867 7.36807 5.02362 6.21546 6.38486C5.3277 7.45165 4.88381 8.70784 4.67519 10.0691C4.4478 11.7041 4.3331 13.3528 4.33192 15.0036C4.30973 16.6651 4.33192 18.3282 4.34228 19.9913C4.35264 22.2299 4.34228 24.4671 4.38667 26.7043C4.38464 28.0561 4.53353 29.404 4.83055 30.7229C5.48305 33.3862 7.12985 35.0995 9.78279 35.8216C10.7408 36.067 11.7226 36.2079 12.7109 36.2418C14.3207 36.3187 15.9335 36.3631 17.5448 36.3898C18.6575 36.4075 19.7642 36.3646 20.8828 36.3572C23.0326 36.3454 25.1825 36.3572 27.3324 36.3261C28.5872 36.3057 29.8383 36.182 31.0728 35.9562C32.9726 35.6115 34.4922 34.6705 35.6019 33.0828C36.3225 32.0471 36.6376 30.8782 36.8092 29.6516C37.0158 28.0517 37.1146 26.4398 37.1052 24.8266C37.1052 22.9387 37.1052 21.0492 37.1052 19.1612C37.0889 16.9995 37.0741 14.8364 37.0238 12.6747C36.9945 11.5993 36.8723 10.5285 36.6583 9.47427C36.0976 6.64823 34.0468 4.60785 31.2163 4.053C29.654 3.76953 28.0695 3.62544 26.4816 3.62244C24.5463 3.59136 22.6213 3.61504 20.6949 3.61504Z"
-                    fill="white"
-                  />
-                  <path
-                    d="M30.9671 19.9732C30.969 21.3183 30.706 22.6507 30.193 23.8942C29.68 25.1378 28.9271 26.2681 27.9773 27.2206C27.0275 28.1732 25.8994 28.9293 24.6574 29.4459C23.4154 29.9625 22.0837 30.2293 20.7386 30.2313C19.3934 30.2332 18.061 29.9702 16.8175 29.4572C15.574 28.9442 14.4437 28.1913 13.4911 27.2415C12.5386 26.2917 11.7824 25.1636 11.2659 23.9216C10.7493 22.6796 10.4824 21.3479 10.4805 20.0028C10.4805 14.0192 15.3321 9.79349 20.6158 9.73875C26.2131 9.68548 30.973 14.1938 30.9671 19.9732ZM20.7149 13.3283C19.398 13.3283 18.1107 13.7188 17.0158 14.4504C15.9208 15.182 15.0674 16.2219 14.5635 17.4385C14.0596 18.6551 13.9277 19.9939 14.1846 21.2854C14.4415 22.577 15.0757 23.7634 16.0068 24.6946C16.938 25.6257 18.1244 26.2599 19.4159 26.5168C20.7075 26.7737 22.0463 26.6418 23.2629 26.1379C24.4795 25.6339 25.5194 24.7805 26.251 23.6856C26.9826 22.5907 27.3731 21.3034 27.3731 19.9865C27.3692 18.2218 26.6665 16.5305 25.4187 15.2827C24.1708 14.0349 22.4796 13.3322 20.7149 13.3283Z"
-                    fill="white"
-                  />
-                  <path
-                    d="M29.0001 9.32327C28.9978 9.01019 29.0572 8.69972 29.1749 8.40962C29.2926 8.11951 29.4664 7.85546 29.6863 7.63257C29.9062 7.40968 30.1678 7.23231 30.4563 7.11062C30.7447 6.98893 31.0544 6.92529 31.3675 6.92335C31.6889 6.91205 32.0094 6.96561 32.3097 7.08083C32.61 7.19605 32.8841 7.37057 33.1155 7.59399C33.3469 7.81741 33.5309 8.08515 33.6566 8.38123C33.7823 8.67732 33.8471 8.99569 33.8471 9.31736C33.8471 9.63902 33.7823 9.95739 33.6566 10.2535C33.5309 10.5496 33.3469 10.8173 33.1155 11.0407C32.8841 11.2641 32.61 11.4387 32.3097 11.5539C32.0094 11.6691 31.6889 11.7227 31.3675 11.7114C31.0548 11.7114 30.7453 11.6495 30.4567 11.5292C30.1681 11.4089 29.9062 11.2327 29.6861 11.0107C29.466 10.7886 29.2921 10.5252 29.1743 10.2356C29.0566 9.94597 28.9974 9.6359 29.0001 9.32327Z"
-                    fill="white"
-                  />
-                </svg>
-              </Link>
-              <Link href={"https://x.com/yuvabeauroville"} target="_blank">
-                <svg
-                  width="39"
-                  height="40"
-                  viewBox="0 0 39 40"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="z-10"
-                >
-                  <path
-                    d="M34.1851 0H4.53732C2.03143 0 0 2.03143 0 4.53732V35.4627C0 37.9686 2.03143 40 4.53732 40H34.1851C36.691 40 38.7224 37.9686 38.7224 35.4627V4.53732C38.7224 2.03143 36.691 0 34.1851 0Z"
-                    fill="white"
-                  />
-                  <path
-                    d="M18.0523 23.5532C18.0173 23.5908 17.986 23.6233 17.9572 23.6558L12.7717 29.5796L10.8947 31.7219C10.8764 31.7469 10.8522 31.7671 10.8243 31.7806C10.7963 31.7941 10.7655 31.8006 10.7345 31.7995C9.46737 31.7995 8.19935 31.7995 6.9305 31.7995H6.85668C6.85354 31.7944 6.85102 31.7889 6.84917 31.7832C6.84846 31.7799 6.84846 31.7765 6.84917 31.7732C6.85513 31.7635 6.86182 31.7543 6.86919 31.7457L16.1666 21.1257C16.1666 21.1257 16.1666 21.1257 16.1728 21.1019L6.30859 8.21319H6.44249C9.11199 8.21319 11.7815 8.21319 14.451 8.21319C14.4874 8.21033 14.5239 8.2173 14.5567 8.23336C14.5895 8.24943 14.6174 8.27401 14.6374 8.30454C16.4877 10.753 18.3397 13.2014 20.1933 15.6498C20.2171 15.6824 20.2434 15.7137 20.2722 15.7524C20.3035 15.7187 20.3297 15.6936 20.3535 15.6661C22.5075 13.206 24.6602 10.745 26.8116 8.28326C26.8277 8.2608 26.8489 8.24258 26.8735 8.23015C26.8982 8.21772 26.9254 8.21147 26.953 8.21194C28.2319 8.21194 29.5107 8.21194 30.7896 8.21194H30.8409L30.8484 8.2257C30.849 8.22943 30.849 8.23323 30.8484 8.23696C30.8488 8.23987 30.8488 8.24282 30.8484 8.24572C30.8419 8.25497 30.8348 8.26375 30.8271 8.272L22.1479 18.1938C22.1479 18.1938 22.1479 18.2 22.1479 18.2126L32.4251 31.7957C32.3863 31.7957 32.3625 31.8045 32.3388 31.8045H24.4516C24.4225 31.8058 24.3935 31.7995 24.3676 31.7861C24.3417 31.7727 24.3197 31.7527 24.304 31.7282C23.569 30.7647 22.8337 29.8028 22.0979 28.8426C20.774 27.1083 19.4505 25.3764 18.1274 23.6471C18.1099 23.6171 18.0811 23.5895 18.0523 23.5532ZM10.9861 10.4706C11.0249 10.5231 11.0461 10.5544 11.0687 10.5832L14.7375 15.3796L20.3685 22.7461L24.3453 27.9442C24.6973 28.4021 25.0481 28.861 25.3976 29.3206C25.4117 29.3467 25.4324 29.3686 25.4577 29.384C25.483 29.3994 25.5119 29.4077 25.5415 29.4082C26.2235 29.4082 26.9055 29.4082 27.5887 29.4082C27.617 29.4057 27.645 29.4011 27.6725 29.3944L27.5574 29.2405L22.4895 22.5422L17.1701 15.5122C15.9188 13.8613 14.6712 12.2108 13.4274 10.5607C13.4084 10.5318 13.3821 10.5084 13.351 10.493C13.32 10.4776 13.2855 10.4707 13.251 10.4731C12.5377 10.4731 11.8257 10.4731 11.1137 10.4731L10.9861 10.4706Z"
-                    fill="#3416D8"
-                  />
-                </svg>
-              </Link>
-            </motion.div>
-          </div>
-          <motion.div
-            className="flex flex-row gap-x-24 justify-center flex-wrap gap-y-6 items-center z-10"
-            initial={{ opacity: 0, x: -100 }} // Start with opacity 0 and slide from the left
-            whileInView={{ opacity: 1, x: 0 }} // Trigger animation when in view
-            transition={{ duration: 1 }} // Duration of 1 second for the animation
-            viewport={{ once: true }} // Trigger the animation only once when the element comes into view
+      <section
+        style={{
+          backgroundColor: "#0A1030",
+          backgroundImage:
+            "linear-gradient(rgba(143,188,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(143,188,255,0.07) 1px, transparent 1px)",
+          backgroundSize: "40px 40px",
+          padding: "104px 0",
+        }}
+      >
+        <div
+          style={{
+            width: "100%",
+            maxWidth: "1200px",
+            margin: "0 auto",
+            padding: "0 24px",
+            boxSizing: "border-box",
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "48px",
+          }}
+        >
+          <div
+            style={{
+              flex: "1 1 400px",
+              minWidth: "0",
+              display: "flex",
+              flexDirection: "column",
+              gap: "24px",
+            }}
           >
-            <Link href={"https://www.yuvabe.com/"} target="_blank">
-              <Image
-                src="/images/3d-design/3d-15.png"
-                alt="Bridge Image"
-                width={156}
-                height={58}
-                className="h-[58px] align-center z-10"
-              />
-            </Link>
-            <Link href={"https://yuvabeeducation.com/"} target="_blank">
-              <Image
-                src="/images/3d-design/3d-12.png"
-                alt="Bridge Image"
-                width={272.66}
-                height={58}
-                className="z-10"
-              />
-            </Link>
-          </motion.div>
+            <div data-reveal=""
+              style={{ display: "flex", flexDirection: "column", gap: "14px" }}
+            >
+              <div
+                className="tag"
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "12px",
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "700",
+                  fontSize: "13px",
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                  color: "#8FBCFF",
+                }}
+              >
+                <span style={{ color: "#F7C028" }}>{"05"}</span>
+                <span
+                  style={{
+                    width: "36px",
+                    height: "1.5px",
+                    background: "#8FBCFF",
+                  }}
+                />
+                {"Who should apply"}
+              </div>
+              <h2
+                style={{
+                  margin: "0",
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "800",
+                  fontSize: "clamp(30px, 4vw, 48px)",
+                  lineHeight: "1.1",
+                  letterSpacing: "-0.02em",
+                  color: "#FFFFFF",
+                }}
+              >
+                {"Is this "}
+                <span style={{ color: "#A785FF" }}>{"for you?"}</span>
+              </h2>
+            </div>
+            <ul
+              style={{
+                margin: "0",
+                padding: "0",
+                listStyle: "none",
+                display: "flex",
+                flexDirection: "column",
+                gap: "14px",
+              }}
+            >
+              <li data-reveal="" data-i="0"
+                style={{
+                  display: "flex",
+                  alignItems: "flex-start",
+                  gap: "12px",
+                  fontFamily: "var(--font-secondary), sans-serif",
+                  fontSize: "17px",
+                  lineHeight: "1.55",
+                  color: "#E6EBF4",
+                }}
+              >
+                <span
+                  style={{
+                    flexShrink: "0",
+                    width: "28px",
+                    height: "28px",
+                    borderRadius: "4px",
+                    border: "1.5px solid #F7C028",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#F7C028"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ flexShrink: "0" }}
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </span>
+                {
+                  "Young adults from across Tamil Nadu who want a career in 3D Product Design"
+                }
+              </li>
+              <li data-reveal="" data-i="1"
+                style={{
+                  display: "flex",
+                  alignItems: "flex-start",
+                  gap: "12px",
+                  fontFamily: "var(--font-secondary), sans-serif",
+                  fontSize: "17px",
+                  lineHeight: "1.55",
+                  color: "#E6EBF4",
+                }}
+              >
+                <span
+                  style={{
+                    flexShrink: "0",
+                    width: "28px",
+                    height: "28px",
+                    borderRadius: "4px",
+                    border: "1.5px solid #F7C028",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#F7C028"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ flexShrink: "0" }}
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </span>
+                {
+                  "Able to attend online classes on weekdays and practical sessions on weekends"
+                }
+              </li>
+              <li data-reveal="" data-i="2"
+                style={{
+                  display: "flex",
+                  alignItems: "flex-start",
+                  gap: "12px",
+                  fontFamily: "var(--font-secondary), sans-serif",
+                  fontSize: "17px",
+                  lineHeight: "1.55",
+                  color: "#E6EBF4",
+                }}
+              >
+                <span
+                  style={{
+                    flexShrink: "0",
+                    width: "28px",
+                    height: "28px",
+                    borderRadius: "4px",
+                    border: "1.5px solid #F7C028",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#F7C028"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ flexShrink: "0" }}
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </span>
+                {
+                  "Willing to relocate to Bengaluru for the paid internship, if selected"
+                }
+              </li>
+            </ul>
+          </div>
+          <div
+            style={{
+              flex: "1 1 460px",
+              minWidth: "0",
+              display: "flex",
+              flexDirection: "column",
+              gap: "24px",
+            }}
+          >
+            <div data-reveal=""
+              style={{ display: "flex", flexDirection: "column", gap: "14px" }}
+            >
+              <div
+                className="tag"
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "12px",
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "700",
+                  fontSize: "13px",
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                  color: "#8FBCFF",
+                }}
+              >
+                <span style={{ color: "#F7C028" }}>{"06"}</span>
+                <span
+                  style={{
+                    width: "36px",
+                    height: "1.5px",
+                    background: "#8FBCFF",
+                  }}
+                />
+                {"FAQ"}
+              </div>
+              <h2
+                style={{
+                  margin: "0",
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "800",
+                  fontSize: "clamp(30px, 4vw, 48px)",
+                  lineHeight: "1.1",
+                  letterSpacing: "-0.02em",
+                  color: "#FFFFFF",
+                }}
+              >
+                {"Questions, "}
+                <span style={{ color: "#A785FF" }}>{"answered."}</span>
+              </h2>
+            </div>
+            <div
+              style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+            >
+              <details data-reveal="" data-i="0" data-faq=""
+                open
+                style={{
+                  position: "relative",
+                  border: "1px solid rgba(143,188,255,0.28)",
+                  background: "rgba(18,42,107,0.35)",
+                  borderRadius: "6px",
+                  padding: "18px 22px",
+                }}
+              >
+                <summary
+                  style={{
+                    cursor: "pointer",
+                    fontFamily: "var(--font-primary), system-ui, sans-serif",
+                    fontWeight: "600",
+                    fontSize: "17px",
+                    color: "#FFFFFF",
+                    minHeight: "28px",
+                  }}
+                >
+                  {"Is the training really free?"}
+                </summary>
+                <p
+                  style={{
+                    margin: "10px 0 0",
+                    fontFamily: "var(--font-secondary), sans-serif",
+                    fontSize: "16px",
+                    lineHeight: "1.6",
+                    color: "#C0CCE4",
+                  }}
+                >
+                  {
+                    "Yes. The 2-month training is 100% free for all selected participants."
+                  }
+                </p>
+              </details>
+              <details data-reveal="" data-i="1" data-faq=""
+                style={{
+                  position: "relative",
+                  border: "1px solid rgba(143,188,255,0.28)",
+                  background: "rgba(18,42,107,0.35)",
+                  borderRadius: "6px",
+                  padding: "18px 22px",
+                }}
+              >
+                <summary
+                  style={{
+                    cursor: "pointer",
+                    fontFamily: "var(--font-primary), system-ui, sans-serif",
+                    fontWeight: "600",
+                    fontSize: "17px",
+                    color: "#FFFFFF",
+                    minHeight: "28px",
+                  }}
+                >
+                  {"Is the internship guaranteed?"}
+                </summary>
+                <p
+                  style={{
+                    margin: "10px 0 0",
+                    fontFamily: "var(--font-secondary), sans-serif",
+                    fontSize: "16px",
+                    lineHeight: "1.6",
+                    color: "#C0CCE4",
+                  }}
+                >
+                  {
+                    "No. The paid internship is for students selected for the internship pathway, subject to programme selection, eligibility and current 3DPD internship terms."
+                  }
+                </p>
+              </details>
+              <details data-reveal="" data-i="2" data-faq=""
+                style={{
+                  position: "relative",
+                  border: "1px solid rgba(143,188,255,0.28)",
+                  background: "rgba(18,42,107,0.35)",
+                  borderRadius: "6px",
+                  padding: "18px 22px",
+                }}
+              >
+                <summary
+                  style={{
+                    cursor: "pointer",
+                    fontFamily: "var(--font-primary), system-ui, sans-serif",
+                    fontWeight: "600",
+                    fontSize: "17px",
+                    color: "#FFFFFF",
+                    minHeight: "28px",
+                  }}
+                >
+                  {"Where are the weekend practicals held?"}
+                </summary>
+                <p
+                  style={{
+                    margin: "10px 0 0",
+                    fontFamily: "var(--font-secondary), sans-serif",
+                    fontSize: "16px",
+                    lineHeight: "1.6",
+                    color: "#C0CCE4",
+                  }}
+                >
+                  {
+                    "Weekend practical sessions are held at the Saracon Campus, Auroville."
+                  }
+                </p>
+              </details>
+              <details data-reveal="" data-i="3" data-faq=""
+                style={{
+                  position: "relative",
+                  border: "1px solid rgba(143,188,255,0.28)",
+                  background: "rgba(18,42,107,0.35)",
+                  borderRadius: "6px",
+                  padding: "18px 22px",
+                }}
+              >
+                <summary
+                  style={{
+                    cursor: "pointer",
+                    fontFamily: "var(--font-primary), system-ui, sans-serif",
+                    fontWeight: "600",
+                    fontSize: "17px",
+                    color: "#FFFFFF",
+                    minHeight: "28px",
+                  }}
+                >
+                  {"When does the programme start?"}
+                </summary>
+                <p
+                  style={{
+                    margin: "10px 0 0",
+                    fontFamily: "var(--font-secondary), sans-serif",
+                    fontSize: "16px",
+                    lineHeight: "1.6",
+                    color: "#C0CCE4",
+                  }}
+                >
+                  {
+                    "The next batch starts in January 2027. Opportunities are limited."
+                  }
+                </p>
+              </details>
+            </div>
+          </div>
         </div>
-        {/* Image */}
-        {/* Top Image: Animate from left */}
-        <motion.div
-          initial={{ opacity: 0, x: -100 }} // Start with opacity 0 and slide from the left
-          whileInView={{ opacity: 1, x: 0 }} // Animate to full opacity and original position when in view
-          transition={{ duration: 1, delay: 0.3 }} // 1-second duration with a 0.3-second delay
-          viewport={{ once: true }} // Trigger only once when the element comes into view
-          className="absolute top-[25%] md:top-[25%] left-[-16%] xl:left-0 md:left-0 max-w-[50%] md:max-w-[60%] xl:max-w-full object-cover z-1"
-        >
-          <Image
-            src="/images/3d-design/3d-16.png"
-            alt="Bridge Image"
-            width={368}
-            height={373}
-            unoptimized
-          />
-        </motion.div>
-
-        {/* Bottom Image: Animate from right */}
-        <motion.div
-          initial={{ opacity: 0, x: 100 }} // Start with opacity 0 and slide from the left
-          whileInView={{ opacity: 1, x: 0 }} // Animate to full opacity and original position when in view
-          transition={{ duration: 1, delay: 0.3 }} // 1-second duration with a 0.3-second delay
-          viewport={{ once: true }} // Trigger only once when the element comes into view
-          className="absolute xl:top-0 top-0 md:right-0 right-[-12%] max-w-[50%] md:max-w-[25%] xl:max-w-[15%] object-cover z-1"
-        >
-          <Image
-            src="/images/3d-design/3d-17.png"
-            alt="Bridge Image"
-            width={447.26}
-            height={484.25}
-            unoptimized
-          />
-        </motion.div>
-        {/* Blur Effects */}
-        <div className="absolute w-122 h-122 left-0 top-0 bg-[rgba(152,0,203,0.5)] filter blur-[105.805px] scale-50 md:scale-75 lg:scale-100"></div>
-        <div className="absolute w-[511.51px] h-[511.51px] right-0 bottom-0 bg-[rgba(152,0,203,0.5)] filter blur-[164.805px] scale-50 md:scale-75 lg:scale-100"></div>
       </section>
-    </>
+      <section
+        id="apply"
+        style={{
+          position: "relative",
+          overflow: "hidden",
+          background: "#07090F",
+          padding: "96px 0",
+        }}
+      >
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            left: "50%",
+            top: "50%",
+            transform: "translate(-50%, -50%)",
+            width: "1100px",
+            height: "700px",
+            borderRadius: "50%",
+            background:
+              "radial-gradient(ellipse, rgba(107,44,224,0.4) 0%, rgba(61,139,255,0.12) 45%, rgba(7,9,15,0) 70%)",
+          }}
+        />
+        <div
+          style={{
+            width: "100%",
+            maxWidth: "1200px",
+            margin: "0 auto",
+            padding: "0 24px",
+            boxSizing: "border-box",
+            position: "relative",
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            gap: "48px",
+          }}
+        >
+          <div data-reveal="" data-float="slow" style={{ flex: "1 1 360px", minWidth: "0", maxWidth: "460px" }}>
+            <svg
+              role="img"
+              aria-label="Exploded isometric view of a device with labelled layers"
+              viewBox="230 95 760 500"
+              style={{ display: "block", width: "100%", height: "auto" }}
+            >
+              <defs>
+                <linearGradient id="disp" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#6B2CE0" />
+                  <stop offset="1" stopColor="#3D8BFF" />
+                </linearGradient>
+              </defs>
+              <line
+                x1="418.0"
+                y1="115.0"
+                x2="418.0"
+                y2="355.0"
+                stroke="#8FBCFF"
+                strokeOpacity="0.28"
+                strokeDasharray="4 5"
+              />
+              <line
+                x1="660.5"
+                y1="255.0"
+                x2="660.5"
+                y2="495.0"
+                stroke="#8FBCFF"
+                strokeOpacity="0.28"
+                strokeDasharray="4 5"
+              />
+              <line
+                x1="522.0"
+                y1="335.0"
+                x2="522.0"
+                y2="575.0"
+                stroke="#8FBCFF"
+                strokeOpacity="0.28"
+                strokeDasharray="4 5"
+              />
+              <line
+                x1="279.5"
+                y1="195.0"
+                x2="279.5"
+                y2="435.0"
+                stroke="#8FBCFF"
+                strokeOpacity="0.28"
+                strokeDasharray="4 5"
+              />
+              <path
+                d="M279.5 425.0 L522.0 565.0 L522.0 575.0 L279.5 435.0 Z"
+                fill="#0B1230"
+                stroke="#8FBCFF"
+                strokeWidth="1.2"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M660.5 485.0 L522.0 565.0 L522.0 575.0 L660.5 495.0 Z"
+                fill="#0B1230"
+                stroke="#8FBCFF"
+                strokeWidth="1.2"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M418.0 345.0 L660.5 485.0 L522.0 565.0 L279.5 425.0 Z"
+                fill="rgba(61,139,255,0.10)"
+                stroke="#8FBCFF"
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+              />
+              <ellipse
+                cx="423.2"
+                cy="388.0"
+                rx="26"
+                ry="15.1"
+                fill="#0B1230"
+                stroke="#C8ADFF"
+                strokeOpacity="0.5"
+                strokeWidth="1.5"
+              />
+              <ellipse
+                cx="423.2"
+                cy="388.0"
+                rx="16"
+                ry="9.3"
+                fill="#0B1230"
+                stroke="#C8ADFF"
+                strokeOpacity="1"
+                strokeWidth="1.5"
+              />
+              <path
+                d="M418.0 297.0 L646.7 429.0 L522.0 501.0 L293.3 369.0 Z"
+                fill="rgba(61,139,255,0.14)"
+                stroke="#8FBCFF"
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M418.0 309.0 L539.3 379.0 L435.4 439.0 L314.1 369.0 Z"
+                fill="rgba(247,192,40,0.16)"
+                stroke="#F7C028"
+                strokeWidth="1.8"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M556.6 399.0 L591.2 419.0 L565.3 434.0 L530.6 414.0 Z"
+                fill="rgba(143,188,255,0.35)"
+                stroke="#CFE0FF"
+                strokeWidth="1.1"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M504.6 429.0 L527.2 442.0 L509.8 452.0 L487.3 439.0 Z"
+                fill="rgba(143,188,255,0.35)"
+                stroke="#CFE0FF"
+                strokeWidth="1.1"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M587.8 427.0 L606.8 438.0 L587.8 449.0 L568.7 438.0 Z"
+                fill="rgba(143,188,255,0.35)"
+                stroke="#CFE0FF"
+                strokeWidth="1.1"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M544.5 452.0 L563.5 463.0 L534.1 480.0 L515.0 469.0 Z"
+                fill="rgba(143,188,255,0.35)"
+                stroke="#CFE0FF"
+                strokeWidth="1.1"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M279.5 311.0 L522.0 451.0 L522.0 459.0 L279.5 319.0 Z"
+                fill="#0B1230"
+                stroke="#CFE0FF"
+                strokeWidth="1.2"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M660.5 371.0 L522.0 451.0 L522.0 459.0 L660.5 379.0 Z"
+                fill="#0B1230"
+                stroke="#CFE0FF"
+                strokeWidth="1.2"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M418.0 231.0 L660.5 371.0 L522.0 451.0 L279.5 311.0 Z"
+                fill="rgba(255,255,255,0.03)"
+                stroke="#CFE0FF"
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M418.0 245.0 L636.3 371.0 L522.0 437.0 L303.7 311.0 Z"
+                fill="#0E1124"
+                stroke="#CFE0FF"
+                strokeWidth="1.2"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M418.0 173.0 L660.5 313.0 L522.0 393.0 L279.5 253.0 Z"
+                fill="url(#disp)"
+                stroke="#C8ADFF"
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+              <line
+                x1="457.9"
+                y1="196.0"
+                x2="319.3"
+                y2="276.0"
+                stroke="#FFFFFF"
+                strokeOpacity="0.12"
+              />
+              <line
+                x1="497.7"
+                y1="219.0"
+                x2="359.1"
+                y2="299.0"
+                stroke="#FFFFFF"
+                strokeOpacity="0.12"
+              />
+              <line
+                x1="537.5"
+                y1="242.0"
+                x2="399.0"
+                y2="322.0"
+                stroke="#FFFFFF"
+                strokeOpacity="0.12"
+              />
+              <line
+                x1="577.4"
+                y1="265.0"
+                x2="438.8"
+                y2="345.0"
+                stroke="#FFFFFF"
+                strokeOpacity="0.12"
+              />
+              <line
+                x1="617.2"
+                y1="288.0"
+                x2="478.7"
+                y2="368.0"
+                stroke="#FFFFFF"
+                strokeOpacity="0.12"
+              />
+              <path
+                d="M418.0 115.0 L660.5 255.0 L522.0 335.0 L279.5 195.0 Z"
+                fill="rgba(207,224,255,0.08)"
+                stroke="#E6F0FF"
+                strokeWidth="1.8"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M426.7 130.0 L487.3 165.0 M426.7 130.0 L383.4 155.0"
+                stroke="#FFFFFF"
+                strokeOpacity="0.5"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <circle cx="660.5" cy="255.0" r="4" fill="#E6F0FF" />
+              <line
+                x1="660.5"
+                y1="255.0"
+                x2="800"
+                y2="255.0"
+                stroke="#E6F0FF"
+                strokeOpacity="0.6"
+                strokeWidth="1.2"
+              />
+              <text
+                x="812"
+                y="260.0"
+                fontSize="15"
+                fontWeight="700"
+                letterSpacing="2"
+                fill="#E6F0FF"
+                style={{ fontFamily: "var(--font-primary), sans-serif" }}
+              >
+                {"COVER GLASS"}
+              </text>
+              <circle cx="660.5" cy="313.0" r="4" fill="#C8ADFF" />
+              <line
+                x1="660.5"
+                y1="313.0"
+                x2="800"
+                y2="313.0"
+                stroke="#C8ADFF"
+                strokeOpacity="0.6"
+                strokeWidth="1.2"
+              />
+              <text
+                x="812"
+                y="318.0"
+                fontSize="15"
+                fontWeight="700"
+                letterSpacing="2"
+                fill="#C8ADFF"
+                style={{ fontFamily: "var(--font-primary), sans-serif" }}
+              >
+                {"DISPLAY"}
+              </text>
+              <circle cx="660.5" cy="371.0" r="4" fill="#CFE0FF" />
+              <line
+                x1="660.5"
+                y1="371.0"
+                x2="800"
+                y2="371.0"
+                stroke="#CFE0FF"
+                strokeOpacity="0.6"
+                strokeWidth="1.2"
+              />
+              <text
+                x="812"
+                y="376.0"
+                fontSize="15"
+                fontWeight="700"
+                letterSpacing="2"
+                fill="#CFE0FF"
+                style={{ fontFamily: "var(--font-primary), sans-serif" }}
+              >
+                {"FRAME"}
+              </text>
+              <circle cx="660.5" cy="429.0" r="4" fill="#F7C028" />
+              <line
+                x1="660.5"
+                y1="429.0"
+                x2="800"
+                y2="429.0"
+                stroke="#F7C028"
+                strokeOpacity="0.6"
+                strokeWidth="1.2"
+              />
+              <text
+                x="812"
+                y="434.0"
+                fontSize="15"
+                fontWeight="700"
+                letterSpacing="2"
+                fill="#F7C028"
+                style={{ fontFamily: "var(--font-primary), sans-serif" }}
+              >
+                {"PCB + BATTERY"}
+              </text>
+              <circle cx="660.5" cy="485.0" r="4" fill="#8FBCFF" />
+              <line
+                x1="660.5"
+                y1="485.0"
+                x2="800"
+                y2="485.0"
+                stroke="#8FBCFF"
+                strokeOpacity="0.6"
+                strokeWidth="1.2"
+              />
+              <text
+                x="812"
+                y="490.0"
+                fontSize="15"
+                fontWeight="700"
+                letterSpacing="2"
+                fill="#8FBCFF"
+                style={{ fontFamily: "var(--font-primary), sans-serif" }}
+              >
+                {"BACK COVER"}
+              </text>
+            </svg>
+          </div>
+          <div data-reveal="" data-i="1"
+            style={{
+              flex: "1 1 480px",
+              minWidth: "0",
+              display: "flex",
+              flexDirection: "column",
+              gap: "20px",
+            }}
+          >
+            <div
+              className="tag"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "12px",
+                fontFamily: "var(--font-primary), system-ui, sans-serif",
+                fontWeight: "700",
+                fontSize: "13px",
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                color: "#F7C028",
+              }}
+            >
+              <span style={{ color: "#F7C028" }}>{"APPLY"}</span>
+              <span
+                style={{
+                  width: "36px",
+                  height: "1.5px",
+                  background: "#F7C028",
+                }}
+              />
+              {"January 2027 · Limited opportunities"}
+            </div>
+            <h2
+              style={{
+                margin: "0",
+                fontFamily: "var(--font-primary), system-ui, sans-serif",
+                fontWeight: "900",
+                fontSize: "clamp(32px, 4.4vw, 54px)",
+                lineHeight: "1.02",
+                letterSpacing: "-0.025em",
+                color: "#FFFFFF",
+              }}
+            >
+              {"READY TO TAKE YOUR FIRST STEP INTO "}
+              <span style={{ color: "#A785FF" }}>{"3D PRODUCT DESIGN?"}</span>
+            </h2>
+            <p
+              style={{
+                margin: "0",
+                fontFamily: "var(--font-secondary), sans-serif",
+                fontSize: "18px",
+                lineHeight: "1.55",
+                color: "#C0CCE4",
+              }}
+            >
+              {
+                "2 months of free training + a paid internship pathway* with 3DPD, Bengaluru."
+              }
+            </p>
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                gap: "20px",
+              }}
+            >
+              <a data-btn=""
+                href="https://docs.google.com/forms/d/e/1FAIpQLScvuS73HQm3prhdjtvcguCEV1R7rN_PJFMXetKD0bM7gwounw/viewform"
+                target="_blank"
+                rel="noopener"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "10px",
+                  minHeight: "54px",
+                  padding: "0 28px",
+                  borderRadius: "9999px",
+                  background: "#6B2CE0",
+                  color: "#FFFFFF",
+                  border: "2px solid transparent",
+                  fontFamily: "var(--font-primary), system-ui, sans-serif",
+                  fontWeight: "700",
+                  fontSize: "16px",
+                  letterSpacing: "0.06em",
+                  textTransform: "uppercase",
+                  textDecoration: "none",
+                  boxSizing: "border-box",
+                }}
+              >
+                {"Apply Now"}
+                <svg
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#F7C028"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  style={{ flexShrink: "0" }}
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+              <div
+                style={{ display: "flex", alignItems: "center", gap: "12px" }}
+              >
+                <div data-qr=""
+                  style={{
+                    width: "112px",
+                    height: "112px",
+                    boxSizing: "border-box",
+                    padding: "9px",
+                    borderRadius: "14px",
+                    background: "#FFFFFF",
+                  }}
+                >
+                  <img
+                    src="/3d/apply-qr.png"
+                    alt="QR code to apply for the 3D Product Design programme"
+                    style={{ width: "100%", height: "100%", display: "block" }}
+                  />
+                </div>
+                <div
+                  style={{
+                    fontFamily: "var(--font-primary), system-ui, sans-serif",
+                    fontWeight: "700",
+                    fontSize: "12px",
+                    letterSpacing: "0.16em",
+                    color: "#C0CCE4",
+                  }}
+                >
+                  {"SCAN"}
+                  <br />
+                  {"TO APPLY"}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          style={{
+            width: "100%",
+            maxWidth: "1200px",
+            margin: "0 auto",
+            padding: "0 24px",
+            boxSizing: "border-box",
+            position: "relative",
+            paddingTop: "48px",
+            fontFamily: "var(--font-secondary), sans-serif",
+            fontSize: "14px",
+            color: "#C0CCE4",
+          }}
+        >
+          {
+            "*Internship is subject to programme selection, eligibility and current 3DPD internship terms."
+          }
+        </div>
+      </section>
+    </div>
   );
 }

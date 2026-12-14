@@ -1,0 +1,252 @@
+/* 3D Product Design page (from public/3d/index.html). Scoped to .p3d so it can't affect other pages. */
+.p3d {
+  color-scheme: dark;
+  overflow-x: clip;
+}
+.p3d * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.p3d a:focus-visible,
+.p3d summary:focus-visible {
+  outline: 3px solid #f7c028;
+  outline-offset: 3px;
+}
+.p3d details summary {
+  list-style-position: outside;
+}
+
+@media (max-width: 700px) {
+  .p3d .tag {
+    display: block !important;
+    line-height: 1.7;
+  }
+  .p3d .tag > span:first-child {
+    margin-right: 10px;
+  }
+  .p3d .tag > span:nth-child(2) {
+    display: none;
+  }
+  .p3d .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  .p3d .stats > div {
+    padding: 18px 16px !important;
+  }
+  .p3d .stats div[style*="font-size: 48px"],
+  .p3d .stats div[style*="font-size:48px"] {
+    font-size: 34px !important;
+  }
+  .p3d .path-arrow {
+    flex: 1 1 100% !important;
+    height: 28px;
+  }
+  .p3d .path-arrow svg {
+    transform: rotate(90deg);
+  }
+  .p3d .step-line {
+    display: none;
+  }
+  .p3d .step {
+    flex-direction: row !important;
+    align-items: flex-start;
+    gap: 12px !important;
+  }
+  .p3d .step > div:first-child {
+    width: 44px !important;
+    height: 44px !important;
+    flex: none;
+  }
+  .p3d .step > div:first-child svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* ─── Motion & micro-interactions (hooks are data-* attributes; JS in Motion3D.tsx) ─── */
+
+.p3d {
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes p3d-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes p3d-show { to { opacity: 1; } }
+@keyframes p3d-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes p3d-orb {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.65; transform: scale(1.08); }
+}
+@keyframes p3d-grid {
+  to { background-position: 40px 40px, 40px 40px; }
+}
+@keyframes p3d-scan {
+  0% { transform: translateY(-100%); }
+  55%, 100% { transform: translateY(100%); }
+}
+@keyframes p3d-pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  70% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes p3d-nudge-x {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 6px 0; }
+}
+@keyframes p3d-nudge-y {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 6px; }
+}
+@keyframes p3d-ring {
+  0% { box-shadow: 0 0 0 0 rgba(247, 192, 40, 0.55); }
+  100% { box-shadow: 0 0 0 14px rgba(247, 192, 40, 0); }
+}
+
+/* Stagger index → delay */
+.p3d [data-i="1"] { --i: 1; }
+.p3d [data-i="2"] { --i: 2; }
+.p3d [data-i="3"] { --i: 3; }
+.p3d [data-i="4"] { --i: 4; }
+
+/* Hero: plays on page load, one element after another */
+.p3d [data-hero="1"] { --h: 0; }
+.p3d [data-hero="2"] { --h: 1; }
+.p3d [data-hero="3"] { --h: 2; }
+.p3d [data-hero="4"] { --h: 3; }
+.p3d [data-hero="5"] { --h: 4; }
+.p3d [data-hero="6"] { --h: 2; }
+.p3d [data-hero] {
+  animation: p3d-up 0.9s var(--ease-out) backwards;
+  animation-delay: calc(var(--h) * 110ms + 80ms);
+}
+
+/* Hero ambience: drifting blueprint grid, breathing glows, floating CAD screen, scan line */
+.p3d [data-grid] { animation: p3d-grid 24s linear infinite; }
+.p3d [data-orb] { animation: p3d-orb 9s ease-in-out infinite; }
+.p3d [data-orb="2"] { animation-delay: -4.5s; }
+.p3d [data-float] { animation: p3d-float 6s ease-in-out infinite; }
+.p3d [data-float="slow"] { animation-duration: 9s; }
+.p3d [data-scan] { position: relative; }
+.p3d [data-scan]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(143, 188, 255, 0) 42%, rgba(143, 188, 255, 0.16) 50%, rgba(143, 188, 255, 0) 58%, transparent 100%);
+  animation: p3d-scan 6s ease-in-out infinite 1.2s;
+  transform: translateY(-100%);
+}
+.p3d [data-tilt] {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.5s var(--ease-out);
+  will-change: transform;
+}
+
+/* Scroll reveal: hidden only when JS can show it again; a fallback shows it after 4s if JS never starts */
+@media (scripting: enabled) {
+  .p3d [data-reveal]:not(.in) { opacity: 0; }
+  .p3d:not(.motion-on) [data-reveal]:not(.in) { animation: p3d-show 0.6s 4s forwards; }
+  .p3d [data-draw]:not(.in) { transform: scaleX(0); }
+}
+.p3d [data-reveal].in {
+  animation: p3d-up 0.8s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+.p3d [data-draw] {
+  transform-origin: left center;
+  transition: transform 1.6s var(--ease-out) 0.2s;
+}
+
+/* Cards: lift, glow, brackets spread, icon nudge, pointer spotlight */
+.p3d [data-card] {
+  position: relative;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+}
+.p3d [data-card]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(167, 133, 255, 0.16), transparent 70%);
+}
+.p3d [data-card]:hover::before { opacity: 1; }
+.p3d [data-card]:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 44px -22px rgba(107, 44, 224, 0.75), 0 0 0 1px rgba(167, 133, 255, 0.35);
+}
+.p3d [data-card] > span[aria-hidden] { transition: transform 0.35s var(--ease-spring); }
+.p3d [data-card]:hover > span[aria-hidden]:nth-of-type(1) { transform: translate(-4px, -4px); }
+.p3d [data-card]:hover > span[aria-hidden]:nth-of-type(2) { transform: translate(4px, -4px); }
+.p3d [data-card]:hover > span[aria-hidden]:nth-of-type(3) { transform: translate(-4px, 4px); }
+.p3d [data-card]:hover > span[aria-hidden]:nth-of-type(4) { transform: translate(4px, 4px); }
+.p3d [data-card] svg { transition: transform 0.4s var(--ease-spring); }
+.p3d [data-card]:hover svg[aria-hidden] { transform: scale(1.15) rotate(-6deg); }
+
+/* Timeline: icons pop in, steps lift on hover */
+.p3d [data-step].in > div:first-child { animation: p3d-pop 0.6s var(--ease-spring) backwards; animation-delay: calc(var(--i, 0) * 90ms + 250ms); }
+.p3d [data-step] > div:first-child { transition: transform 0.35s var(--ease-spring), box-shadow 0.35s; }
+.p3d [data-step]:hover > div:first-child { transform: scale(1.12) rotate(-8deg); box-shadow: 0 0 0 6px rgba(138, 93, 255, 0.18); }
+.p3d [data-step]:last-child.in > div:first-child { animation: p3d-pop 0.6s var(--ease-spring) backwards, p3d-ring 1.8s ease-out 1.2s 3; }
+.p3d [data-step] > div:last-child { transition: transform 0.35s var(--ease-out), box-shadow 0.35s; }
+.p3d [data-step]:hover > div:last-child { transform: translateY(-4px); box-shadow: 0 18px 36px -20px rgba(107, 44, 224, 0.8); }
+
+/* Arrow between the two pathway cards */
+.p3d [data-nudge] svg { animation: p3d-nudge-x 1.8s ease-in-out infinite; }
+
+/* Buttons: lift, glow, arrow slides, light sweep, press */
+.p3d [data-btn] {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), filter 0.25s;
+}
+.p3d [data-btn]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease-out);
+}
+.p3d [data-btn]:hover::after { transform: translateX(120%); }
+.p3d [data-btn]:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -10px rgba(247, 192, 40, 0.6); filter: brightness(1.05); }
+.p3d [data-btn]:active { transform: translateY(0) scale(0.97); }
+.p3d [data-btn] svg { transition: transform 0.3s var(--ease-spring); }
+.p3d [data-btn]:hover svg { transform: translateX(4px); }
+
+/* FAQ: hover highlight, answer fades in on open */
+.p3d [data-faq] { transition: box-shadow 0.3s, transform 0.3s var(--ease-out); }
+.p3d [data-faq]:hover { box-shadow: 0 0 0 1px rgba(167, 133, 255, 0.45); transform: translateX(3px); }
+.p3d [data-faq] summary { cursor: pointer; }
+.p3d [data-faq][open] > p { animation: p3d-up 0.45s var(--ease-out); }
+
+/* QR code */
+.p3d [data-qr] { transition: transform 0.35s var(--ease-spring), box-shadow 0.35s; }
+.p3d [data-qr]:hover { transform: scale(1.06) rotate(-2deg); box-shadow: 0 16px 36px -12px rgba(138, 93, 255, 0.7); }
+
+@media (max-width: 700px) {
+  .p3d [data-nudge] svg { animation-name: p3d-nudge-y; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p3d *,
+  .p3d *::before,
+  .p3d *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .p3d [data-reveal] { opacity: 1 !important; }
+  .p3d [data-draw] { transform: none !important; }
+  .p3d [data-tilt] { transform: none !important; }
+}
