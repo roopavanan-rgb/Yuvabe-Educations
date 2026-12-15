@@ -1,0 +1,52 @@
+/* Island Explorers – STEAM Holiday Camp.
+   Everything is scoped to .ie and the keyframes are prefixed, so the
+   page's generic names (.btn, .card, spin, pulse…) can't clash with
+   Tailwind or other site styles. */
+
+.ie *{box-sizing:border-box}
+.ie a{color:#6B2CE0}
+.ie a:hover{color:#4714A8}
+.ie img{max-width:100%}
+
+.ie .btn{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background .2s}
+.ie .btn:hover{transform:translateY(-2px)}
+.ie .btn:active{transform:scale(.98)}
+.ie .btn-primary:hover{background:#5A1FCB !important;box-shadow:0 10px 28px rgba(107,44,224,.35)}
+.ie .btn-yellow:hover{background:#FFD233 !important;box-shadow:0 10px 24px rgba(247,192,40,.5)}
+.ie .card{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.ie .card:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 18px 40px rgba(18,18,18,.14)}
+
+@keyframes ie-rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes ie-floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes ie-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@keyframes ie-spin{to{transform:rotate(360deg)}}
+@keyframes ie-wobble{0%,100%{transform:rotate(-25deg)}50%{transform:rotate(30deg)}}
+@keyframes ie-waves{from{transform:translateX(0)}to{transform:translateX(-80px)}}
+@keyframes ie-trail{to{stroke-dashoffset:-260}}
+@keyframes ie-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes ie-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes ie-blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes ie-boat{0%,100%{transform:translate(0,0) rotate(-3deg)}50%{transform:translate(0,-6px) rotate(3deg)}}
+
+.ie .a-rise{animation:ie-rise .8s cubic-bezier(.2,.8,.2,1) both}
+.ie .d1{animation-delay:.1s}.ie .d2{animation-delay:.25s}.ie .d3{animation-delay:.4s}.ie .d4{animation-delay:.55s}.ie .d5{animation-delay:.7s}
+.ie .a-float{animation:ie-floaty 6s ease-in-out infinite}
+.ie .a-float2{animation:ie-floaty 4.5s ease-in-out infinite .8s}
+.ie .a-pulse{animation:ie-pulse 7s ease-in-out infinite}
+.ie .a-blink{animation:ie-blink 1.6s ease-in-out infinite}
+.ie .svg-sway{transform-box:fill-box;transform-origin:50% 100%;animation:ie-sway 4s ease-in-out infinite}
+.ie .svg-spin{transform-box:fill-box;transform-origin:50% 50%;animation:ie-spin 9s linear infinite}
+.ie .svg-spin-fast{transform-box:fill-box;transform-origin:50% 50%;animation:ie-spin 5s linear infinite}
+.ie .svg-needle{transform-box:view-box;transform-origin:72px 72px;animation:ie-wobble 3s ease-in-out infinite}
+.ie .svg-waves{animation:ie-waves 3s linear infinite}
+.ie .svg-trail{animation:ie-trail 6s linear infinite}
+.ie .svg-boat{transform-box:fill-box;transform-origin:50% 100%;animation:ie-boat 3.5s ease-in-out infinite}
+.ie .marquee{display:flex;width:max-content;animation:ie-marquee 28s linear infinite}
+
+@supports (animation-timeline: view()){
+  .ie .reveal{animation:ie-rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .ie *,.ie *::before,.ie *::after{animation:none !important;transition:none !important}
+}

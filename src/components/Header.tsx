@@ -70,7 +70,17 @@ const Header = () => {
     {
       label: "Programs",
       links: [
-        { name: "Steam", path: "/steam" },
+        {
+          name: "Steam",
+          path: "/steam",
+          sublinks: [
+            { name: "About STEAM", path: "/steam/about-steam" },
+            {
+              name: "Island Explorers Camp",
+              path: "/steam/island-explorers",
+            },
+          ],
+        },
         {
           name: "Bridge",
           path: "/bridge",

@@ -435,6 +435,13 @@ export default function Steam() {
               >
                 {[
                   {
+                    title: "Island Explorers",
+                    href: "/steam/island-explorers",
+                    imgSrc: "/images/bridge/leaf.svg",
+                    borderColor: "#25B6B0",
+                    bgColor: "#E9F8F7",
+                  },
+                  {
                     title: "Program Calendar",
                     href: "/steam/program-calendar",
                     imgSrc: "/images/bridge/calendar.svg",
